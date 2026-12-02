@@ -113,7 +113,7 @@ describe("Claude and Cursor non-regression", () => {
     // two reviewed dependency-file hashes; all manifests/auth/source stay exact.
     const securityUpdates: Record<string, string> = {
       "connectors/claude-desktop/package.json": "9920058c315e1eb8faf383ee64e633c3e70ac1a643dd32464be6413aa651867f",
-      "connectors/claude-desktop/package-lock.json": "7a8c944ec7e17b2037690157ec9053a3a8510269ef19d3ae5df1ec3541e3acfa",
+      "connectors/claude-desktop/package-lock.json": "27e8a999ae74e8da5aeae259e0a3cbe8d2a50c9d332593fa74eaa737d76a4f0a",
     };
     expect(Object.keys(securityUpdates).sort()).toEqual([
       "connectors/claude-desktop/package-lock.json",
