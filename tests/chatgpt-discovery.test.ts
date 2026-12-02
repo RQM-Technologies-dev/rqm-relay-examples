@@ -33,9 +33,9 @@ const quantumInstructionUpdates: Record<string, string> = {
 };
 // Claude 0.3.1 metadata/instructions only; preserve other host files.
 const claudeGuidanceUpdates: Record<string, string> = {
-  "connectors/plugins/resonant-quantum-mechanics/.claude-plugin/plugin.json": "75c53e860ae143e47c4f16165d44d30639cb69130a428a1f563f0a2890061e88",
+  "connectors/plugins/resonant-quantum-mechanics/.claude-plugin/plugin.json": "5425d6992374ca7f558e63fe5d4eae16f3ba4e43cb56affa1a9d89975c79d4e2",
   "connectors/plugins/resonant-quantum-mechanics/README.md": "be6b6ee81ee2af612e15779b7d82a917f4fdf682da6b37b6730a89fee8d8764b",
-  "connectors/plugins/resonant-quantum-mechanics/skills/resonant-quantum-mechanics/SKILL.md": "f13f7602da8e6328d9413f190bf339ac9dcf468c9fcd8d8311afddba933c3f06",
+  "connectors/plugins/resonant-quantum-mechanics/skills/resonant-quantum-mechanics/SKILL.md": "ece6c6aadedbca974bf1430e92c61d65e30bed766a84122920128abd77278042",
   "connectors/claude-setup.md": "095b0c9a6d8e30c0cb9cbe5cf03cdf5960d6dc5a80672b6acb50cf06a3bac3c2"
 };
 describe("ChatGPT discovery contract proposals", () => {
@@ -113,7 +113,7 @@ describe("Claude and Cursor non-regression", () => {
     // two reviewed dependency-file hashes; all manifests/auth/source stay exact.
     const securityUpdates: Record<string, string> = {
       "connectors/claude-desktop/package.json": "9920058c315e1eb8faf383ee64e633c3e70ac1a643dd32464be6413aa651867f",
-      "connectors/claude-desktop/package-lock.json": "7a8c944ec7e17b2037690157ec9053a3a8510269ef19d3ae5df1ec3541e3acfa",
+      "connectors/claude-desktop/package-lock.json": "27e8a999ae74e8da5aeae259e0a3cbe8d2a50c9d332593fa74eaa737d76a4f0a",
     };
     expect(Object.keys(securityUpdates).sort()).toEqual([
       "connectors/claude-desktop/package-lock.json",
