@@ -22,7 +22,7 @@ const waveInstructionUpdates: Record<string, string> = {
 };
 // Cursor 0.3.3 discovery guidance; Claude configuration, manifests and assets stay pinned.
 const quantumInstructionUpdates: Record<string, string> = {
-  "connectors/plugins/resonant-quantum-mechanics/.cursor-plugin/plugin.json": "883ff7bd27a188912757530ac03d2ae01f734b4075ba77ec9ae1582951f83a50",
+  "connectors/plugins/resonant-quantum-mechanics/.cursor-plugin/plugin.json": "c1e968dac8ffcdad53cc1ec7655f0af0f11b41a59949b144b1c689040fdbe111",
   "connectors/plugins/resonant-quantum-mechanics/listing.json": "2179db71efa820c4bcb2bcf3ca30a942180bd1d6dd5ec8c9710587423e82bb20",
   "connectors/plugins/resonant-quantum-mechanics/PRIVACY.md": "96f89d938cdc2f6ce7345972422d7ccf8ce4283a89304bb5f78c5ba46694225a",
   "connectors/plugins/resonant-quantum-mechanics/README.md": "b244d81f9da39d1fbd43f5685ee02a0af1d72e869ebba39fc422719827c323c3",
@@ -108,6 +108,9 @@ describe("Claude and Cursor non-regression", () => {
   });
   it("preserves protected host files with pinned security and Wave instruction updates", () => {
     const baseline = json("tests/fixtures/chatgpt-protected-hosts.json");
+    // Migrate the shared logo pin while retaining the original baseline fixture.
+    delete baseline.files["connectors/plugins/resonant-quantum-mechanics/assets/icon.svg"];
+    baseline.files["connectors/plugins/resonant-quantum-mechanics/assets/icon.png"] = "d6cf88b3081ebb2a948b501c6fbd0e8ddee26690b983f3896d3b686f7a2f1a13";
     // Release security fixes SDK/client transport and parser advisories in the
     // independent desktop lock. Keep PR22's baseline intact and pin only the
     // two reviewed dependency-file hashes; all manifests/auth/source stay exact.
