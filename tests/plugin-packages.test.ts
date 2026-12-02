@@ -112,11 +112,11 @@ describe('Quantum 0.3.3 review boundaries', () => {
   });
 });
 
- describe('Claude 0.3.1 conditional hardware guidance', () => {
+ describe('Claude package guidance', () => {
   it('keeps Claude and Cursor routing and versions separate', () => {
     const base = 'connectors/plugins/resonant-quantum-mechanics';
     const claude = json(`${base}/.claude-plugin/plugin.json`);
-    expect(claude.version).toBe('0.3.1');
+    expect(claude.version).toBe('0.3.2');
     expect(claude.mcpServers).toBe('./.mcp.json');
     expect(claude.skills).toBe('./skills/');
     expect(json(`${base}/.cursor-plugin/plugin.json`).version).toBe('0.3.3');

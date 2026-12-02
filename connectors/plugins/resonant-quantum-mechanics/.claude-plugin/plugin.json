@@ -1,6 +1,6 @@
 {
   "name": "resonant-quantum-mechanics",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "description": "Quantum circuit analysis, simulation and optional reviewed Braket QPU workflows. Eligible authenticated prepaid customers can prepare circuits and approve exact hardware quotes before execution.",
   "author": {
     "name": "RQM Technologies LLC"

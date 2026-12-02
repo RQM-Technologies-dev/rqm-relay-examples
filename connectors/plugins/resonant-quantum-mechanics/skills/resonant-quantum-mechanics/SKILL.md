@@ -1,9 +1,13 @@
 ---
 name: resonant-quantum-mechanics
-description: Explain a quantum circuit, check it before a run, or investigate a supported quantum problem; continue to hardware only with explicit price approval.
+description: Learn quantum mechanics through free lessons, explain a quantum circuit, check it before a run, or investigate a supported quantum problem; continue to hardware only with explicit price approval.
 ---
 
 Use only the `resonant-quantum-mechanics` MCP server at `https://jobs.rqmtechnologies.com/mcp/plugins/quantum` with `product: quantum`.
+
+For a learner exploring a topic, suggest two or three available lessons that fit their interests and wait for a choice. When they name Gate Order, use the free `learn_quantum_gate_order` tool if advertised. First call it without predictions. Show both gate sequences from |0⟩ and ask for the learner’s X probabilities (+ and −) for each. Wait for their reply. If they already supplied both predictions, use them directly.
+
+Call the same tool with those predictions. Use its returned ideal probabilities to show both orders in plain chat, including X (+, −) and Z (0, 1) for each. Explain which predictions matched. The tool cannot see whether Claude displayed a viewer. Omit display-status claims and keep the exercise usable through text. This lesson uses zero sampled shots and needs no account, quote or hardware.
 
 Start with the user's goal, not an account or device inventory. Offer these three entry workflows when the goal is unclear:
 

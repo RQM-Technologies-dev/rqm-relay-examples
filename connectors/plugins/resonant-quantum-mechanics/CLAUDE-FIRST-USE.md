@@ -1,4 +1,14 @@
-# Claude first-use draft — 2026-10-29
+# Claude first-use checks
+
+## Gate Order local candidate 0.3.2
+
+The Claude Code manifest loads the education skill from `./skills/` and the remote server from `./.mcp.json`. The hosted custom connector in Claude.ai and Desktop uses the shared Quantum MCP URL directly. Updating a packaged skill can ship independently of the server. A change to the server can affect Claude, ChatGPT and other clients. The generic Desktop discovery extension has its own installation path.
+
+With the lockfile installed, run `node scripts/check-claude-gate-order.mjs` from the repository root. This anonymous two-stage exercise checks the ordinary tool text and reads the advertised MCP App HTML resource. The SDK 1.32.1 default validator rejected the comparison’s quaternion tuple. The manual check uses JSON Schema 2020-12 to interpret its `prefixItems` and validate the whole result.
+
+For native acceptance, open the candidate in an isolated Claude host and ask “I like quantum rotations. What could I learn?” Select Gate Order, wait for the prediction prompt, then predict 50/50 for both X readouts. Expect X (+, −) of 100/0 for Rx then Rz and 50/50 for Rz then Rx, and Z (0, 1) of 50/50 for both. Record the actual text and whether a panel appeared. The resource read alone cannot establish native rendering. The historical version and submission observations below are dated.
+
+## Claude first-use draft — 2026-10-29
 
 ## Scope and source pins
 
