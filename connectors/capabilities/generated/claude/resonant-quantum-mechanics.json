@@ -114,7 +114,7 @@
   "package": {
     "source_path": "connectors/plugins/resonant-quantum-mechanics",
     "version": "0.3.2",
-    "package_content_sha256": "07990f65c04d9ae5bd398afa2568d1685780b4363594ef0f28663fc7841181e2",
+    "package_content_sha256": "21df0d37143f44e88e907414df1b9a8057fc316e8bfdbca87203bc013a13a43b",
     "files": {
       ".claude-plugin/plugin.json": "5425d6992374ca7f558e63fe5d4eae16f3ba4e43cb56affa1a9d89975c79d4e2",
       ".mcp.json": "8262d85f0ed53770e981e9fb5aba44d25749a0bb6c9c355949c31b65153ca800",
@@ -125,7 +125,7 @@
       "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
       "NOTICE": "e470d59ae422d9a1c8e45dfa515db006046b9230ae9cf2c587d922c067cd5e00",
       "listing.json": "2179db71efa820c4bcb2bcf3ca30a942180bd1d6dd5ec8c9710587423e82bb20",
-      "assets//icon.svg": "e703a01ec1b108b1f4b25fb5dcb7419e42ec12c5b694673279dcd0fafb178ab5"
+      "assets//icon.png": "d6cf88b3081ebb2a948b501c6fbd0e8ddee26690b983f3896d3b686f7a2f1a13"
     }
   },
   "deployed": "not_observed",
