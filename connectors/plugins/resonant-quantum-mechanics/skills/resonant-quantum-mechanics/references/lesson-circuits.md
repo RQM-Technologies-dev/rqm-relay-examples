@@ -4,6 +4,12 @@ Preview the exact circuit and ideal in chat for free. Use free source explanatio
 
 Each row is an independent preparation. Measurement needs both bases for the comparison, Interference needs three phases, and Gate Order needs both orders in both bases. A single row answers only its own measurement question. Compare runs only when all required original results match their respective settings and device. Keep missing arms incomplete. Never loop, auto-quote a second row, or purchase a comparison under one approval. For the untouched Qubits preparation, pass its standalone_preset field only to the price-review tool. If the tool or device lacks this reviewed preset, keep the free ideal available and stop. Never pad it with a gate or substitute the flip for the comparison.
 
+## Availability for the 0.3.3 review
+
+All 19 circuits have a free ideal preview. Eighteen use the existing single-job hardware contract, subject to device and account eligibility. The untouched Qubits Z baseline is currently available for free prediction only on the shared server. Its hardware price review requires a coordinated server rollout. Tell the learner this before any account lookup or price request for that baseline. A measured two-preparation Qubits comparison needs both original results.
+
+Local tests used synthetic approvals and receipts. Native Claude consent and replay across two conversations with the same Claude OAuth principal remain unverified. A reviewer can preview the circuits and check these availability messages without running a job.
+
 ## Use the existing standalone workflow
 
 1. Free preview requires no sign-in or account call. For a separate request to plan a real run, use the existing owner connection. If authentication interrupts the flow, restate the selected row and named device before continuing. Keep the free lesson available.

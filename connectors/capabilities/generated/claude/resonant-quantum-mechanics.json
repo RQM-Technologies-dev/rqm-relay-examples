@@ -114,13 +114,13 @@
   "package": {
     "source_path": "connectors/plugins/resonant-quantum-mechanics",
     "version": "0.3.3",
-    "package_content_sha256": "33b089b2a4bda045ab950e0ec3317753ce0507538fcfab6d57408d82cc1ba095",
+    "package_content_sha256": "6059a266733e5f0ab986b95aebd8fedcec9a52cc1b1b7e51273ce9c47d3c391b",
     "files": {
       ".claude-plugin/plugin.json": "e0831ae6cbbaa936b67a8c1268323d1460d428d2f02850a16c395537a3d98562",
       ".mcp.json": "8262d85f0ed53770e981e9fb5aba44d25749a0bb6c9c355949c31b65153ca800",
       "skills//resonant-quantum-mechanics/SKILL.md": "ad6a0dcfe4e386d9d1fa0da0a8f2bc15ea6e0535a9dd2e242cbeb707e142f3b4",
       "skills//resonant-quantum-mechanics/references/first-use.md": "43cb6226e7205640ff6695d445c9136ba5bd1b32ac15e5336a43210811b6f2f4",
-      "skills//resonant-quantum-mechanics/references/lesson-circuits.md": "e3c3c09728df5f1939c7d53dd692ff736d9c1fd41dd321c26ebe78ac521889a4",
+      "skills//resonant-quantum-mechanics/references/lesson-circuits.md": "226b8829ee1632e76cfb8b2ca5d55bb9ade11c613309294be6db223435e4afeb",
       "README.md": "be6b6ee81ee2af612e15779b7d82a917f4fdf682da6b37b6730a89fee8d8764b",
       "PRIVACY.md": "96f89d938cdc2f6ce7345972422d7ccf8ce4283a89304bb5f78c5ba46694225a",
       "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
