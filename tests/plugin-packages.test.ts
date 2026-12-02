@@ -116,7 +116,7 @@ describe('Quantum 0.3.3 review boundaries', () => {
   it('keeps Claude and Cursor routing and versions separate', () => {
     const base = 'connectors/plugins/resonant-quantum-mechanics';
     const claude = json(`${base}/.claude-plugin/plugin.json`);
-    expect(claude.version).toBe('0.3.2');
+    expect(claude.version).toBe('0.3.3');
     expect(claude.mcpServers).toBe('./.mcp.json');
     expect(claude.skills).toBe('./skills/');
     expect(json(`${base}/.cursor-plugin/plugin.json`).version).toBe('0.3.3');
@@ -128,4 +128,17 @@ describe('Quantum 0.3.3 review boundaries', () => {
     expect(skill).not.toContain('/account/credits');
     expect(skill).not.toContain('Current CLI discovery reports 52');
   });
+});
+
+it('packages the 19 verified standalone circuits without changing the reviewed inputs', () => {
+  const text = read('connectors/plugins/resonant-quantum-mechanics/skills/resonant-quantum-mechanics/references/lesson-circuits.md');
+  const catalog = text.split('```jsonl\n')[1]!.split('```')[0]!;
+  expect(createHash('sha256').update(catalog).digest('hex')).toBe('ede2bba0c905cac08ad5534b38d46b3a187b86db9b228547b2f06470a6ed3f86');
+  const rows = catalog.trim().split('\n').map(line => JSON.parse(line));
+  expect(rows).toHaveLength(19);
+  expect(rows.every(row => row.shots === 100)).toBe(true);
+  expect(rows.filter(row => row.standalone_preset)).toMatchObject([{
+    lesson: 'qubits', id: 'initial', standalone_preset: 'qubits_initial_z_v1',
+    circuit_ir: {operations: [], measurements: [{qubits: [0], basis: 'Z', register: null}]},
+  }]);
 });

@@ -9,6 +9,10 @@ For a learner exploring a topic, suggest two or three available lessons that fit
 
 Call the same tool with those predictions. Use its returned ideal probabilities to show both orders in plain chat, including X (+, −) and Z (0, 1) for each. Explain which predictions matched. The tool cannot see whether Claude displayed a viewer. Omit display-status claims and keep the exercise usable through text. This lesson uses zero sampled shots and needs no account, quote or hardware.
 
+For free learning, offer Qubits, Superposition, Measurement, Interference, Entanglement, Gate Order or Interference Lab according to the learner’s interests. Use an advertised free lesson tool where supported. For the Lab, use the selected phase and final-H setting for a free text prediction and ideal calculation. Label calculated ideals explicitly. Wait for a separate request before any hardware planning or account access.
+
+For a built-in lesson, use the [prescribed circuit catalog and single-job instructions](references/lesson-circuits.md). Keep the selected lesson, phase, basis and device through sign-in. For a previously settled result use the owner-scoped read-only tool and original execution ID described there.
+
 Start with the user's goal, not an account or device inventory. Offer these three entry workflows when the goal is unclear:
 
 - **Explain my circuit:** use visible `explain_quantum_circuit` with the exact source and its current schema. This free explanation needs no funding or paid assurance job. Lead with what the circuit does, then supported scope and uncertainty. A partial explanation is not validation, equivalence or hardware qualification.

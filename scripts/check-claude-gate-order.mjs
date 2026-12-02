@@ -13,7 +13,7 @@ const endpoint = config.mcpServers["resonant-quantum-mechanics"].url;
 assert.equal(endpoint, "https://jobs.rqmtechnologies.com/mcp/plugins/quantum");
 // The server describes quaternion tuples using JSON Schema 2020-12 prefixItems.
 const validator = addFormats(new Ajv2020({ strict: false }));
-const client = new Client({ name: "claude-package-lesson-check", version: "0.3.2" },
+const client = new Client({ name: "claude-package-lesson-check", version: JSON.parse(readFileSync(new URL("../connectors/plugins/resonant-quantum-mechanics/.claude-plugin/plugin.json", import.meta.url))).version },
   { jsonSchemaValidator: new AjvJsonSchemaValidator(validator) });
 try {
   await client.connect(new StreamableHTTPClientTransport(new URL(endpoint)));
