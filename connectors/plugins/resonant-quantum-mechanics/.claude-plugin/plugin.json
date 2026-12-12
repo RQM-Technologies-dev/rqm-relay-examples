@@ -1,6 +1,6 @@
 {
   "name": "resonant-quantum-mechanics",
-  "version": "0.3.3",
+  "version": "0.3.4",
   "description": "Explore free quantum lessons and circuit analysis. Choose one prescribed circuit for optional Braket hardware, review its exact price and approve each job separately.",
   "author": {
     "name": "RQM Technologies LLC"
