@@ -116,8 +116,13 @@ describe('Quantum 0.3.3 review boundaries', () => {
   it('preserves the Claude-only directory identity and free and paid boundaries', () => {
     const base = 'connectors/plugins/resonant-quantum-mechanics';
     const claude = json(`${base}/.claude-plugin/plugin.json`);
-    expect(claude.version).toBe('0.3.5');
-    expect(claude.mcpServers).toBe('./.mcp.json');
+    expect(claude.version).toBe('0.3.6');
+    // Claude loads the root MCP configuration automatically.
+    expect(claude).not.toHaveProperty('mcpServers');
+    expect(read(`${base}/PRIVACY.md`)).toContain('[Email RQM privately](mailto:jvg@rqmtechnologies.com)');
+    for (const [field, file] of [['privacyPolicyUrl', 'PRIVACY.md'], ['documentationUrl', 'README.md']] as const) {
+      expect(claude[field]).toBe(`${claude.repository}/blob/49084729464dea83d5cba78a7daaad51ac9fa35f/${base}/${file}`);
+    }
     expect(claude.skills).toBe('./skills/');
     expect(claude.name).toBe('resonant-quantum-mechanics');
     expect(json(`${base}/.mcp.json`).mcpServers).toEqual({
