@@ -1,13 +1,11 @@
 # Resonant Quantum Mechanics privacy notice
 
-Publisher: RQM Technologies LLC. Privacy contact: jvg@rqmtechnologies.com.
+RQM Technologies LLC operates the remote quantum service. Contact jvg@rqmtechnologies.com privately about retention or deletion. Keep personal data, tokens, inputs and receipts out of public issues.
 
-This package sends selected tool arguments to `https://jobs.rqmtechnologies.com/mcp/plugins/quantum` for Claude and its `/cursor` connection route for Cursor. Discovery sends a short query and product/list filters. Computation sends the selected capability, technical input, idempotency key and maximum price. Retrieval sends a job ID or original idempotency key. Do not send secrets, unnecessary personal information, unrelated files or full conversation history.
+Claude sends the selected tool arguments to RQM. Depending on the request these can include search terms, predictions, circuit source, settings, device choice, price limits, approval details and identifiers for jobs or recovery. Share only the material needed for the request. Free lessons and supported explanations require no RQM account.
 
-OAuth sign-in uses RQM Account Core at `account.rqmtechnologies.com` and the existing Firebase identity service. The host holds OAuth credentials; the package has no credential store. Each brand/client has a distinct delegated principal. Account Core enforces the saved owner policy and prepaid-credit reservations. Jobs dispatches accepted work to the existing company Workflow and product implementation. Hosting providers process execution data to deliver the service.
+Protected requests use RQM Account Core and Firebase identity services. The host holds the delegated OAuth grant. RQM applies account controls and reserves available prepaid funds for approved purchases. Service providers process the data needed for computation, including the chosen hardware workload for a real device request. Claude handles conversations and tool data under its own policies.
 
-Raw inputs are not written to application diagnostic logs. Necessary execution inputs, results, job state, consent, identity, idempotency records, credit reservations, ledger records and receipts are durably stored for execution, retrieval, recovery and reconciliation. This is not zero retention. This credit contract does not promise the former subscription route's 30-day result-access cutoff. No unverified deletion interval is asserted; contact the publisher for applicable record retention and deletion policies.
+RQM keeps necessary execution inputs, results, job state, identity, consent, recovery keys, reservations, ledger records and receipts for delivery, recovery and reconciliation. Raw inputs stay out of application diagnostic logs. No fixed deletion period is promised.
 
-The package contains only skills, manifests and remote MCP configuration. It has no local executable, analytics SDK, filesystem reader or wallet. The named computation operations can spend existing prepaid credits within the owner's saved policy and the submitted price ceiling. The connector cannot fund credits, top up automatically, sign a wallet transaction or cancel a job. Claude/Cursor process and retain conversation/tool data under their own policies.
-
-Use private email for privacy requests. Do not post private inputs, tokens or results in public GitHub issues.
+This package has no local executable, wallet, analytics library or file reader. It cannot add funds or approve charges on your behalf.

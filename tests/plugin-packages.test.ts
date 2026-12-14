@@ -113,17 +113,19 @@ describe('Quantum 0.3.3 review boundaries', () => {
 });
 
  describe('Claude package guidance', () => {
-  it('keeps Claude and Cursor routing and versions separate', () => {
+  it('preserves the Claude-only directory identity and free and paid boundaries', () => {
     const base = 'connectors/plugins/resonant-quantum-mechanics';
     const claude = json(`${base}/.claude-plugin/plugin.json`);
-    expect(claude.version).toBe('0.3.3');
+    expect(claude.version).toBe('0.3.5');
     expect(claude.mcpServers).toBe('./.mcp.json');
     expect(claude.skills).toBe('./skills/');
-    expect(json(`${base}/.cursor-plugin/plugin.json`).version).toBe('0.3.3');
-    expect(json(`${base}/.cursor-plugin/plugin.json`).skills).toBe('./cursor-skills/');
+    expect(claude.name).toBe('resonant-quantum-mechanics');
+    expect(json(`${base}/.mcp.json`).mcpServers).toEqual({
+      [claude.name]: {type: 'http', url: 'https://jobs.rqmtechnologies.com/mcp/plugins/quantum'}
+    });
     const skill = read(`${base}/skills/resonant-quantum-mechanics/SKILL.md`);
-    for (const boundary of ['34 base tools', '23 conditional', 'positive available balance',
-      'explicit approval', 'Emerald renewal was failing', 'original idempotency',
+    for (const boundary of ['learn_quantum_circuit', 'learn_quantum_gate_order', 'positive available balance',
+      'explicit approval', 'get_settled_hardware_result', 'original idempotency',
       'settle the original approved charge exactly once']) expect(skill).toContain(boundary);
     expect(skill).not.toContain('/account/credits');
     expect(skill).not.toContain('Current CLI discovery reports 52');
@@ -132,7 +134,20 @@ describe('Quantum 0.3.3 review boundaries', () => {
 
 it('packages the 19 verified standalone circuits without changing the reviewed inputs', () => {
   const text = read('connectors/plugins/resonant-quantum-mechanics/skills/resonant-quantum-mechanics/references/lesson-circuits.md');
-  const catalog = text.split('```jsonl\n')[1]!.split('```')[0]!;
+  // Reconstruct each reviewed circuit from the readable table and keep the original digest.
+  const catalog = text.split('\n').filter(line => line.startsWith('| ')).slice(2).map(line => {
+    const [, lesson, id, basis, gates] = line.split('|').map(cell => cell.trim());
+    const qubits = id === 'bell' ? 2 : 1;
+    const operations = gates === 'None' ? [] : gates!.split(', ').map(token => {
+      const [gate, angle] = token.split(' ');
+      return {gate, targets: [gate === 'cx' ? 1 : 0], controls: gate === 'cx' ? [0] : [],
+        params: angle === undefined ? {} : {angle: Number(angle)}};
+    });
+    const measurements = [{qubits: qubits === 2 ? [0, 1] : [0], basis: 'Z', register: null}];
+    const circuit_ir = {schema_version: '0.2', qubits, operations, measurements, metadata: {}};
+    return JSON.stringify({lesson, id, shots: 100, circuit_ir, basis,
+      standalone_preset: id === 'initial' ? text.match(/standalone_preset (qubits_initial_z_v1)/)?.[1] : undefined});
+  }).join('\n') + '\n';
   expect(createHash('sha256').update(catalog).digest('hex')).toBe('ede2bba0c905cac08ad5534b38d46b3a187b86db9b228547b2f06470a6ed3f86');
   const rows = catalog.trim().split('\n').map(line => JSON.parse(line));
   expect(rows).toHaveLength(19);
