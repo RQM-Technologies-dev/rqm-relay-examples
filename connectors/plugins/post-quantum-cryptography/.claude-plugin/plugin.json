@@ -10,7 +10,7 @@
   "privacyPolicyUrl": "https://jobs.rqmtechnologies.com/pqc/privacy",
   "supportUrl": "https://www.rqmtechnologies.com/support",
   "license": "Apache-2.0",
-  "icon": "./assets/icon.png",
+  "icon": "./.claude-plugin/icon.png",
   "skills": "./skills/",
   "mcpServers": "./.mcp.json"
 }
