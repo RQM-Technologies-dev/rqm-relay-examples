@@ -1,7 +1,7 @@
 {
   "name": "post-quantum-cryptography",
   "displayName": "Post-Quantum Cryptography",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "author": {"name": "RQM Technologies LLC"},
   "description": "Check hybrid TLS on an enrolled Go HTTPS service, request a draft migration on GitHub and follow the results.",
   "homepage": "https://jobs.rqmtechnologies.com/pqc",
