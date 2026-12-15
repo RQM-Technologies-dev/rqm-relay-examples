@@ -108,6 +108,8 @@ describe("Claude and Cursor non-regression", () => {
   });
   it("preserves protected host files with pinned security and Wave instruction updates", () => {
     const baseline = json("tests/fixtures/chatgpt-protected-hosts.json");
+    // Pin the independent Claude pilot without weakening the existing host baseline.
+    Object.assign(baseline.files, json("tests/fixtures/claude-pqc-files.json"));
     // Migrate the shared logo pin while retaining the original baseline fixture.
     delete baseline.files["connectors/plugins/resonant-quantum-mechanics/assets/icon.svg"];
     baseline.files["connectors/plugins/resonant-quantum-mechanics/assets/icon.png"] = "d6cf88b3081ebb2a948b501c6fbd0e8ddee26690b983f3896d3b686f7a2f1a13";

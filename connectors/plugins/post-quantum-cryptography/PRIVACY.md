@@ -1,0 +1,7 @@
+# Privacy and access
+
+Claude sends the project alias and operation to RQM Jobs. Status requests include a request identifier and run number. RQM Account Core verifies identity and consent. Enrollment associates the account and connected agent with a GitHub installation, repository, approved workflow and policy. Results can include private repository links. Treat the conversation and receipts as private.
+
+GitHub Actions checks out trusted project code, may fetch dependencies, runs tests with temporary certificates and may create a branch and draft pull request. RQM validates workflow metadata. The plugin does not request application source, production keys or raw job logs. Claude and GitHub apply their own retention policies.
+
+Disconnect Claude to revoke its connection and remove project access with RQM or uninstall the GitHub App. Cancel active runs on GitHub. Disconnecting does not erase account history, commits or pull requests. RQM retains enrollment data until removal and may retain security, audit and legally required records. See the [RQM privacy notice](https://jobs.rqmtechnologies.com/pqc/privacy) for retention and deletion requests.

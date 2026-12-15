@@ -1,0 +1,22 @@
+# Post-Quantum Cryptography
+
+Check how a Go HTTPS service negotiates hybrid TLS with Go and OpenSSL clients. Request a draft pull request for a supported Go listener and review the test results before deciding whether to merge.
+
+## Getting started
+
+This pilot requires an RQM account and an enrolled GitHub repository. Connect the RQM service in Claude, sign in and review the requested permissions. The repository administrator selects a trusted Go module on main, reviews the workflow and separately enables draft proposals. Contact RQM support if your list is empty or the workflow has changed.
+
+## Try it
+
+- Which Go projects can I check and which allow drafts?
+- Run the HTTPS check on main for my enrolled demo project.
+- Open one draft hybrid TLS migration for demo.
+- What passed on the run we just started?
+
+Checks and proposals use GitHub Actions minutes. A proposal creates a branch and draft pull request. It can disable TLS session tickets to force fresh handshakes. Review the diff and any pending GitHub approvals. The plugin never merges or deploys changes.
+
+A passing check covers fresh loopback connections on the tested revision. Compatible mode permits classical fallback. Strict mode rejects classical-only clients. The test certificate uses classical authentication. These checks cannot establish production protection or FIPS validation.
+
+## Privacy policy
+
+This plugin sends project aliases and run references to RQM. GitHub runners execute the enrolled project. Keep source, credentials and keys out of chat. See [data handling and revocation](PRIVACY.md).
