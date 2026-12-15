@@ -94,13 +94,13 @@
   "package": {
     "source_path": "connectors/plugins/robotics-lab",
     "version": "0.4.1",
-    "package_content_sha256": "f49afaa62c47e6dc96562ea5a6bfe9e92ccb986d65d73dc7c659644e35af2cb5",
+    "package_content_sha256": "4968e1a094fc6aad6ce695efc4c14484383f7a044c118c0956e10b4b46bf6915",
     "files": {
       ".claude-plugin/plugin.json": "9afe03f53aec043c5700377659c4de72968625ac00082a04cf1d4b7d71cd65aa",
       ".mcp.json": "6ceafab82b7c1014cc43e2678fcfa8b1730308ef365785e8bb56f65149be9cff",
       "skills//robotics-lab/SKILL.md": "0239564443efb21ece8bab08fb9e371974bfca6f45b0ff35648f2e31bf79856e",
       "README.md": "432d8772dbcb92a4cdd8f80726151748038135b5c4663b9ca3c2bb7ece50587a",
-      "PRIVACY.md": "098de4258aeadaf457db0ac006381275d34e3b768cfdfffbd7978a3bd37cafb5",
+      "PRIVACY.md": "44a4eb4641758b25fc1efea718f9bcf74296ea6bdbf4ec6caf23d6082be1c279",
       "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
       "NOTICE": "a8b3a23e6b7759e8499615a29fd050e6ad643a53e153f74fa34e751e9e104e74",
       "listing.json": "7b1853631572ba7dbf0762290f2e9ae7f5fc0be22aa4e7a1da5ae1ac828e8270",
