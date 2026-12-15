@@ -93,22 +93,17 @@
   ],
   "package": {
     "source_path": "connectors/plugins/robotics-lab",
-    "version": "0.4.1",
-    "package_content_sha256": "4968e1a094fc6aad6ce695efc4c14484383f7a044c118c0956e10b4b46bf6915",
+    "version": "0.5.0",
+    "package_content_sha256": "70fc599bd8830eb3d521ca4155b6aa8037fd6f5775b290db66a36bde5cc24cea",
     "files": {
-      ".claude-plugin/plugin.json": "9afe03f53aec043c5700377659c4de72968625ac00082a04cf1d4b7d71cd65aa",
+      ".claude-plugin/plugin.json": "2b362817c9de0629b11915ca46d56006918d6166313ec5416ad48eefff6b8add",
       ".mcp.json": "6ceafab82b7c1014cc43e2678fcfa8b1730308ef365785e8bb56f65149be9cff",
-      "skills//robotics-lab/SKILL.md": "0239564443efb21ece8bab08fb9e371974bfca6f45b0ff35648f2e31bf79856e",
-      "README.md": "432d8772dbcb92a4cdd8f80726151748038135b5c4663b9ca3c2bb7ece50587a",
+      "skills//robotics-lab/SKILL.md": "fecb427549655edf8e8e129eecc88362e6afbb8dbaa1e688708f0dab4adabc93",
+      ".claude-plugin/icon.png": "d94a23433575108391242b81d9a494e9aa1c4dbfc13e10ac36f0e3df20f1fa88",
+      "README.md": "4e5b9a77e3a3ac73477d9d2e5104ae973683522e19d9b6184d8f3d45c4345cb5",
       "PRIVACY.md": "44a4eb4641758b25fc1efea718f9bcf74296ea6bdbf4ec6caf23d6082be1c279",
       "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
-      "NOTICE": "a8b3a23e6b7759e8499615a29fd050e6ad643a53e153f74fa34e751e9e104e74",
-      "listing.json": "7b1853631572ba7dbf0762290f2e9ae7f5fc0be22aa4e7a1da5ae1ac828e8270",
-      "assets//PROVENANCE.md": "06d365e9325657d4dfa3d44aa33a9a9ad48a827d0fe8793bc32012a829741871",
-      "assets//icon.svg": "3062c2649828a71d86b14c9a523a0996e09d7df4d7a4967f263af85d27052eb6",
-      "assets//robotics-54c5a66443a9c9ed.png": "54c5a66443a9c9ed1a21b810c2549d2e41270a9cc46f0275620d4b4f2f19f4bd",
-      "assets//robotics-61e2ec0235f0955d.png": "61e2ec0235f0955d33115178365b31a04f9503a7d08d260920ba752bf9be30a7",
-      "assets//robotics-d94a234335751083.png": "d94a23433575108391242b81d9a494e9aa1c4dbfc13e10ac36f0e3df20f1fa88"
+      "NOTICE": "a8b3a23e6b7759e8499615a29fd050e6ad643a53e153f74fa34e751e9e104e74"
     }
   },
   "deployed": "not_observed",

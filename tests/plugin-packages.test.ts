@@ -5,6 +5,7 @@ import { describe, it, expect } from "vitest";
 const root = resolve(import.meta.dirname, "..");
 const read = (path: string) => readFileSync(resolve(root, path), "utf8");
 const json = (path: string) => JSON.parse(read(path));
+const cursorRoot = (name: string) => name === "robotics-lab" ? "connectors/cursor/robotics-lab" : `connectors/plugins/${name}`;
 const brands = ["resonant-quantum-mechanics", "waveengine", "robotics-lab"];
 describe("portable product package release", () => {
   it("retains the existing Cursor plugin and resolves every new marketplace source", () => {
@@ -14,24 +15,26 @@ describe("portable product package release", () => {
     expect(new Set(entries.map((entry: {name: string}) => entry.name)).size).toBe(entries.length);
     for (const name of brands) {
       const entry = entries.find((entry: {name: string}) => entry.name === name);
-      expect(entry.source).toBe(`connectors/plugins/${name}`);
+      expect(entry.source).toBe(cursorRoot(name));
       expect(existsSync(resolve(root, entry.source, ".cursor-plugin/plugin.json"))).toBe(true);
     }
   });
   it.each(brands)("%s packages both hosts with valid local assets and a credential-free discovery connection", (name) => {
     const base = `connectors/plugins/${name}`;
-    const cursor = json(`${base}/.cursor-plugin/plugin.json`);
+    const cursorBase = cursorRoot(name);
+    const cursor = json(`${cursorBase}/.cursor-plugin/plugin.json`);
     const claude = json(`${base}/.claude-plugin/plugin.json`);
     expect(cursor.name).toBe(name); expect(claude.name).toBe(name);
     expect(cursor.license).toBe("Apache-2.0"); expect(claude.license).toBe("Apache-2.0");
     for (const manifest of [cursor, claude]) {
-      for (const component of [manifest.mcpServers, manifest.skills, ...(manifest.logo ? [manifest.logo] : []), ...(manifest.icon ? [manifest.icon] : [])]) {
+      for (const component of [manifest.mcpServers ?? "./.mcp.json", manifest.skills, ...(manifest.logo ? [manifest.logo] : []), ...(manifest.icon ? [manifest.icon] : [])]) {
+        const base = manifest === cursor ? cursorBase : `connectors/plugins/${name}`;
         const target = resolve(root, base, component);
         expect(relative(resolve(root, base), target).startsWith("..")).toBe(false);
         expect(existsSync(target)).toBe(true);
       }
     }
-    const config = json(`${base}/mcp.json`);
+    const config = json(`${cursorBase}/mcp.json`);
     const product = name === "waveengine" ? "wave" : name === "robotics-lab" ? "robotics" : "quantum";
     const endpoint = `https://jobs.rqmtechnologies.com/mcp/plugins/${product}`;
     expect(Object.keys(config.mcpServers)).toEqual([name]);
@@ -41,7 +44,7 @@ describe("portable product package release", () => {
     expect(json(`${base}/.mcp.json`).mcpServers[name]).toEqual({type:"http",url:endpoint});
     expect(read(`${base}/LICENSE`)).toContain("Apache License");
     expect(read(`${base}/NOTICE`)).toContain("this plugin folder only");
-    const listing = json(`${base}/listing.json`);
+    const listing = json(`${cursorBase}/listing.json`);
     const skill = read(`${base}/skills/${name}/SKILL.md`);
     expect(skill).toContain(`product: ${listing.product}`);
     expect(skill).not.toContain("run_buyer_job");
@@ -77,10 +80,15 @@ describe("approved Robotics branding", () => {
     const filename = "robotics-d94a234335751083.png";
     const local = `assets/${filename}`;
     const remote = `https://jobs.rqmtechnologies.com/assets/branding/${filename}`;
-    const plugin = "connectors/plugins/robotics-lab";
+    const plugin = cursorRoot("robotics-lab");
     const chatgpt = "connectors/chatgpt/robotics-lab";
     expect(json(`${plugin}/.cursor-plugin/plugin.json`).logo).toBe(`./${local}`);
-    expect(json(`${plugin}/.claude-plugin/plugin.json`).icon).toBe(`./${local}`);
+    const claude = 'connectors/plugins/robotics-lab';
+    const manifest = json(`${claude}/.claude-plugin/plugin.json`);
+    expect(manifest.version).toBe('0.5.0');
+    expect(manifest.mcpServers).toBeUndefined();
+    expect(manifest.icon).toBe('./.claude-plugin/icon.png');
+    expect(readFileSync(resolve(root,claude,manifest.icon)).equals(readFileSync(resolve(root,plugin,local)))).toBe(true);
     expect(json(`${chatgpt}/plugin.json`).extensions["com.rqmtechnologies.branding"]).toEqual({icon:local,iconUrl:remote});
     expect(json(`${plugin}/listing.json`).icon_url).toBe(remote);
     for (const base of [plugin,chatgpt]) {

@@ -1,15 +1,17 @@
-# Robotics Lab candidate 0.4.1
+# Robotics Lab
 
-This package targets the separately scoped prepaid Robotics Lab connector at `https://jobs.rqmtechnologies.com/mcp/plugins/robotics`. Cursor uses the public client ID `rqm-cursor-robotics`; Claude uses its supported OAuth registration flow. Neither manifest contains credentials.
+Use Robotics Lab to choose a mathematical check for a robot model or recorded motion. Compare a planned trajectory with a trace, investigate a frame mismatch or evaluate closed-loop stability. The catalog describes twenty analysis services. Availability depends on the selected service and account.
 
-The Core audience and Jobs route are deployed and verified at Core `a7afdd4` and Jobs `7555844`. Unpaid checks verified the exact six tools, scoped discovery and cross-product rejection. Host installation and consent acceptance remain separate. Package creation is not evidence of OAuth consent, a valid spending policy, payment, recovery or useful output. Do not fall back to shared discovery, subscriptions or another product.
+## Try a free search
 
-Free discovery lists robotics contracts. The six tools are `list_buyer_jobs`, `search_buyer_jobs`, `get_account_balance`, `run_account_job`, `get_account_job` and `list_account_jobs`. Account-funded execution requires fresh consent, an owner-saved policy and approval for exact inputs and maximum price. Preserve the original idempotency key for recovery. No account funding or paid acceptance is performed by installation.
+- Which service can compare my planned and measured paths, and what units does it expect?
+- Can I check a camera-to-base transform for reversed axes?
+- Does any service support interpolation between quaternion orientations?
 
-Computational robotics reports do not control hardware or establish physical safety.
+Discovery is free. Start with a short description and leave out private files and identifying information. Ask for an illustrative example before supplying data. If there is no suitable service, the answer should explain the gap.
 
-## Approved graphic
+## Running a computation
 
-![Robotics Lab](assets/robotics-d94a234335751083.png)
+For an account operation, sign in to RQM when prompted. A paid run requires prepaid RQM credits, an owner-approved spending policy and explicit approval of the inputs and maximum cost. A Claude subscription does not pay for jobs. If an operation is interrupted, ask Claude to recover the previous job before trying again.
 
-This package contains the official metal-only mechanical gimbal PNG from the robotics-lab repository. The matching Robotics MCP icon URL is [https://jobs.rqmtechnologies.com/assets/branding/robotics-d94a234335751083.png](https://jobs.rqmtechnologies.com/assets/branding/robotics-d94a234335751083.png). Host rendering depends on the client; a connected custom connector does not prove its logo renders. No directory submission or new consent grant is included.
+The result covers the supplied model or trace. A computation cannot control a physical robot, certify safety or verify a real installation. For help use the support link. Keep private data out of public issues.

@@ -92,7 +92,7 @@
     }
   ],
   "package": {
-    "source_path": "connectors/plugins/robotics-lab",
+    "source_path": "connectors/cursor/robotics-lab",
     "version": "0.4.1",
     "package_content_sha256": "bc3c4d493e14b516f9a7646ede670c020cf6ebdfabef0f55da6551ebd4d1db94",
     "files": {

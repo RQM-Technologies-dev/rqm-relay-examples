@@ -21,7 +21,7 @@
     },
     {
       "name": "robotics-lab",
-      "source": "connectors/plugins/robotics-lab",
+      "source": "connectors/cursor/robotics-lab",
       "description": "Robotics jobs with prepaid RQM credits; requires branded route deployment"
     }
   ]

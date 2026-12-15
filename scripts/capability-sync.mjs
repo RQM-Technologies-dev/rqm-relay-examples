@@ -179,10 +179,10 @@ export function classify(before, after) {
 }
 
 function packageEvidence(root, item, host) {
-  const base = resolve(root, host === 'chatgpt' ? 'connectors/chatgpt' : 'connectors/plugins', item.name);
+  const base = resolve(root, host === 'chatgpt' ? 'connectors/chatgpt' : host === 'cursor' && item.name === 'robotics-lab' ? 'connectors/cursor' : 'connectors/plugins', item.name);
   const manifestPath = host === 'chatgpt' ? 'plugin.json' : `.${host}-plugin/plugin.json`;
   const manifest = json(resolve(base, manifestPath));
-  const configPath = host === 'chatgpt' ? 'mcp.json' : manifest.mcpServers;
+  const configPath = host === 'chatgpt' ? 'mcp.json' : manifest.mcpServers ?? (host === 'claude' ? '.mcp.json' : undefined);
   const files = {};
   const visit = path => {
     const absolute = resolve(base, path);
@@ -192,7 +192,7 @@ function packageEvidence(root, item, host) {
     if (stat.isDirectory()) for (const child of readdirSync(absolute).sort()) visit(`${path}/${child}`);
     else files[path.replace(/^\.\//, '')] = bytesHash(readFileSync(absolute));
   };
-  const packagePaths = host === 'chatgpt' ? packageFiles(item) : [manifestPath, configPath, manifest.skills ?? './skills/', ...['README.md', 'PRIVACY.md', 'LICENSE', 'NOTICE', 'listing.json', 'assets/'].filter(path => existsSync(resolve(base, path)))];
+  const packagePaths = host === 'chatgpt' ? packageFiles(item) : [manifestPath, configPath, manifest.skills ?? './skills/', ...(manifest.icon === './.claude-plugin/icon.png' ? [manifest.icon] : []), ...['README.md', 'PRIVACY.md', 'LICENSE', 'NOTICE', 'listing.json', 'assets/'].filter(path => existsSync(resolve(base, path)))];
   for (const path of new Set(packagePaths)) visit(path);
   const config = json(resolve(base, configPath)).mcpServers;
   assert.deepEqual(Object.keys(config), [item.name]);
