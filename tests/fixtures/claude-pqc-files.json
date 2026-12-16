@@ -1,6 +1,6 @@
 {
-  "connectors/plugins/post-quantum-cryptography/.claude-plugin/icon.png": "c1b857d22e5f3a442e56ba1683c3b604177e15275709622e8794f0d945b0d92a",
-  "connectors/plugins/post-quantum-cryptography/.claude-plugin/plugin.json": "df351fbf3b37c7f89d3bf58ca2e3a363b51dc7f7cb22924b997a3e831442198f",
+  "connectors/plugins/post-quantum-cryptography/.claude-plugin/icon.png": "b93b32d4d2ce5d86bab0cf001717b797360437dd337b566bcd704d1ec5b915e4",
+  "connectors/plugins/post-quantum-cryptography/.claude-plugin/plugin.json": "20ac2e2f7cefba2324f379abc877dc4b22135ffc48a4c5eae10302f8b120fe13",
   "connectors/plugins/post-quantum-cryptography/.mcp.json": "792fe78e36f3445723043b4e8cfcf629690bc1730cab178a15f335f3fc041d56",
   "connectors/plugins/post-quantum-cryptography/LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
   "connectors/plugins/post-quantum-cryptography/NOTICE": "d7823bdd3c3c3b7f982fa6d206f7656295be99695de5acf63aca1cb1c22c7b34",
