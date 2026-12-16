@@ -1,0 +1,28 @@
+{
+  "endpoint": "https://jobs.rqmtechnologies.com/mcp/plugins/robotics-lab",
+  "discovery_tool": "get_robotics_lab_capability",
+  "analysis_tools": [
+    "analyze_robot_trajectory",
+    "analyze_orientation_coverage",
+    "check_frame_chain",
+    "evaluate_hand_eye_calibration"
+  ],
+  "demo_and_validation_tools": [
+    "explore_panda_workcell",
+    "inspect_panda_trajectory",
+    "validate_motion_request"
+  ],
+  "account_tools": [
+    "get_account_balance",
+    "quote_cloud_motion",
+    "submit_cloud_motion",
+    "get_cloud_motion_approval",
+    "recover_cloud_reservation",
+    "resolve_cloud_motion",
+    "cancel_cloud_motion",
+    "get_cloud_motion_status",
+    "get_cloud_motion_result",
+    "get_cloud_motion_artifact",
+    "get_cloud_motion_receipt"
+  ]
+}

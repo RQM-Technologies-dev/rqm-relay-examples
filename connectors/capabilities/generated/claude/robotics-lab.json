@@ -1,109 +1,46 @@
 {
-  "schema_version": "rqm.host-capability-coverage.v1",
+  "schema_version": "rqm.robotics-lab-coverage.v1",
   "host": "claude",
   "product": "robotics",
-  "endpoint": "https://jobs.rqmtechnologies.com/mcp/plugins/robotics",
-  "discovery_tool": "list_buyer_jobs",
-  "search_tool": "search_buyer_jobs",
-  "execution_tool": "run_account_job",
-  "capability_id_source": "descriptor.service_id",
-  "catalog_sha256": "576de9f0dc9a419753cba91629efd7404a2bc988145a83d3242d209e8b033655",
-  "tool_metadata_sha256": "a91ecd24b9de2ff05ffbbe609e4052ce18ed811ff27d532cb08d7a26b3a0531e",
-  "services": [
-    {
-      "service_id": "frame-convention-validation-v1",
-      "descriptor_sha256": "dce1552cd568fa24950fec961d7580162d972108b267b17eb4cdcac854218fb9"
-    },
-    {
-      "service_id": "robotics.analyze-force-disturbance-response.v1",
-      "descriptor_sha256": "2e507c3a8580e00f3bcb768c54d798e775c1ace1b334682715e8eaf0db0c8384"
-    },
-    {
-      "service_id": "robotics.assess-calibration-quality.v1",
-      "descriptor_sha256": "8ad7ae8b602ba6aa7b20c8d4596e470544d3b06b4261b67c8da5fdf13559159b"
-    },
-    {
-      "service_id": "robotics.check-collision-constraints.v1",
-      "descriptor_sha256": "d9ac97f58fc72e32ec64dd05ee8339208030b6507ab21bfce9878abe66428a34"
-    },
-    {
-      "service_id": "robotics.compare-controller-responses.v1",
-      "descriptor_sha256": "822ef51d064b89252ecc4c0f91f740b43c7aafc6dd001e1969a4b180dc8a746a"
-    },
-    {
-      "service_id": "robotics.compare-digital-twin-observations.v1",
-      "descriptor_sha256": "f9ab7554bd7bc7b37c6b48cfc43d97e70bf214055164def744049186d6304ce8"
-    },
-    {
-      "service_id": "robotics.compare-planned-observed-trajectories.v1",
-      "descriptor_sha256": "ed5892ed941147efae3192473b168517447cc3838e5bc8488e0c78571424d5a6"
-    },
-    {
-      "service_id": "robotics.compare-state-estimators.v1",
-      "descriptor_sha256": "b8c4a4aa44753d0862628c6ff32a75de30e64551954a27f93a929c0f6da36af6"
-    },
-    {
-      "service_id": "robotics.compute-actuator-alignment-correction.v1",
-      "descriptor_sha256": "363cf0082c6e93d0cc33e393c9fa6d979d080f02b1e58f0ebce97fcb53837138"
-    },
-    {
-      "service_id": "robotics.diagnose-trajectory-instability.v1",
-      "descriptor_sha256": "30111c9235c93913b1b0c27c79fc6436091ce86bfd274e73871a4b7887a719e9"
-    },
-    {
-      "service_id": "robotics.estimate-fused-state.v1",
-      "descriptor_sha256": "3a86a8871b93b442d0592306a56b800d4a0c1a35d7ef8bab89faf3c1f01918de"
-    },
-    {
-      "service_id": "robotics.normalize-sensor-frames.v1",
-      "descriptor_sha256": "ed65e2f0a1a67bf845cfd420057a96e92b1343eaae7d1629a0c46b8f17e713ea"
-    },
-    {
-      "service_id": "robotics.optimize-disturbance-rejection.v1",
-      "descriptor_sha256": "521b8e804747f6ca5041785a130121c63068cd9e5be175bb3e2f86d6c7bd52c7"
-    },
-    {
-      "service_id": "robotics.optimize-trajectory-to-constraints.v1",
-      "descriptor_sha256": "ee7e4885986120eb3dcc4a637ab65cfa7a8371916e5b31954c70e7792296ecfb"
-    },
-    {
-      "service_id": "robotics.reconstruct-smoothed-trajectory.v1",
-      "descriptor_sha256": "d8aad1ee48cc277dc24178ad93614403a31be1c49bc9398b2210cb832e517a0c"
-    },
-    {
-      "service_id": "robotics.replay-workcell-trace.v1",
-      "descriptor_sha256": "fe406143ae0df3895ca6fcb9acbbe4b98caee760e3c733b467cb9e4849a3ae1a"
-    },
-    {
-      "service_id": "robotics.tune-controller-to-objectives.v1",
-      "descriptor_sha256": "ea0d5c6f5a473a05914d16dba992da037d5c115acb843bbb03d19539406077b8"
-    },
-    {
-      "service_id": "robotics.validate-closed-loop-stability.v1",
-      "descriptor_sha256": "89c3298d570a524af854c273c91588139a54f690c84c5d24106a2f2f69c13f18"
-    },
-    {
-      "service_id": "robotics.validate-kinematic-dynamic-limits.v1",
-      "descriptor_sha256": "4cf05407ffb46533c43a349637172b9ffb07bed7340e5dd0ae3002efb8e71b1d"
-    },
-    {
-      "service_id": "robotics.validate-trajectory-timing.v1",
-      "descriptor_sha256": "d05a3a192834f5b1c9824a2d33f1cb92dd138d6f9c30f546706ae9c4d6547852"
-    }
+  "endpoint": "https://jobs.rqmtechnologies.com/mcp/plugins/robotics-lab",
+  "discovery_tool": "get_robotics_lab_capability",
+  "analysis_tools": [
+    "analyze_robot_trajectory",
+    "analyze_orientation_coverage",
+    "check_frame_chain",
+    "evaluate_hand_eye_calibration"
+  ],
+  "demo_and_validation_tools": [
+    "explore_panda_workcell",
+    "inspect_panda_trajectory",
+    "validate_motion_request"
+  ],
+  "account_tools": [
+    "get_account_balance",
+    "quote_cloud_motion",
+    "submit_cloud_motion",
+    "get_cloud_motion_approval",
+    "recover_cloud_reservation",
+    "resolve_cloud_motion",
+    "cancel_cloud_motion",
+    "get_cloud_motion_status",
+    "get_cloud_motion_result",
+    "get_cloud_motion_artifact",
+    "get_cloud_motion_receipt"
   ],
   "package": {
     "source_path": "connectors/plugins/robotics-lab",
-    "version": "0.5.0",
-    "package_content_sha256": "70fc599bd8830eb3d521ca4155b6aa8037fd6f5775b290db66a36bde5cc24cea",
+    "version": "0.6.0",
+    "package_content_sha256": "cd0de39b8ca003e1101812db4fd79fa984c9dd42be03a09a8eefb2df10d191df",
     "files": {
-      ".claude-plugin/plugin.json": "2b362817c9de0629b11915ca46d56006918d6166313ec5416ad48eefff6b8add",
-      ".mcp.json": "6ceafab82b7c1014cc43e2678fcfa8b1730308ef365785e8bb56f65149be9cff",
-      "skills//robotics-lab/SKILL.md": "fecb427549655edf8e8e129eecc88362e6afbb8dbaa1e688708f0dab4adabc93",
-      ".claude-plugin/icon.png": "d94a23433575108391242b81d9a494e9aa1c4dbfc13e10ac36f0e3df20f1fa88",
-      "README.md": "4e5b9a77e3a3ac73477d9d2e5104ae973683522e19d9b6184d8f3d45c4345cb5",
-      "PRIVACY.md": "44a4eb4641758b25fc1efea718f9bcf74296ea6bdbf4ec6caf23d6082be1c279",
+      ".claude-plugin/plugin.json": "3a79989a34594f6a59cc9d2ce7db74b1ec7913918cccfa9aba22f78741d11589",
+      ".mcp.json": "29049330ff3a811659ea5ed32aceb56dd436bffb9e40bfc1d46a496266df9bba",
+      "skills//robotics-lab/SKILL.md": "2f0a850a3d5418b14e47c35b6283494d3ea9ca1248a81f5af2b96cd90e88d83a",
+      ".claude-plugin/icon.png": "94023ccb60e7c10316bf7a711a3c4a32e58e689ca0bed734405d4e715e4dcbf2",
+      "README.md": "030317e98da7a92d539a448e89f9a986f2806cc19bfd62d9cfc22801c3f3fb87",
+      "PRIVACY.md": "ac4974c1e915116a74bb22ffec1bea3a84cc807b8be086c8540fd12f1833d302",
       "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
-      "NOTICE": "a8b3a23e6b7759e8499615a29fd050e6ad643a53e153f74fa34e751e9e104e74"
+      "NOTICE": "9d5f7ae4f68d7f26ee9f3dc572ff2207e3d53d4c764d246a6f98bad8bf9cc69d"
     }
   },
   "deployed": "not_observed",

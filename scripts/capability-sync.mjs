@@ -178,6 +178,9 @@ export function classify(before, after) {
     host_acceptance: 'not_observed', automatic_publication: false};
 }
 
+const isClaudeLab = (item, host) => host === 'claude' && item.name === 'robotics-lab';
+const labEndpoint = 'https://jobs.rqmtechnologies.com/mcp/plugins/robotics-lab';
+
 function packageEvidence(root, item, host) {
   const base = resolve(root, host === 'chatgpt' ? 'connectors/chatgpt' : host === 'cursor' && item.name === 'robotics-lab' ? 'connectors/cursor' : 'connectors/plugins', item.name);
   const manifestPath = host === 'chatgpt' ? 'plugin.json' : `.${host}-plugin/plugin.json`;
@@ -196,7 +199,7 @@ function packageEvidence(root, item, host) {
   for (const path of new Set(packagePaths)) visit(path);
   const config = json(resolve(base, configPath)).mcpServers;
   assert.deepEqual(Object.keys(config), [item.name]);
-  const connectionEndpoint = host === 'cursor' && item.product === 'quantum'
+  const connectionEndpoint = isClaudeLab(item, host) ? labEndpoint : host === 'cursor' && item.product === 'quantum'
     ? `${endpoint(item.product)}/cursor` : endpoint(item.product);
   assert.equal(config[item.name].url, connectionEndpoint, 'Host endpoint drift');
   if (host === 'cursor') {
@@ -204,7 +207,7 @@ function packageEvidence(root, item, host) {
     assert.deepEqual(config[item.name].auth.scopes, ['jobs.read', 'jobs.run', 'balance.read']);
     assert(!config[item.name].auth.CLIENT_SECRET);
   } else {
-    assert.deepEqual(config[item.name], {type: host === 'chatgpt' ? 'streamable-http' : 'http', url: endpoint(item.product)});
+    assert.deepEqual(config[item.name], {type: host === 'chatgpt' ? 'streamable-http' : 'http', url: connectionEndpoint});
   }
   return {source_path: relative(root, base), version: manifest.version, package_content_sha256: hash(files), files};
 }
@@ -213,6 +216,22 @@ export function generate(contract, root = ROOT) {
   validateContract(contract);
   const artifacts = {};
   for (const item of PRODUCTS) for (const host of HOSTS) {
+    // The Claude Lab now uses named tools, separately from the legacy buyer catalog.
+    if (isClaudeLab(item, host)) {
+      const lab = json(resolve(root, 'connectors/capabilities/claude-robotics.json'));
+      assert.equal(lab.endpoint, labEndpoint);
+      const tools = [lab.discovery_tool, ...lab.analysis_tools, ...lab.demo_and_validation_tools, ...lab.account_tools];
+      assert.equal(tools.length, 19);
+      assert.equal(new Set(tools).size, tools.length);
+      const skill = readFileSync(resolve(root, 'connectors/plugins/robotics-lab/skills/robotics-lab/SKILL.md'), 'utf8');
+      for (const name of tools) assert(skill.includes('`' + name + '`'), 'Missing Claude Lab tool ' + name);
+      artifacts[`${host}/${item.name}.json`] = encode({
+        schema_version: 'rqm.robotics-lab-coverage.v1', host, product: item.product,
+        ...lab, package: packageEvidence(root, item, host),
+        deployed: 'not_observed', host_discovered: 'not_observed', published: 'not_observed',
+      });
+      continue;
+    }
     const source = contract.products[item.product];
     const fixed = validateToolSurface(item.product, source.tools);
     artifacts[`${host}/${item.name}.json`] = encode({

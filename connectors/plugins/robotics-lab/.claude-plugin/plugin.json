@@ -1,22 +1,18 @@
 {
   "name": "robotics-lab",
-  "version": "0.5.0",
-  "description": "Find robotics math services, compare motion and model data, and review results from approved RQM computations.",
+  "displayName": "Robotics Lab",
+  "version": "0.6.0",
+  "description": "Compare recorded robot motion with a plan, measure orientation coverage with QSG, compose coordinate frames and check wrist-camera calibration. Try free examples or supply your own data.",
   "author": {
     "name": "RQM Technologies LLC"
   },
-  "homepage": "https://www.rqmtechnologies.com/",
+  "homepage": "https://www.rqmtechnologies.com/robotics-lab",
   "repository": "https://github.com/RQM-Technologies-dev/rqm-relay-examples",
   "license": "Apache-2.0",
-  "keywords": [
-    "mcp",
-    "robotics",
-    "prepaid-credits"
-  ],
+  "keywords": ["robotics", "calibration", "trajectory", "quaternions", "qsg"],
   "skills": "./skills/",
-  "privacyPolicyUrl": "https://github.com/RQM-Technologies-dev/rqm-relay-examples/blob/main/connectors/plugins/robotics-lab/PRIVACY.md",
+  "privacyPolicyUrl": "https://github.com/RQM-Technologies-dev/rqm-relay-examples/blob/codex/claude-robotics-lab/connectors/plugins/robotics-lab/PRIVACY.md",
   "supportUrl": "https://github.com/RQM-Technologies-dev/rqm-relay-examples/issues",
-  "documentationUrl": "https://github.com/RQM-Technologies-dev/rqm-relay-examples/tree/codex/claude-robotics-lab/connectors/plugins/robotics-lab",
-  "displayName": "Robotics Lab",
+  "documentationUrl": "https://www.rqmtechnologies.com/robotics-lab",
   "icon": "./.claude-plugin/icon.png"
 }

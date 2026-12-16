@@ -29,6 +29,16 @@ describe('capability propagation candidates', () => {
     for (const [path, text] of Object.entries(output)) {
       if (path === 'manifest.json') continue;
       const cell = JSON.parse(text);
+      if (path === 'claude/robotics-lab.json') {
+        expect(text).toEqual(generate(baseline)[path]);
+        expect(cell.endpoint).toBe('https://jobs.rqmtechnologies.com/mcp/plugins/robotics-lab');
+        expect(cell.discovery_tool).toBe('get_robotics_lab_capability');
+        expect(cell.analysis_tools).toHaveLength(4);
+        expect(cell.demo_and_validation_tools).toHaveLength(3);
+        expect(cell.account_tools).toHaveLength(11);
+        expect(cell.services).toBeUndefined();
+        continue;
+      }
       expect(cell.services.some(s => s.service_id === `synthetic-${cell.product}-addition-v1`)).toBe(cell.product === 'robotics');
       const oldServices = baseline.products[cell.product].services;
       expect(cell.services.some(s => oldServices.some(old => old.service_id === s.service_id && old.descriptor_sha256 !== s.descriptor_sha256))).toBe(true);

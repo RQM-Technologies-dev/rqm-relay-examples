@@ -41,12 +41,22 @@ describe("portable product package release", () => {
     expect(config.mcpServers[name].url).toBe(product === "quantum" ? `${endpoint}/cursor` : endpoint);
     expect(config.mcpServers[name].auth.CLIENT_ID).toBe(`rqm-cursor-${product}`);
     expect(config.mcpServers[name].auth.CLIENT_SECRET).toBeUndefined();
-    expect(json(`${base}/.mcp.json`).mcpServers[name]).toEqual({type:"http",url:endpoint});
+    const claudeEndpoint = name === "robotics-lab" ? endpoint + "-lab" : endpoint;
+    expect(json(`${base}/.mcp.json`).mcpServers).toEqual({[name]:{type:"http",url:claudeEndpoint}});
     expect(read(`${base}/LICENSE`)).toContain("Apache License");
     expect(read(`${base}/NOTICE`)).toContain("this plugin folder only");
     const listing = json(`${cursorBase}/listing.json`);
     const skill = read(`${base}/skills/${name}/SKILL.md`);
-    expect(skill).toContain(`product: ${listing.product}`);
+    if (name === "robotics-lab") {
+      expect(skill).toContain(claudeEndpoint);
+      expect(skill).not.toMatch(/list_buyer_jobs|search_buyer_jobs|run_account_job/);
+      expect(skill).toContain("Never switch keys");
+      expect(skill).toContain("example: true");
+      const example = JSON.parse(skill.split("```json")[1].split("```")[0]);
+      expect(example.data.chain[1].transform.position_m).toEqual([0,0.2,0]);
+    } else {
+      expect(skill).toContain(`product: ${listing.product}`);
+    }
     expect(skill).not.toContain("run_buyer_job");
     expect(read(`${base}/README.md`).split(/\s+/).length).toBeGreaterThan(40);
   });
@@ -76,7 +86,7 @@ describe("ChatGPT portable candidates", () => {
 
 
 describe("approved Robotics branding", () => {
-  it("keeps the three host references on identical approved PNG bytes", () => {
+  it("pins metallic B5 to Claude while preserving the legacy Cursor and ChatGPT images", () => {
     const filename = "robotics-d94a234335751083.png";
     const local = `assets/${filename}`;
     const remote = `https://jobs.rqmtechnologies.com/assets/branding/${filename}`;
@@ -85,10 +95,13 @@ describe("approved Robotics branding", () => {
     expect(json(`${plugin}/.cursor-plugin/plugin.json`).logo).toBe(`./${local}`);
     const claude = 'connectors/plugins/robotics-lab';
     const manifest = json(`${claude}/.claude-plugin/plugin.json`);
-    expect(manifest.version).toBe('0.5.0');
+    expect(manifest.version).toBe('0.6.0');
     expect(manifest.mcpServers).toBeUndefined();
     expect(manifest.icon).toBe('./.claude-plugin/icon.png');
-    expect(readFileSync(resolve(root,claude,manifest.icon)).equals(readFileSync(resolve(root,plugin,local)))).toBe(true);
+    const b5 = readFileSync(resolve(root,claude,manifest.icon));
+    expect(createHash("sha256").update(b5).digest("hex")).toBe("94023ccb60e7c10316bf7a711a3c4a32e58e689ca0bed734405d4e715e4dcbf2");
+    expect(manifest.privacyPolicyUrl).toContain("/blob/codex/claude-robotics-lab/");
+    expect(manifest.homepage).toBe("https://www.rqmtechnologies.com/robotics-lab");
     expect(json(`${chatgpt}/plugin.json`).extensions["com.rqmtechnologies.branding"]).toEqual({icon:local,iconUrl:remote});
     expect(json(`${plugin}/listing.json`).icon_url).toBe(remote);
     for (const base of [plugin,chatgpt]) {
