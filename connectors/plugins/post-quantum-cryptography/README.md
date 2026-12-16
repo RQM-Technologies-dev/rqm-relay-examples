@@ -4,7 +4,7 @@ Check how a Go HTTPS service negotiates hybrid TLS with Go and OpenSSL clients. 
 
 ## Getting started
 
-This pilot requires an RQM account and an enrolled GitHub repository. Connect the RQM service in Claude, sign in and review the requested permissions. The repository administrator selects a trusted Go module on main, reviews the workflow and separately enables draft proposals. Contact RQM support if your list is empty or the workflow has changed.
+This pilot requires an RQM account and an enrolled GitHub repository. Connect the RQM service in Claude, sign in and review the requested permissions. The repository administrator selects a trusted Go module on the enrolled default branch, reviews the workflow and separately enables draft proposals. Contact RQM support if your list is empty or the workflow has changed.
 
 ## Try it
 
@@ -20,3 +20,5 @@ A passing check covers fresh loopback connections on the tested revision. Compat
 ## Privacy policy
 
 This plugin sends project aliases and run references to RQM. GitHub runners execute the enrolled project. Keep source, credentials and keys out of chat. See [data handling and revocation](PRIVACY.md).
+
+Keep the receipt and ask for status after a few minutes. Check the tested commit against the latest draft head before review. A changed or missing head leaves the current draft unverified. Connection details and regression results depend on the installed workflow. A missing result is not a pass.
