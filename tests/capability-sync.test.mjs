@@ -33,8 +33,10 @@ describe('capability propagation candidates', () => {
         expect(text).toEqual(generate(baseline)[path]);
         expect(cell.endpoint).toBe('https://jobs.rqmtechnologies.com/mcp/plugins/robotics-lab');
         expect(cell.discovery_tool).toBe('get_robotics_lab_capability');
-        expect(cell.analysis_tools).toHaveLength(4);
-        expect(cell.demo_and_validation_tools).toHaveLength(3);
+        expect(cell.analysis_tools).toHaveLength(10);
+        expect(cell.studio_tools).toHaveLength(14);
+        expect(cell.device_tools).toHaveLength(10);
+        expect(cell.demo_and_validation_tools).toHaveLength(4);
         expect(cell.account_tools).toHaveLength(11);
         expect(cell.services).toBeUndefined();
         continue;

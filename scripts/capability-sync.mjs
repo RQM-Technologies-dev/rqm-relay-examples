@@ -196,7 +196,7 @@ function packageEvidence(root, item, host) {
     else files[path.replace(/^\.\//, '')] = bytesHash(readFileSync(absolute));
   };
   const packagePaths = host === 'chatgpt' ? packageFiles(item) : [manifestPath, configPath, manifest.skills ?? './skills/', ...(manifest.icon === './.claude-plugin/icon.png' ? [manifest.icon] : []), ...['README.md', 'PRIVACY.md', 'LICENSE', 'NOTICE', 'listing.json', 'assets/'].filter(path => existsSync(resolve(base, path)))];
-  for (const path of new Set(packagePaths)) visit(path);
+  for (const path of new Set(packagePaths)) visit(isClaudeLab(item, host) ? path.replace(/\/$/, '') : path);
   const config = json(resolve(base, configPath)).mcpServers;
   assert.deepEqual(Object.keys(config), [item.name]);
   const connectionEndpoint = isClaudeLab(item, host) ? labEndpoint : host === 'cursor' && item.product === 'quantum'
@@ -220,11 +220,20 @@ export function generate(contract, root = ROOT) {
     if (isClaudeLab(item, host)) {
       const lab = json(resolve(root, 'connectors/capabilities/claude-robotics.json'));
       assert.equal(lab.endpoint, labEndpoint);
-      const tools = [lab.discovery_tool, ...lab.analysis_tools, ...lab.demo_and_validation_tools, ...lab.account_tools];
-      assert.equal(tools.length, 19);
+      const tools = [lab.discovery_tool, ...lab.analysis_tools, ...lab.demo_and_validation_tools,
+        ...lab.studio_tools, ...lab.device_tools, ...lab.account_tools];
+      assert.equal(tools.length, 50);
       assert.equal(new Set(tools).size, tools.length);
-      const skill = readFileSync(resolve(root, 'connectors/plugins/robotics-lab/skills/robotics-lab/SKILL.md'), 'utf8');
-      for (const name of tools) assert(skill.includes('`' + name + '`'), 'Missing Claude Lab tool ' + name);
+      const dir = resolve(root, 'connectors/plugins/robotics-lab/skills');
+      const skills = readdirSync(dir).sort();
+      assert.equal(skills.length, 7);
+      const words = new Set();
+      for (const skill of skills) {
+        const body = readFileSync(resolve(dir, skill, 'SKILL.md'), 'utf8');
+        assert(body.startsWith('---\nname: ' + skill + '\ndescription: '), 'Invalid Claude skill ' + skill);
+        for (const word of body.match(/\w+/g)) words.add(word);
+      }
+      for (const name of tools) assert(words.has(name), 'Missing Claude Lab tool ' + name);
       artifacts[`${host}/${item.name}.json`] = encode({
         schema_version: 'rqm.robotics-lab-coverage.v1', host, product: item.product,
         ...lab, package: packageEvidence(root, item, host),

@@ -48,12 +48,16 @@ describe("portable product package release", () => {
     const listing = json(`${cursorBase}/listing.json`);
     const skill = read(`${base}/skills/${name}/SKILL.md`);
     if (name === "robotics-lab") {
-      expect(skill).toContain(claudeEndpoint);
+      const guidance = (id: string) => read(`${base}/skills/${id}/SKILL.md`);
+      expect(read(`${base}/README.md`)).toContain(claudeEndpoint);
       expect(skill).not.toMatch(/list_buyer_jobs|search_buyer_jobs|run_account_job/);
-      expect(skill).toContain("Never switch keys");
-      expect(skill).toContain("example: true");
-      const example = JSON.parse(skill.split("```json")[1].split("```")[0]);
-      expect(example.data.chain[1].transform.position_m).toEqual([0,0.2,0]);
+      expect(skill).toContain("explore_robotics_experiments");
+      expect(guidance("panda-cloud-planning")).toContain("Never switch keys");
+      expect(guidance("analyze-robot-motion")).toContain("example: true");
+      expect(guidance("calibrate-robot-sensors")).toContain("check_frame_chain");
+      expect(guidance("connect-robot-sensors")).toContain("Ordinary sensor pairings accept no commands");
+      expect(guidance("analyze-sensor-sessions")).toContain("Never substitute a simulation");
+      expect(guidance("camera-tasks")).toContain("Never offer physical dispatch on that service");
     } else {
       expect(skill).toContain(`product: ${listing.product}`);
     }
@@ -95,11 +99,11 @@ describe("approved Robotics branding", () => {
     expect(json(`${plugin}/.cursor-plugin/plugin.json`).logo).toBe(`./${local}`);
     const claude = 'connectors/plugins/robotics-lab';
     const manifest = json(`${claude}/.claude-plugin/plugin.json`);
-    expect(manifest.version).toBe('0.6.0');
+    expect(manifest.version).toBe('1.5.0');
     expect(manifest.mcpServers).toBeUndefined();
     expect(manifest.icon).toBe('./.claude-plugin/icon.png');
     const b5 = readFileSync(resolve(root,claude,manifest.icon));
-    expect(createHash("sha256").update(b5).digest("hex")).toBe("94023ccb60e7c10316bf7a711a3c4a32e58e689ca0bed734405d4e715e4dcbf2");
+    expect(createHash("sha256").update(b5).digest("hex")).toBe("24c630bed144eb6750d6ba0a3c93b628bf4d4d65180f864e84b844bbcecddb83");
     expect(manifest.privacyPolicyUrl).toContain("/blob/codex/claude-robotics-lab/");
     expect(manifest.homepage).toBe("https://www.rqmtechnologies.com/robotics-lab");
     expect(json(`${chatgpt}/plugin.json`).extensions["com.rqmtechnologies.branding"]).toEqual({icon:local,iconUrl:remote});

@@ -1,15 +1,15 @@
 {
   "name": "robotics-lab",
   "displayName": "Robotics Lab",
-  "version": "0.6.0",
-  "description": "Compare recorded robot motion with a plan, measure orientation coverage with QSG, compose coordinate frames and check wrist-camera calibration. Try free examples or supply your own data.",
+  "version": "1.5.0",
+  "description": "Explore robot motion, calibrate sensors and compare recordings. Try 16 virtual experiments, pair read-only sensors or run an approved camera simulation. Physical movement is disabled.",
   "author": {
     "name": "RQM Technologies LLC"
   },
   "homepage": "https://www.rqmtechnologies.com/robotics-lab",
   "repository": "https://github.com/RQM-Technologies-dev/rqm-relay-examples",
   "license": "Apache-2.0",
-  "keywords": ["robotics", "calibration", "trajectory", "quaternions", "qsg"],
+  "keywords": ["robotics", "calibration", "trajectory", "quaternions", "qsg", "sensor data", "simulation", "physical AI"],
   "skills": "./skills/",
   "privacyPolicyUrl": "https://github.com/RQM-Technologies-dev/rqm-relay-examples/blob/codex/claude-robotics-lab/connectors/plugins/robotics-lab/PRIVACY.md",
   "supportUrl": "https://github.com/RQM-Technologies-dev/rqm-relay-examples/issues",

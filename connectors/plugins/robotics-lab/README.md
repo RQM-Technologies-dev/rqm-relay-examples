@@ -1,29 +1,31 @@
-# Robotics Lab
+# Robotics Lab 1.5.0 for Claude
 
 ![Robotics Lab gimbal](.claude-plugin/icon.png)
 
-Compare a robot’s recorded path with its plan. Find where the largest error occurred, check whether it repeats at a particular frequency, or trace an unexpected offset through a camera mount. The four numerical analyses accept measurements from different robots and simulators.
+Choose a task in ordinary language. Seven skills cover getting started and virtual experiments, calibration and orientation, motion analysis, sensor connection, recorded signals, camera tasks, and optional Panda cloud jobs. The public service supports sensor observations and simulated camera movement only.
 
-## Try a free example
+Start with “Let me experiment with a virtual robot.” Choose one of sixteen guided experiments. Play the trace, keep a baseline and adjust one variable. Compare the result and download a report. The studio includes an arm, a rover, a camera, a gimbal, an inertial sensor, a pendulum, a sorting conveyor and a thermal chamber. Projects persist when you save a local file.
 
-Ask Claude one question at a time.
+For your own measurements, open a CSV or JSON file in the dashboard or use the separate local bridge. Only the local recorder can start a hardware recording. The virtual recorder generates a simulation.
 
-- “Compare the planned and recorded paths in the synthetic example. What is the peak frequency?”
-- “Show how a wrist can rotate 270° and still miss an axis. Explain the QSG measurements.”
-- “My tool is 10 cm along base X and my camera is 20 cm along tool Y. Both rotations are identity. Where is the camera in the base frame?”
-- “Show the held-out errors in the hand–eye calibration example.”
-- “Replay the Panda obstacle example and explain the modeled clearance.”
+Ask “Which of my sensors can I connect?” An operator selects one named measurement per channel in the offline Device Setup page. The separate bridge can share those channels with a local MCP client. An adapter describes a supported data format. Check compatibility with your exact equipment before connecting.
 
-The first example has 128 samples and a peak at 4 Hz. Switch between the error and spectrum views where supported. Claude can also report the values in text. Quaternionic Spectral Geometry (QSG) describes the distribution of rotations. A separate axis-excitation calculation ranks candidate orientations. Panda is an optional, precomputed 3D demonstration.
+Ask “Show me something surprising about robot motion.” Explore a synthetic Panda configuration or see how three sensors can agree while missing the true angle by eight degrees. No robot, account or credits are needed for the ten CPU analyses and five guided learning paths.
 
-## Bring your own measurements
+Results keeps your measurements intact. Explore changes one simulated variable at a time. The mathematics explains the computation and its assumptions. Discover more opens related lessons. You can also ask for the answer in text.
 
-Provide positions in metres, timestamps in seconds, and unit quaternions in scalar-first order (w, x, y, z). Include frame names and transform directions. Ask Claude to check the inputs before analysis. For a single result, include only the measurements necessary for that question.
+Compare trajectories, frame transforms, calibration and orientation coverage. Rank proposed poses, inspect Jacobians and workspace samples, compare interpolation, generate simulated orientation paths and check sensor agreement. Harmonic ranking and smoothing are experimental. Analyses cannot authorize hardware or certify safety.
 
-## Connection and limits
+The optional Panda workcell is precomputed. Existing account services retain separate access and approval requirements.
 
-This plugin contains instructions and a remote HTTP MCP configuration. It installs no local server, shell command or background process. Claude sends selected tool arguments to [RQM Robotics Lab](https://jobs.rqmtechnologies.com/mcp/plugins/robotics-lab). RQM returns numerical results and, for supported tasks, an interactive view. See the [privacy notice](PRIVACY.md).
+## Physical AI Bridge
 
-The four analyses, Panda replay, sample inspection and draft checks run without RQM sign-in or payment. Separate account operations require authorization. Paid planning depends on availability, prepaid credits, owner policy and human approval in the RQM account. An interrupted run must be recovered using its original identifiers. For an earlier catalog job, use the connection where the job originated.
+Download the optional bridge from [Robotics Lab](https://www.rqmtechnologies.com/robotics-lab). Local access requires operator-selected channels. Choose [Devices and approvals](https://account.rqmtechnologies.com/account/robotics/devices) to pair a read-only sensor or add a hosted simulated camera. Preview marker 7 in chat, review the task in your account, then execute the same approved simulation and inspect its evidence. In an enabled preview installation, a separately enrolled ROS 2 pan–tilt camera supports one supervised pose at a time. The operator reviews it in their account and confirms at the device. Check availability before use.
 
-No tool operates a physical robot or certifies real-world safety. Report product issues through [support](https://github.com/RQM-Technologies-dev/rqm-relay-examples/issues) without private data.
+## Using Claude
+
+Ask Claude to “Show the virtual inertial sensor and find its peak frequency.” With the default settings the peak is 4 Hz. Use Start and the replay slider to inspect each sample. The dashboard displays its own component version.
+
+For a calibration example, ask “What changes when the wrist tilts around a second axis?” For measured data, include frame directions, metres, seconds and scalar-first quaternions (w, x, y, z). Label simulated and measured data separately.
+
+Claude connects to the [hosted MCP service](https://jobs.rqmtechnologies.com/mcp/plugins/robotics-lab). Installing this plugin starts no local process. Of 50 tools, 29 are free without RQM sign-in. Ten device operations and eleven account and cloud operations use your selected account. Cloud planning requires availability, prepaid credits and separate human approval of the exact price and request. Recover interrupted jobs with their original identifiers. See the [privacy notice](PRIVACY.md).

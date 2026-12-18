@@ -5,12 +5,19 @@
   "endpoint": "https://jobs.rqmtechnologies.com/mcp/plugins/robotics-lab",
   "discovery_tool": "get_robotics_lab_capability",
   "analysis_tools": [
-    "analyze_robot_trajectory",
     "analyze_orientation_coverage",
     "check_frame_chain",
-    "evaluate_hand_eye_calibration"
+    "evaluate_hand_eye_calibration",
+    "analyze_robot_trajectory",
+    "recommend_next_orientation",
+    "analyze_robot_singularities",
+    "compare_rotation_interpolation",
+    "analyze_workspace_geometry",
+    "plan_orientation_path",
+    "analyze_orientation_fusion"
   ],
   "demo_and_validation_tools": [
+    "explore_robotics_lab",
     "explore_panda_workcell",
     "inspect_panda_trajectory",
     "validate_motion_request"
@@ -28,17 +35,51 @@
     "get_cloud_motion_artifact",
     "get_cloud_motion_receipt"
   ],
+  "studio_tools": [
+    "explore_device_compatibility",
+    "diagnose_device_connection",
+    "inspect_device_documentation",
+    "open_device_dashboard",
+    "record_sensor_session",
+    "replay_sensor_session",
+    "compare_sensor_sessions",
+    "analyze_sensor_signal",
+    "discover_physical_patterns",
+    "explore_virtual_device",
+    "explore_robotics_experiments",
+    "generate_experiment_report",
+    "manage_robotics_project",
+    "review_device_permissions"
+  ],
+  "device_tools": [
+    "list_connected_devices",
+    "get_device_capabilities",
+    "observe_device_state",
+    "preview_physical_task",
+    "request_task_authorization",
+    "execute_physical_task",
+    "get_physical_task_status",
+    "get_physical_task_result",
+    "cancel_physical_task",
+    "compare_intent_to_outcome"
+  ],
   "package": {
     "source_path": "connectors/plugins/robotics-lab",
-    "version": "0.6.0",
-    "package_content_sha256": "cd0de39b8ca003e1101812db4fd79fa984c9dd42be03a09a8eefb2df10d191df",
+    "version": "1.5.0",
+    "package_content_sha256": "5786079dba73c8491d4d84321c08d96b39b0346a03fab24522eb97b10a569d0f",
     "files": {
-      ".claude-plugin/plugin.json": "3a79989a34594f6a59cc9d2ce7db74b1ec7913918cccfa9aba22f78741d11589",
+      ".claude-plugin/plugin.json": "ab7809fe8dff57eeee920fb2a5d1225fe35e14bdb1c7ee28eaae7fd9add19e0a",
       ".mcp.json": "29049330ff3a811659ea5ed32aceb56dd436bffb9e40bfc1d46a496266df9bba",
-      "skills//robotics-lab/SKILL.md": "2f0a850a3d5418b14e47c35b6283494d3ea9ca1248a81f5af2b96cd90e88d83a",
-      ".claude-plugin/icon.png": "94023ccb60e7c10316bf7a711a3c4a32e58e689ca0bed734405d4e715e4dcbf2",
-      "README.md": "030317e98da7a92d539a448e89f9a986f2806cc19bfd62d9cfc22801c3f3fb87",
-      "PRIVACY.md": "ac4974c1e915116a74bb22ffec1bea3a84cc807b8be086c8540fd12f1833d302",
+      "skills/analyze-robot-motion/SKILL.md": "3228b3ad72bbc99933a4d3df591a1fa3a99986751b51b444c51bfdffb2aafc42",
+      "skills/analyze-sensor-sessions/SKILL.md": "b45e8740ddcec9abe2ca84ad9e652bac40f7b977d1979253f805181545e49e13",
+      "skills/calibrate-robot-sensors/SKILL.md": "8aa41573e1b67eb6f5c78431d7e595fea3792db2b736c32c0496785f5a488eaa",
+      "skills/camera-tasks/SKILL.md": "09261dd906c7bbef2a9e9316def75a922ad08ed2f712f4eb531d956fde626b7b",
+      "skills/connect-robot-sensors/SKILL.md": "0edbf7a34a5316bdd61891d305cc516a0dbc1bfd06f8f3fb7f3c714086bd141e",
+      "skills/panda-cloud-planning/SKILL.md": "456220c2fae1789e521c1992e7ea5f9267a9ef7c0d9dc00853d030a1310cdcbe",
+      "skills/robotics-lab/SKILL.md": "09129cd86b56c758ebd9be848d0df4a005080c454a135ae8318ef60571ddc6b0",
+      ".claude-plugin/icon.png": "24c630bed144eb6750d6ba0a3c93b628bf4d4d65180f864e84b844bbcecddb83",
+      "README.md": "38ebd0e9a86df6f26a3a7b47cb2b365756bf88b32cbdcdf8ebd4481b49a0df88",
+      "PRIVACY.md": "e721b6e8c465746d8a74ddc242b8af65c444e64ece7c1f9c37895a25b2e57dbc",
       "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
       "NOTICE": "9d5f7ae4f68d7f26ee9f3dc572ff2207e3d53d4c764d246a6f98bad8bf9cc69d"
     }

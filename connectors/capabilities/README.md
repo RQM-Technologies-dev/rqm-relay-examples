@@ -116,12 +116,12 @@ appropriate version, run existing validators/packer and complete host review.
 No tool here deploys, changes OAuth grants, funds accounts, executes paid jobs,
 withdraws applications, submits packages, merges PRs or publishes a host listing.
 
-## Claude Robotics Lab 0.6.0
+## Claude Robotics Lab 1.5.0
 
 The Claude Robotics Lab package uses the dedicated computational MCP endpoint.
 Its named tool contract is in `claude-robotics.json`. Only the Cursor and historical
 ChatGPT catalog cells follow the legacy robotics buyer snapshot. Run
 `node scripts/check-claude-robotics.mjs` for an explicit, unauthenticated check of
-the live tool list, free numerical and example paths, missing-data handling and
-viewer resource hashes. The probe does not invoke any account operation or verify
+all 50 names, 29 free examples and checks, missing-data handling and the three
+viewer resource hashes and B5 assets. The probe does not invoke any account operation or verify
 a Claude client's visual rendering.
