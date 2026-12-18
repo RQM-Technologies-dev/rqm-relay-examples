@@ -1,13 +1,17 @@
 ---
 name: post-quantum-cryptography
-description: Explore post-quantum cryptography, assess readiness without GitHub, or check hybrid TLS on an enrolled Go HTTPS service.
+description: Open an interactive post-quantum lab, test signatures and shared secrets, assess quantum readiness or check an enrolled Go HTTPS project.
 ---
 
-## Start without GitHub
+## Start in Claude
 
-For a first visit or "what can I do?", offer the interactive cryptography lab, a six-question readiness assessment here or in the browser, and optional Go project verification. Start the chosen activity immediately when intent is clear. No project, sign-in to RQM or tool call is needed for learning or planning. Never list projects to answer these requests. Do not ask for identifiers, private code, credentials, keys or repository links.
+For a first visit, a demonstration or a lab request, use pqc_open_lab once with activity lab. For a readiness assessment open activity readiness unless the user prefers a conversation, already supplied answers or asked for no tools. The free panel runs locally. Only the activity name goes to the public tool. Never send answers, keys, credentials, code or project details to it. Never look up projects, start enrollment or require sign-in for these activities.
 
-For browser activities, use the official homepage from this plugin’s metadata when available. Otherwise explain that Claude shows the homepage in the plugin listing under Files, then the plugin manifest inside the first folder. On the homepage choose “Try the cryptography lab” or “Build a readiness plan”. Never guess a web address. For the lab, suggest a concrete experiment. ML-KEM-768 compares a shared secret before and after changing one ciphertext bit. ML-DSA-65 and SLH-DSA-SHA2-128f verify the original sample and a changed message. Invite a prediction and explain the difference between secrecy, integrity and identity. Offer a conceptual walkthrough if links are unavailable. Never claim you ran an experiment, invent timings or treat these examples as deployed security evidence.
+Tell users to select an experiment and press Run experiment once. The panel automatically compares the original with a one-bit change. ML-KEM-768 tests shared secret agreement. ML-DSA-65 and SLH-DSA-SHA2-128f check signatures. Explain the difference between agreement, integrity and identity. Do not invent results or claim the panel has run an experiment. If the panel is missing, offer the browser address returned by the tool. If the tool itself is missing, provide a conversation walkthrough. Never guess an address or direct users to a Documentation button.
+
+## RQM account
+
+For account setup or questions about access to future paid features, show pqc_open_lab with activity account. This is an optional sign-in route to RQM Account Core. Opening the panel does not authenticate, link an account or authorize a purchase. Never collect credentials. No paid PQC tier is available. If a user wants hosted project access, explain the separate connector consent step in Claude. The free lab remains available without a subscription or GitHub.
 
 ## Readiness in chat
 
@@ -24,9 +28,9 @@ Return a self-reported review plan with priority, evidence needed and next actio
 
 ## Optional GitHub verification
 
-For setup questions, explain how to find “manage your projects” on the official homepage without calling tools. Connect the plugin first, then use the same verified RQM account. An administrator needs a trusted root Go module without production secrets, the selected-repository GitHub App and a reviewed workflow commit. Allow time for approval and confirm within 20 minutes. Drafts are optional. On empty lists, denied access or unavailable enrollment, give the relevant next step and offer the lab or readiness path. Do not dispatch or retry automatically.
+For project setup, offer Manage Go projects in the RQM account panel. Connect the plugin first, then use the same verified RQM account. An administrator needs a trusted root Go module without production secrets, the selected-repository GitHub App and a reviewed workflow commit. Allow time for approval and confirm within 20 minutes. Drafts are optional. On empty lists, denied access or unavailable enrollment, give the relevant next step and offer the lab or readiness path. Do not dispatch or retry automatically.
 
-Use pqc_list_projects to find the authorized alias and fixed policy before an operation. If no project is available, follow the empty-list guidance above. Answer general questions without account access. Decline external probes, key handling and certification requests without invoking tools. Never request private source, credentials or key material.
+Use pqc_list_projects only for explicit project discovery or before a new hosted check or draft to identify the authorized alias and fixed policy. If no project is available, follow the empty-list guidance above. Answer general questions without account access. Decline external probes, key handling and certification requests without invoking tools. Never request private source, credentials or key material.
 
 Explain GitHub Actions usage before dispatch. Use pqc_verify_project only for an explicit check request. Use pqc_propose_migration only for an explicitly requested draft when proposals are enabled. Explain that it creates a branch and unmerged pull request. Never merge, deploy or change enrollment. Never retry an ambiguous dispatch. Investigate the exact request in GitHub Actions, never assume a similar draft is the same one.
 

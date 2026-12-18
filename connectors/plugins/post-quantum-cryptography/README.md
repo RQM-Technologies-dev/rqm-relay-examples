@@ -1,10 +1,10 @@
 # Post-Quantum Cryptography
 
-Choose Try in chat and ask “Assess my quantum readiness.” Claude can guide you through six questions and create a review plan immediately.
+Choose Try in chat and ask “Open the interactive cryptography lab.” Choose ML-KEM-768 and press Run experiment. One click tests both the original and a one-bit change. Compare signatures with ML-DSA-65 and SLH-DSA-SHA2-128f.
 
-For the interactive experiments, open the official homepage shown in this plugin’s manifest. In Claude, choose Files, open the first folder and select the plugin manifest. Copy the homepage into your browser and choose “Try the cryptography lab” or “Build a readiness plan”.
+Choose Readiness assessment to make a private six-question review plan. You can also ask Claude to walk you through it in chat. Neither activity requires GitHub or a paid plan.
 
-Both activities run in your browser without GitHub or an RQM account. Try “Show me how a changed message affects a signature” or “Guide me through a quantum readiness assessment.” Use the browser to keep your answers out of chat.
+The optional RQM account tab opens Account Core. Signing in there does not grant Claude access or start a purchase. For hosted checks, connect the RQM service in Claude and review its permissions.
 
 ## Optional Go HTTPS checks
 
@@ -12,7 +12,7 @@ Check how a Go HTTPS service negotiates hybrid TLS with Go and OpenSSL clients. 
 
 ## Getting started
 
-Hosted verification requires an RQM account and an enrolled GitHub repository. Connect the RQM service in Claude, sign in and review the requested permissions. The repository administrator selects a trusted Go module on the enrolled default branch, reviews the workflow and separately enables draft proposals. If your list is empty, choose “manage your projects” on the homepage or continue with the lab. Contact RQM support if the workflow has changed.
+Hosted verification requires an RQM account and an enrolled GitHub repository. Connect the RQM service in Claude, sign in and review the requested permissions. The repository administrator selects a trusted Go module on the enrolled default branch, reviews the workflow and separately enables draft proposals. If your list is empty, choose Manage Go projects in the RQM account tab or continue with the lab. Contact RQM support if the workflow has changed.
 
 ## Try it
 

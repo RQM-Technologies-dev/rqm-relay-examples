@@ -24,5 +24,5 @@ it("ships only the hosted Claude PQC integration", () => {
   }
   expect(read("README.md").split(/\s+/).length).toBeGreaterThan(40);
   expect([...new Set(read(`skills/${name}/SKILL.md`).match(/pqc_\w+/g))].sort()).toEqual(
-    ["pqc_list_projects","pqc_propose_migration","pqc_run_status","pqc_verify_project"]);
+    ["pqc_list_projects","pqc_open_lab","pqc_propose_migration","pqc_run_status","pqc_verify_project"]);
 });
