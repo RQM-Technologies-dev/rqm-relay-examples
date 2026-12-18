@@ -1,10 +1,10 @@
 {
   "connectors/plugins/post-quantum-cryptography/.claude-plugin/icon.png": "b93b32d4d2ce5d86bab0cf001717b797360437dd337b566bcd704d1ec5b915e4",
-  "connectors/plugins/post-quantum-cryptography/.claude-plugin/plugin.json": "5c93a6feb74611d01f33bd6bd3a090597b8ab59592e98c4981919df35139aaa1",
+  "connectors/plugins/post-quantum-cryptography/.claude-plugin/plugin.json": "7a90dfa50fb4b5745766cf77bec5c6027ef0524ff24596a04db0d98c06f89b2d",
   "connectors/plugins/post-quantum-cryptography/.mcp.json": "792fe78e36f3445723043b4e8cfcf629690bc1730cab178a15f335f3fc041d56",
   "connectors/plugins/post-quantum-cryptography/LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
   "connectors/plugins/post-quantum-cryptography/NOTICE": "d7823bdd3c3c3b7f982fa6d206f7656295be99695de5acf63aca1cb1c22c7b34",
   "connectors/plugins/post-quantum-cryptography/PRIVACY.md": "4c93e7414b2e5b909b124893ed22bd7d09044ab379eaef1c59b9bc5015e7aa96",
-  "connectors/plugins/post-quantum-cryptography/README.md": "c5859e3caf34f5ea2bc1f23357f8c70d4588f7f0242d63ce324118f7f0d413a1",
-  "connectors/plugins/post-quantum-cryptography/skills/post-quantum-cryptography/SKILL.md": "e9ba738ed00a1a4d06c24afe96c1540357b52479dc7649db8e4ac4f191bd6b37"
+  "connectors/plugins/post-quantum-cryptography/README.md": "563d741201d04829c53c06dcaff353d3a86987cb81f74ac359a6c64575a55f0c",
+  "connectors/plugins/post-quantum-cryptography/skills/post-quantum-cryptography/SKILL.md": "60792cc6e8c27567ab8473f082639f479f03afbadfbee7f2d6da19f1ed07562f"
 }
