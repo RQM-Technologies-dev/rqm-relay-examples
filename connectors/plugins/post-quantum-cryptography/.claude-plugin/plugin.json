@@ -1,9 +1,9 @@
 {
   "name": "post-quantum-cryptography",
   "displayName": "Post-Quantum Cryptography",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "author": {"name": "RQM Technologies LLC"},
-  "description": "Try the interactive cryptography lab and plan your quantum readiness in Claude. No GitHub needed. Optional Go TLS checks.",
+  "description": "Sign and verify files locally with ML-DSA, save private proof fingerprints and explore quantum readiness without GitHub.",
   "homepage": "https://jobs.rqmtechnologies.com/pqc",
   "repository": "https://github.com/RQM-Technologies-dev/rqm-relay-examples",
   "documentationUrl": "https://jobs.rqmtechnologies.com/pqc",

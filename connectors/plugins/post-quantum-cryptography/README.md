@@ -1,5 +1,9 @@
 # Post-Quantum Cryptography
 
+Choose Try in chat and ask “Show me how to sign and verify a file.” In Sign & verify, use a sample or select a file directly in the panel. Do not attach it to the conversation. Choose Sign locally and keep the portable proof separately. Verify it against the original file. Compare its fingerprint through a trusted independent channel.
+
+Use the optional RQM Account Core page to save just the fingerprint and registration time. This private history does not keep a copy of your proof or certify your identity. Each signature uses a fresh disposable key.
+
 Choose Try in chat and ask “Open the interactive cryptography lab.” Choose ML-KEM-768 and press Run experiment. One click tests both the original and a one-bit change. Compare signatures with ML-DSA-65 and SLH-DSA-SHA2-128f.
 
 Choose Readiness assessment to make a private six-question review plan. You can also ask Claude to walk you through it in chat. Neither activity requires GitHub or a paid plan.

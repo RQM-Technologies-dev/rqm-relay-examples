@@ -1,5 +1,7 @@
 # Privacy and access
 
+Signing runs locally. The portable proof includes a file digest, size, public key and signature. Keep the proof safe. It can reveal whether a file matches. The optional account link passes the proof fingerprint through the host to Account Core. Saving requires confirmation and retains the fingerprint and server registration time under your account until removed. No file or key is needed to save a fingerprint.
+
 The inline lab and browser assessment run locally. RQM receives the requested view name when you open the panel. RQM account sign-in opens separately. The panel does not read your account or send assessment answers to Claude. Opening a page can produce access logs. Neither answers nor generated keys are submitted by the lab. Saved reports are yours to protect. Answers typed in chat are subject to the assistant provider’s retention policies.
 
 Claude sends the project alias and operation to RQM Jobs. Status requests include a request identifier and run number. RQM Account Core verifies identity and consent. Enrollment associates the account and connected agent with a GitHub installation, repository, approved workflow and policy. Results can include private repository links. Treat the conversation and receipts as private.

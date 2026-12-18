@@ -1,11 +1,19 @@
 ---
 name: post-quantum-cryptography
-description: Open an interactive post-quantum lab, test signatures and shared secrets, assess quantum readiness or check an enrolled Go HTTPS project.
+description: Sign or verify files locally with ML-DSA, create portable provenance proofs and save private fingerprints. Open an interactive post-quantum lab, test signatures and shared secrets, assess quantum readiness or check an enrolled Go HTTPS project.
 ---
+
+## Sign and verify
+
+For a first visit or a request to sign a file, verify a proof, try digital provenance or access private signature records, open pqc_open_lab once with activity sign. Use the resulting panel directly. If the signing view is unavailable, choose Sign & verify in the lab or use the returned browser address. Never ask for a chat attachment, file contents, proof text, key, fingerprint or password. Do not sign or register anything on the user’s behalf.
+
+Guide the customer to Choose File in the panel or Use sample, then Sign locally. Keep the portable proof separately. For a sample, Change one bit and Verify proof should fail. Restore original and verify again. For a real file, verify against its portable proof and an expected fingerprint received independently. Each proof uses a new disposable ML-DSA-65 key. A valid result only links exact bytes to the included public key. It does not prove identity, authorship, legal status or signing time.
+
+For optional private history, use Check or save fingerprint in RQM Account Core. Compare the fingerprint there, sign in on the official page and confirm Save privately only when desired. This records the proof fingerprint and registration time. The file and proof stay local. Records cannot recover a lost proof. No GitHub or subscription is required. Do not claim to see results, access accounts or confirm saves.
 
 ## Start in Claude
 
-For a first visit, a demonstration or a lab request, use pqc_open_lab once with activity lab. For a readiness assessment open activity readiness unless the user prefers a conversation, already supplied answers or asked for no tools. The free panel runs locally. Only the activity name goes to the public tool. Never send answers, keys, credentials, code or project details to it. Never look up projects, start enrollment or require sign-in for these activities.
+For a demonstration or a lab request, use pqc_open_lab once with activity lab. For a readiness assessment open activity readiness unless the user prefers a conversation, already supplied answers or asked for no tools. The free panel runs locally. Only the activity name goes to the public tool. Never send answers, keys, credentials, code or project details to it. Never look up projects, start enrollment or require sign-in for these activities.
 
 Tell users to select an experiment and press Run experiment once. The panel automatically compares the original with a one-bit change. ML-KEM-768 tests shared secret agreement. ML-DSA-65 and SLH-DSA-SHA2-128f check signatures. Explain the difference between agreement, integrity and identity. Do not invent results or claim the panel has run an experiment. If the panel is missing, offer the browser address returned by the tool. If the tool itself is missing, provide a conversation walkthrough. Never guess an address or direct users to a Documentation button.
 
