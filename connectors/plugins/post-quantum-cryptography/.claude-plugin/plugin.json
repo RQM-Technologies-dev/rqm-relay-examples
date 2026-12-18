@@ -1,9 +1,9 @@
 {
   "name": "post-quantum-cryptography",
   "displayName": "Post-Quantum Cryptography",
-  "version": "0.1.7",
+  "version": "0.1.8",
   "author": {"name": "RQM Technologies LLC"},
-  "description": "Open Files for the cryptography lab or assess quantum readiness in chat. No GitHub needed. Optional Go TLS checks.",
+  "description": "Assess quantum readiness in chat or try the browser cryptography lab without GitHub. Optional hybrid TLS checks for Go.",
   "homepage": "https://jobs.rqmtechnologies.com/pqc",
   "repository": "https://github.com/RQM-Technologies-dev/rqm-relay-examples",
   "documentationUrl": "https://jobs.rqmtechnologies.com/pqc",
