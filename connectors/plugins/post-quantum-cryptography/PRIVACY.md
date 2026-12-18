@@ -1,5 +1,7 @@
 # Privacy and access
 
+The browser lab and assessment run locally. Opening a page can produce access logs. Neither answers nor generated keys are submitted by the lab. Saved reports are yours to protect. Answers typed in chat are subject to the assistant provider’s retention policies.
+
 Claude sends the project alias and operation to RQM Jobs. Status requests include a request identifier and run number. RQM Account Core verifies identity and consent. Enrollment associates the account and connected agent with a GitHub installation, repository, approved workflow and policy. Results can include private repository links. Treat the conversation and receipts as private.
 
 GitHub Actions checks out trusted project code, may fetch dependencies, runs tests with temporary certificates and may create a branch and draft pull request. RQM validates workflow metadata. The plugin does not request application source, production keys or raw job logs. Claude and GitHub apply their own retention policies.

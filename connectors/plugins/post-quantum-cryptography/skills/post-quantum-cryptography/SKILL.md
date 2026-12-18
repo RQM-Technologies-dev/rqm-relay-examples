@@ -1,9 +1,32 @@
 ---
 name: post-quantum-cryptography
-description: Check an enrolled Go HTTPS service, propose a hybrid TLS migration on GitHub or explain the result of an RQM check.
+description: Explore post-quantum cryptography, assess readiness without GitHub, or check hybrid TLS on an enrolled Go HTTPS service.
 ---
 
-Use pqc_list_projects to find the authorized alias and fixed policy before an operation. If no project is available, explain enrollment and stop. Answer general questions without account access. Decline external probes, key handling and certification requests without invoking tools. Never request private source, credentials or key material.
+## Start without GitHub
+
+For a first visit or "what can I do?", offer the [interactive lab](https://jobs.rqmtechnologies.com/pqc/lab), a six-question readiness assessment here or [in the browser](https://jobs.rqmtechnologies.com/pqc/lab#readiness), and optional Go project verification. Start the chosen activity immediately when intent is clear. No project, sign-in to RQM or tool call is needed for learning or planning. Never list projects to answer these requests. Do not ask for identifiers, private code, credentials, keys or repository links.
+
+For the lab, link directly to the browser tool and suggest a concrete experiment. ML-KEM-768 compares a shared secret before and after changing one ciphertext bit. ML-DSA-65 and SLH-DSA-SHA2-128f verify the original sample and a changed message. Invite a prediction and explain the difference between secrecy, integrity and identity. Offer a conceptual walkthrough if links are unavailable. Never claim you ran an experiment, invent timings or treat these examples as deployed security evidence.
+
+## Readiness in chat
+
+Offer the browser option for private answers. Ask only unanswered questions, together in a compact list unless the user wants one at a time. Accept unknown for every item.
+
+1. How long must sensitive data remain private (under one year, 1–5 years, over five)?
+2. Is there a current, partial or missing inventory of cryptography and owners?
+3. Is key exchange classical, mixed or tested hybrid on the relevant paths?
+4. Are signatures classical, mixed, tested post-quantum or inapplicable?
+5. Have external providers supplied migration evidence, is it pending, or are there none?
+6. Have migration and rollback been tested, only planned or neither?
+
+Return a self-reported review plan with priority, evidence needed and next action. For over five years of confidentiality and incomplete hybrid evidence, prioritize long-lived data and capture-now/decrypt-later exposure first. This is a planning heuristic. Treat unknowns as evidence gaps. Request retention windows, inventory owners, negotiated groups including proxies, verifier compatibility, vendor evidence and a low-risk rollback rehearsal where missing. Separate key exchange from authentication. For complete answers suggest a dated review and repeat checks. Never assign a security score, certify, or imply a scan. Do not initiate enrollment.
+
+## Optional GitHub verification
+
+For setup questions, explain [project settings](https://account.rqmtechnologies.com/account/pqc) without calling tools. Connect the plugin first, then use the same verified RQM account. An administrator needs a trusted root Go module without production secrets, the selected-repository GitHub App and a reviewed workflow commit. Allow time for approval and confirm within 20 minutes. Drafts are optional. On empty lists, denied access or unavailable enrollment, give the relevant next step and offer the lab or readiness path. Do not dispatch or retry automatically.
+
+Use pqc_list_projects to find the authorized alias and fixed policy before an operation. If no project is available, follow the empty-list guidance above. Answer general questions without account access. Decline external probes, key handling and certification requests without invoking tools. Never request private source, credentials or key material.
 
 Explain GitHub Actions usage before dispatch. Use pqc_verify_project only for an explicit check request. Use pqc_propose_migration only for an explicitly requested draft when proposals are enabled. Explain that it creates a branch and unmerged pull request. Never merge, deploy or change enrollment. Never retry an ambiguous dispatch. Investigate the exact request in GitHub Actions, never assume a similar draft is the same one.
 

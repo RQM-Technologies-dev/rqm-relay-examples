@@ -1,10 +1,14 @@
 # Post-Quantum Cryptography
 
+[Try the browser lab](https://jobs.rqmtechnologies.com/pqc/lab) or [build a readiness plan](https://jobs.rqmtechnologies.com/pqc/lab#readiness) without GitHub or an RQM account. Try “Show me how a changed message affects a signature” or “Guide me through a quantum readiness assessment.” Use the browser to keep your answers out of chat.
+
+## Optional Go HTTPS checks
+
 Check how a Go HTTPS service negotiates hybrid TLS with Go and OpenSSL clients. Request a draft pull request for a supported Go listener and review the test results before deciding whether to merge.
 
 ## Getting started
 
-This pilot requires an RQM account and an enrolled GitHub repository. Connect the RQM service in Claude, sign in and review the requested permissions. The repository administrator selects a trusted Go module on the enrolled default branch, reviews the workflow and separately enables draft proposals. Contact RQM support if your list is empty or the workflow has changed.
+Hosted verification requires an RQM account and an enrolled GitHub repository. Connect the RQM service in Claude, sign in and review the requested permissions. The repository administrator selects a trusted Go module on the enrolled default branch, reviews the workflow and separately enables draft proposals. Contact RQM support if your list is empty or the workflow has changed.
 
 ## Try it
 
