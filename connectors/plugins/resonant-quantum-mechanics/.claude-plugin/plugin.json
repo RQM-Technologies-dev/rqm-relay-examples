@@ -1,7 +1,7 @@
 {
   "name": "resonant-quantum-mechanics",
-  "version": "0.3.10",
-  "description": "Learn quantum computing with free interactive lessons: predict measurement outcomes, compare them with ideal probabilities, and get plain-language explanations of OpenQASM circuits. No account, credits or hardware needed.",
+  "version": "0.3.0",
+  "description": "Discover and run bounded quantum circuit jobs with prepaid RQM credits and an owner-saved spending policy. No RQM subscription is required.",
   "author": {
     "name": "RQM Technologies LLC"
   },
@@ -11,9 +11,8 @@
   "keywords": [
     "mcp",
     "quantum",
-    "learning",
-    "education",
-    "openqasm"
+    "computation",
+    "prepaid-credits"
   ],
   "skills": "./skills/",
   "mcpServers": "./.mcp.json",

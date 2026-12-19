@@ -2,10 +2,12 @@
 
 Publisher: RQM Technologies LLC. Privacy contact: jvg@rqmtechnologies.com.
 
-Claude sends the selected tool arguments to the RQM quantum service named in this plugin's server configuration. For this plugin's free lessons and explanations, these are the lesson choice, your predictions, settings such as a phase, and any circuit source you ask Claude to explain. No sign-in or account is needed, and no payment information is sent.
+This package sends selected tool arguments to `https://jobs.rqmtechnologies.com/mcp/plugins/quantum`. Discovery sends a short query and product/list filters. Computation sends the selected capability, technical input, idempotency key and maximum price. Retrieval sends a job ID or original idempotency key. Do not send secrets, unnecessary personal information, unrelated files or full conversation history.
 
-RQM uses these inputs to compute the lesson result or explanation and return it. Raw inputs stay out of application diagnostic logs. No fixed deletion period is promised; contact the publisher for details.
+OAuth sign-in uses RQM Account Core at `account.rqmtechnologies.com` and the existing Firebase identity service. The host holds OAuth credentials; the package has no credential store. Each brand/client has a distinct delegated principal. Account Core enforces the saved owner policy and prepaid-credit reservations. Jobs dispatches accepted work to the existing company Workflow and product implementation. Hosting providers process execution data to deliver the service.
 
-The plugin has no local executable, wallet, analytics library or file reader, and it cannot spend or add funds. Claude handles conversations and tool data under its own policies.
+Raw inputs are not written to application diagnostic logs. Necessary execution inputs, results, job state, consent, identity, idempotency records, credit reservations, ledger records and receipts are durably stored for execution, retrieval, recovery and reconciliation. This is not zero retention. This credit contract does not promise the former subscription route's 30-day result-access cutoff. No unverified deletion interval is asserted; contact the publisher for applicable record retention and deletion policies.
 
-Use private email for privacy requests. Keep personal data and private circuits out of public issues.
+The package contains only skills, manifests and remote MCP configuration. It has no local executable, analytics SDK, filesystem reader or wallet. `run_account_job` can spend existing prepaid credits within the owner's saved policy and the submitted price ceiling. The connector cannot fund credits, top up automatically, sign a wallet transaction or cancel a job. Claude/Cursor process and retain conversation/tool data under their own policies.
+
+Use private email for privacy requests. Do not post private inputs, tokens or results in public GitHub issues.
