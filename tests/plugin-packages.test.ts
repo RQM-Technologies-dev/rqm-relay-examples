@@ -118,12 +118,17 @@ describe('Quantum 0.3.3 review boundaries', () => {
     const claude = json(`${base}/.claude-plugin/plugin.json`);
     // Directory policy refuses any text change while plugin.json or PRIVACY.md holds a web
     // address or email, so both stay free of them; the listing keeps its submitted links.
-    expect(claude.version).toBe('0.3.11');
+    expect(claude.version).toBe('0.3.12');
     expect(claude.description).toContain('free');
     for (const text of [read(`${base}/.claude-plugin/plugin.json`), read(`${base}/PRIVACY.md`)])
       expect(text).not.toMatch(/https?:|mailto:|@|www\.|\]\(/);
-    // Keep the explicit server declaration identical to the live directory version.
-    expect(claude.mcpServers).toBe('./.mcp.json');
+    // Claude discovers the root MCP configuration without a second manifest declaration.
+    expect(claude).not.toHaveProperty('mcpServers');
+    expect(json(`${base}/.mcp.json`)).toEqual({
+      mcpServers: { 'resonant-quantum-mechanics': {
+        type: 'http', url: 'https://jobs.rqmtechnologies.com/mcp/plugins/quantum'
+      } }
+    });
     // An update must keep images exactly as in the live version, which ships none.
     expect(existsSync(resolve(root, base, '.claude-plugin/icon.png'))).toBe(false);
     expect(claude.skills).toBe('./skills/');

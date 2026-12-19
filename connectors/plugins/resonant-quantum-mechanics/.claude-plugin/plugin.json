@@ -1,6 +1,6 @@
 {
   "name": "resonant-quantum-mechanics",
-  "version": "0.3.11",
+  "version": "0.3.12",
   "description": "Learn quantum computing with free interactive lessons: predict measurement outcomes, compare them with ideal probabilities, and get plain-language explanations of OpenQASM circuits. No account, credits or hardware needed.",
   "author": {
     "name": "RQM Technologies LLC"
@@ -14,6 +14,5 @@
     "openqasm"
   ],
   "skills": "./skills/",
-  "mcpServers": "./.mcp.json",
   "displayName": "Resonant Quantum Mechanics"
 }
