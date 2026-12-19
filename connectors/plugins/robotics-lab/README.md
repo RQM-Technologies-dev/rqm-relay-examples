@@ -1,6 +1,4 @@
-# Robotics Lab 1.5.3 for Claude
-
-![Robotics Lab gimbal](.claude-plugin/icon.png)
+# Robotics Lab 1.5.4 for Claude
 
 Choose a task in ordinary language. Seven skills cover getting started and virtual experiments, calibration and orientation, motion analysis, sensor connection, recorded signals, camera tasks, and optional Panda cloud jobs. Ordinary sensor channels are read-only. Camera tasks and paid planning jobs can change device or account state.
 

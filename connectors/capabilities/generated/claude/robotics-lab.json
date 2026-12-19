@@ -65,10 +65,10 @@
   ],
   "package": {
     "source_path": "connectors/plugins/robotics-lab",
-    "version": "1.5.3",
-    "package_content_sha256": "6bf7cac05c9d4743756dfa64e3485a86fe3d5a360bda991b753ce2cac7e1e243",
+    "version": "1.5.4",
+    "package_content_sha256": "28a1559c704821164a8c63a5c6db935f4489832955069ec45faf608c72152ef4",
     "files": {
-      ".claude-plugin/plugin.json": "54bc8ac7acba38d95c348651677d531f1a9312dd52ccd87f3501a9ad35e1b3e3",
+      ".claude-plugin/plugin.json": "d8574590a1f8a9a3000995d0ae874fbeadd2bcbc3ad4641548c1253720f23e8c",
       ".mcp.json": "29049330ff3a811659ea5ed32aceb56dd436bffb9e40bfc1d46a496266df9bba",
       "skills/analyze-robot-motion/SKILL.md": "3228b3ad72bbc99933a4d3df591a1fa3a99986751b51b444c51bfdffb2aafc42",
       "skills/analyze-sensor-sessions/SKILL.md": "b45e8740ddcec9abe2ca84ad9e652bac40f7b977d1979253f805181545e49e13",
@@ -77,8 +77,7 @@
       "skills/connect-robot-sensors/SKILL.md": "e1ce5da7ca9345b04dc7201077098d333b01fcd0110aa11fae69da90a5440b44",
       "skills/panda-cloud-planning/SKILL.md": "456220c2fae1789e521c1992e7ea5f9267a9ef7c0d9dc00853d030a1310cdcbe",
       "skills/robotics-lab/SKILL.md": "09129cd86b56c758ebd9be848d0df4a005080c454a135ae8318ef60571ddc6b0",
-      ".claude-plugin/icon.png": "24c630bed144eb6750d6ba0a3c93b628bf4d4d65180f864e84b844bbcecddb83",
-      "README.md": "3edbcb8dadf719714a9476548daba5ee37560e2a9b0d29760dda974500ed548a",
+      "README.md": "e78dd83dcfa6d6559448328729524eafe4b44a607c920e82fccde348168c93f3",
       "PRIVACY.md": "e721b6e8c465746d8a74ddc242b8af65c444e64ece7c1f9c37895a25b2e57dbc",
       "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
       "NOTICE": "9d5f7ae4f68d7f26ee9f3dc572ff2207e3d53d4c764d246a6f98bad8bf9cc69d"

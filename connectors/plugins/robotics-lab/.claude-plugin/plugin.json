@@ -1,7 +1,7 @@
 {
   "name": "robotics-lab",
   "displayName": "Robotics Lab",
-  "version": "1.5.3",
+  "version": "1.5.4",
   "description": "Analyze robot motion, read sensors and run simulations. Request, run or cancel camera tasks and paid cloud jobs. Moving a commissioned camera requires account and local approval.",
   "author": {
     "name": "RQM Technologies LLC"
@@ -13,6 +13,5 @@
   "skills": "./skills/",
   "privacyPolicyUrl": "https://github.com/RQM-Technologies-dev/rqm-relay-examples/blob/codex/claude-robotics-lab/connectors/plugins/robotics-lab/PRIVACY.md",
   "supportUrl": "https://github.com/RQM-Technologies-dev/rqm-relay-examples/issues",
-  "documentationUrl": "https://www.rqmtechnologies.com/robotics-lab",
-  "icon": "./.claude-plugin/icon.png"
+  "documentationUrl": "https://www.rqmtechnologies.com/robotics-lab"
 }

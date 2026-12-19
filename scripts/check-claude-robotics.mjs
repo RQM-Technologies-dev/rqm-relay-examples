@@ -87,7 +87,7 @@ try {
     console.log("PASS",name);
   }
   assert.equal(uris.size,3);
-  const logo = readFileSync(new URL(pkg+manifest.icon,import.meta.url)).toString("base64");
+  const logo = readFileSync(new URL("../tests/fixtures/branding/robotics-b5.png",import.meta.url)).toString("base64");
   for(const uri of uris) {
     const {contents:[doc]}=await client.readResource({uri});
     assert.equal(doc.mimeType,"text/html;profile=mcp-app");

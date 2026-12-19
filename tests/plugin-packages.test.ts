@@ -103,7 +103,7 @@ describe("ChatGPT portable candidates", () => {
 
 
 describe("approved Robotics branding", () => {
-  it("pins metallic B5 to Claude while preserving the legacy Cursor and ChatGPT images", () => {
+  it("pins the hosted B5 reference outside the Claude package while preserving the legacy Cursor and ChatGPT images", () => {
     const filename = "robotics-d94a234335751083.png";
     const local = `assets/${filename}`;
     const remote = `https://jobs.rqmtechnologies.com/assets/branding/${filename}`;
@@ -112,15 +112,18 @@ describe("approved Robotics branding", () => {
     expect(json(`${plugin}/.cursor-plugin/plugin.json`).logo).toBe(`./${local}`);
     const claude = 'connectors/plugins/robotics-lab';
     const manifest = json(`${claude}/.claude-plugin/plugin.json`);
-    expect(manifest.version).toBe('1.5.3');
+    expect(manifest.version).toBe('1.5.4');
     expect(manifest.description).toContain("paid cloud jobs");
     expect(manifest.description).toContain("commissioned camera");
     const overview = read(claude + "/README.md");
     expect(overview).toContain("reserve and spend prepaid RQM credits");
     expect(overview).toContain("local operator confirmation");
     expect(manifest.mcpServers).toBeUndefined();
-    expect(manifest.icon).toBe('./.claude-plugin/icon.png');
-    const b5 = readFileSync(resolve(root,claude,manifest.icon));
+    expect(manifest.icon).toBeUndefined();
+    expect(readdirSync(resolve(root, claude), {recursive: true})).not.toEqual(
+      expect.arrayContaining([expect.stringMatching(/\.(png|jpe?g|gif|svg|webp|woff2?|ttf|otf)$/i)])
+    );
+    const b5 = readFileSync(resolve(root,"tests/fixtures/branding/robotics-b5.png"));
     expect(createHash("sha256").update(b5).digest("hex")).toBe("24c630bed144eb6750d6ba0a3c93b628bf4d4d65180f864e84b844bbcecddb83");
     expect(manifest.privacyPolicyUrl).toContain("/blob/codex/claude-robotics-lab/");
     expect(manifest.homepage).toBe("https://www.rqmtechnologies.com/robotics-lab");
