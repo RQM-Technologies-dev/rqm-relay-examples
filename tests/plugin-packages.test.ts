@@ -113,15 +113,17 @@ describe('Quantum 0.3.3 review boundaries', () => {
 });
 
  describe('Claude package guidance', () => {
-  it('preserves the Claude-only directory identity and free and paid boundaries', () => {
+  it('keeps the Claude directory identity and a free-only learning scope', () => {
     const base = 'connectors/plugins/resonant-quantum-mechanics';
     const claude = json(`${base}/.claude-plugin/plugin.json`);
-    expect(claude.version).toBe('0.3.7');
+    expect(claude.version).toBe('0.3.8');
     // Keep the explicit server declaration identical to the live directory version.
     expect(claude.mcpServers).toBe('./.mcp.json');
+    expect(claude.description).toContain('free');
+    expect(claude.description).not.toContain('prepaid');
     expect(read(`${base}/PRIVACY.md`)).toContain('[Email RQM privately](mailto:jvg@rqmtechnologies.com)');
     for (const [field, file] of [['privacyPolicyUrl', 'PRIVACY.md'], ['documentationUrl', 'README.md']] as const) {
-      expect(claude[field]).toBe(`${claude.repository}/blob/49084729464dea83d5cba78a7daaad51ac9fa35f/${base}/${file}`);
+      expect(claude[field]).toBe(`${claude.repository}/blob/codex/claude-033-lesson-presets/${base}/${file}`);
     }
     expect(claude.skills).toBe('./skills/');
     expect(claude.name).toBe('resonant-quantum-mechanics');
@@ -129,15 +131,17 @@ describe('Quantum 0.3.3 review boundaries', () => {
       [claude.name]: {type: 'http', url: 'https://jobs.rqmtechnologies.com/mcp/plugins/quantum'}
     });
     const skill = read(`${base}/skills/resonant-quantum-mechanics/SKILL.md`);
-    for (const boundary of ['learn_quantum_circuit', 'learn_quantum_gate_order', 'positive available balance',
-      'explicit approval', 'get_settled_hardware_result', 'original idempotency',
-      'settle the original approved charge exactly once']) expect(skill).toContain(boundary);
-    expect(skill).not.toContain('/account/credits');
-    expect(skill).not.toContain('Current CLI discovery reports 52');
+    for (const tool of ['learn_quantum_circuit', 'learn_quantum_gate_order', 'explain_quantum_circuit'])
+      expect(skill).toContain(tool);
+    // The directory package must not drive purchases, quotes or hardware submission.
+    const shipped = skill + read(`${base}/skills/resonant-quantum-mechanics/references/lesson-circuits.md`) + read(`${base}/README.md`);
+    for (const paid of ['get_account_balance', 'review_quantum_experiment_price', 'submit_quantum_experiment',
+      'submit_hardware_execution', 'max_total_price', 'idempotency', 'prepaid', 'quote'])
+      expect(shipped).not.toContain(paid);
   });
 });
 
-it('packages the 19 verified standalone circuits without changing the reviewed inputs', () => {
+it('packages the 19 lesson circuits without changing the reviewed inputs', () => {
   const text = read('connectors/plugins/resonant-quantum-mechanics/skills/resonant-quantum-mechanics/references/lesson-circuits.md');
   // Reconstruct each reviewed circuit from the readable table and keep the original digest.
   const catalog = text.split('\n').filter(line => line.startsWith('| ')).slice(2).map(line => {
@@ -150,15 +154,10 @@ it('packages the 19 verified standalone circuits without changing the reviewed i
     });
     const measurements = [{qubits: qubits === 2 ? [0, 1] : [0], basis: 'Z', register: null}];
     const circuit_ir = {schema_version: '0.2', qubits, operations, measurements, metadata: {}};
-    return JSON.stringify({lesson, id, shots: 100, circuit_ir, basis,
-      standalone_preset: id === 'initial' ? text.match(/standalone_preset (qubits_initial_z_v1)/)?.[1] : undefined});
+    return JSON.stringify({lesson, id, circuit_ir, basis});
   }).join('\n') + '\n';
-  expect(createHash('sha256').update(catalog).digest('hex')).toBe('ede2bba0c905cac08ad5534b38d46b3a187b86db9b228547b2f06470a6ed3f86');
+  expect(createHash('sha256').update(catalog).digest('hex')).toBe('ec6eaf5edf811a34a82a383ba623080e7f79ffe64a23ce69f72c8493d17654ef');
   const rows = catalog.trim().split('\n').map(line => JSON.parse(line));
   expect(rows).toHaveLength(19);
-  expect(rows.every(row => row.shots === 100)).toBe(true);
-  expect(rows.filter(row => row.standalone_preset)).toMatchObject([{
-    lesson: 'qubits', id: 'initial', standalone_preset: 'qubits_initial_z_v1',
-    circuit_ir: {operations: [], measurements: [{qubits: [0], basis: 'Z', register: null}]},
-  }]);
+  expect(rows.filter(row => row.circuit_ir.operations.length === 0)).toMatchObject([{lesson: 'qubits', id: 'initial'}]);
 });
