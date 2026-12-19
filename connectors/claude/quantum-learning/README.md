@@ -14,6 +14,6 @@ The nine read-only tools also cover learning resources, two-qubit state analysis
 
 ## Data and privacy
 
-Claude sends the relevant lesson inputs, search terms, circuit data or amplitudes to the [RQM learning endpoint](https://jobs.rqmtechnologies.com/mcp/plugins/quantum/claude). Use public examples and keep secrets and confidential circuits out of requests. This bundle has no local executable or file reader.
+Claude sends the relevant lesson inputs, search queries, circuit data or amplitudes to the [RQM learning endpoint](https://jobs.rqmtechnologies.com/mcp/plugins/quantum/claude). Use public examples and keep secrets and confidential circuits out of requests. This bundle has no local executable or file reader.
 
 [Privacy policy](https://github.com/RQM-Technologies-dev/rqm-relay-examples/blob/db6fd86752f50e4bf600fc1f997a6ee380b3fded/connectors/plugins/resonant-quantum-mechanics/PRIVACY.md) · [Support](https://github.com/RQM-Technologies-dev/rqm-relay-examples/issues)
