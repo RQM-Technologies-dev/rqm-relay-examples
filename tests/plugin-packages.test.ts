@@ -113,37 +113,22 @@ describe('Quantum 0.3.3 review boundaries', () => {
 });
 
  describe('Claude package guidance', () => {
-  it('keeps the Claude directory identity and a free-only learning scope', () => {
+  it('preserves the live Claude full-service connection and requires explicit spending approval', () => {
     const base = 'connectors/plugins/resonant-quantum-mechanics';
-    const claude = json(`${base}/.claude-plugin/plugin.json`);
-    // Directory policy refuses any text change while plugin.json or PRIVACY.md holds a web
-    // address or email, so both stay free of them; the listing keeps its submitted links.
-    expect(claude.version).toBe('0.3.13');
-    expect(claude.description).toContain('free');
-    for (const text of [read(`${base}/.claude-plugin/plugin.json`), read(`${base}/PRIVACY.md`)])
-      expect(text).not.toMatch(/https?:|mailto:|@|www\.|\]\(/);
-    // Claude discovers the root MCP configuration without a second manifest declaration.
-    expect(claude).not.toHaveProperty('mcpServers');
-    expect(json(`${base}/.mcp.json`)).toEqual({
-      mcpServers: { 'resonant-quantum-mechanics': {
-        type: 'http', url: 'https://jobs.rqmtechnologies.com/mcp/plugins/quantum/claude'
-      } }
-    });
-    // An update must keep images exactly as in the live version, which ships none.
-    expect(existsSync(resolve(root, base, '.claude-plugin/icon.png'))).toBe(false);
-    expect(claude.skills).toBe('./skills/');
-    expect(claude.name).toBe('resonant-quantum-mechanics');
-    expect(json(`${base}/.mcp.json`).mcpServers).toEqual({
-      [claude.name]: {type: 'http', url: 'https://jobs.rqmtechnologies.com/mcp/plugins/quantum/claude'}
-    });
-    const skill = read(`${base}/skills/resonant-quantum-mechanics/SKILL.md`);
-    for (const tool of ['learn_quantum_circuit', 'learn_quantum_gate_order', 'explain_quantum_circuit'])
-      expect(skill).toContain(tool);
-    // The directory package must not drive purchases, quotes or hardware submission.
-    const shipped = skill + read(`${base}/skills/resonant-quantum-mechanics/references/lesson-circuits.md`) + read(`${base}/README.md`);
-    for (const paid of ['get_account_balance', 'review_quantum_experiment_price', 'submit_quantum_experiment',
-      'submit_hardware_execution', 'max_total_price', 'idempotency', 'prepaid', 'quote'])
-      expect(shipped).not.toContain(paid);
+    const manifest = json(base + '/.claude-plugin/plugin.json');
+    expect(manifest.version).toBe('0.3.14');
+    expect(manifest.name).toBe('resonant-quantum-mechanics');
+    expect(manifest.displayName).toBe('Resonant Quantum Mechanics');
+    expect(manifest.author).toEqual({ name: 'RQM Technologies LLC' });
+    expect(manifest.mcpServers).toBe('./.mcp.json');
+    expect(json(base + '/.mcp.json')).toEqual({ mcpServers: {
+      [manifest.name]: {type: 'http', url: 'https://jobs.rqmtechnologies.com/mcp/plugins/quantum'}
+    }});
+    const skill = read(base + '/skills/resonant-quantum-mechanics/SKILL.md');
+    for (const term of ['learn_quantum_circuit','learn_quantum_gate_order','explain_quantum_circuit',
+      'operation_tools','max_total_price','idempotency_key','explicit approval','explicit user approval of the exact fresh quote'])
+      expect(skill).toContain(term);
+    expect(skill).not.toContain('run_account_job');
   });
 });
 

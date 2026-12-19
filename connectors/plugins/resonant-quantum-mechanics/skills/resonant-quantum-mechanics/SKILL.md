@@ -1,9 +1,9 @@
 ---
 name: resonant-quantum-mechanics
-description: Learn quantum computing through free interactive lessons (Qubits, Superposition, Measurement, Interference, Entanglement, Gate Order, Interference Lab) and get plain-language explanations of OpenQASM circuits. Use when someone wants to learn a quantum concept, predict a measurement, or understand a circuit.
+description: Learn quantum computing, explain circuits, discover quantum services and manage explicitly approved software or hardware jobs with RQM.
 ---
 
-This skill uses the free learning and explanation tools of the bundled resonant-quantum-mechanics MCP server (product: quantum). Everything here is free: no RQM account, credits or hardware is involved, and no tool in this skill spends money.
+Use only the bundled resonant-quantum-mechanics connector. Start with the requested task. Keep free learning separate from account operations and paid execution. Never infer spending permission from a lesson, catalog query, plan, quote, sign-in or prior purchase.
 
 ## Lessons
 
@@ -21,9 +21,18 @@ Label every result as an ideal probability from a mathematical model. It is not 
 
 When someone shares OpenQASM 3 source, use explain_quantum_circuit with the exact source. Lead with what the circuit does in plain language, then its supported scope and any uncertainty. A partial explanation is not validation, equivalence checking or hardware qualification. If the tool rejects the source, say so and suggest a concrete fix for the learner to review.
 
-## Boundaries
+## Software jobs
 
-- Start from the learner's goal. Don't ask for account details, balances or device lists.
-- Send only the inputs a tool needs: the lesson choice, predictions or circuit source. Never send unrelated files, secrets or conversation history.
-- This skill doesn't run paid jobs or real hardware. If someone asks for that, explain that this plugin covers free learning and circuit explanations only, and continue with the free lesson or explanation.
-- If a tool is unavailable or returns an error, report it plainly rather than inventing a result.
+Use list_buyer_jobs or search_buyer_jobs with product quantum for public discovery. Match the selected service_id to its tool_name in operation_tools. Check the named tool exists and matches the requested operation. Stop if the mapping, price or inputs are uncertain. Never substitute another service or payment method.
+
+For account requests, use host OAuth. Never ask for tokens or choose a spending policy. Before starting a paid software job, obtain explicit approval for the exact operation, inputs and maximum price. Supply request, max_total_price and a stable idempotency_key to the named operation. Respect all account and policy checks. Do not fund the account.
+
+Preserve the original key and job ID. After an uncertain submission, use list_account_jobs with that key and get_account_job by ID. An empty lookup is inconclusive. Do not issue a replacement charge or retry under a new key.
+
+## Hardware
+
+Only for an explicit hardware request, use list_quantum_hardware and plan_quantum_experiment to check current scope. Ask the user to choose the exact target. Use review_quantum_experiment_price for the selected plan. Show device, circuit, shots, fees, total ceiling, currency and expiry. Stop for price-only or expired quotes, unavailable devices or missing permissions.
+
+Only after explicit user approval of the exact fresh quote, use submit_quantum_experiment with its quote ID, approved digest, currency, maximum charge and a stable submission key. Never transfer approval to a changed quote or target. Delivery or recovery can settle an existing charge. Explain that consequence before taking such action. If status is uncertain, reconcile the original experiment without resubmitting. Do not assume cancellation means a refund.
+
+Send only necessary inputs. Report errors and missing evidence plainly. Do not represent a reservation as a completed job or simulated outcomes as hardware results.
