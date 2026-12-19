@@ -112,7 +112,12 @@ describe("approved Robotics branding", () => {
     expect(json(`${plugin}/.cursor-plugin/plugin.json`).logo).toBe(`./${local}`);
     const claude = 'connectors/plugins/robotics-lab';
     const manifest = json(`${claude}/.claude-plugin/plugin.json`);
-    expect(manifest.version).toBe('1.5.2');
+    expect(manifest.version).toBe('1.5.3');
+    expect(manifest.description).toContain("paid cloud jobs");
+    expect(manifest.description).toContain("commissioned camera");
+    const overview = read(claude + "/README.md");
+    expect(overview).toContain("reserve and spend prepaid RQM credits");
+    expect(overview).toContain("local operator confirmation");
     expect(manifest.mcpServers).toBeUndefined();
     expect(manifest.icon).toBe('./.claude-plugin/icon.png');
     const b5 = readFileSync(resolve(root,claude,manifest.icon));

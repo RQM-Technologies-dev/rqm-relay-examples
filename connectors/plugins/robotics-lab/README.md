@@ -1,8 +1,14 @@
-# Robotics Lab 1.5.2 for Claude
+# Robotics Lab 1.5.3 for Claude
 
 ![Robotics Lab gimbal](.claude-plugin/icon.png)
 
-Choose a task in ordinary language. Seven skills cover getting started and virtual experiments, calibration and orientation, motion analysis, sensor connection, recorded signals, camera tasks, and optional Panda cloud jobs. The public service supports sensor observations and simulated camera movement only.
+Choose a task in ordinary language. Seven skills cover getting started and virtual experiments, calibration and orientation, motion analysis, sensor connection, recorded signals, camera tasks, and optional Panda cloud jobs. Ordinary sensor channels are read-only. Camera tasks and paid planning jobs can change device or account state.
+
+## What Claude can send, change and spend
+
+- **Analysis and files.** Claude sends selected measurements, scenes and instructions to Robotics Lab for analysis. You can generate virtual recordings, compare sessions, edit project data and export reports or project files. Review measurements before sharing them.
+- **Camera tasks.** Claude can read paired devices, submit a target, create a task preview, request operator approval, execute or cancel the task, and retrieve status and results. RQM stores the task and its evidence. Public camera tasks are simulations. On separately commissioned systems, dispatch can move a real ROS 2 pan–tilt camera. Each pose requires account approval, an explicit dispatch request and local operator confirmation. A cancellation request cannot guarantee a physical stop.
+- **Paid Panda cloud planning.** Claude can read your balance, send a scene for a quote, request account approval and submit a job to a compute provider. Submission can reserve and spend prepaid RQM credits up to the exact maximum price you approve in your account. Claude can recover or resolve a reservation, request cancellation and retrieve job status, results, artifacts and receipts. Confirm termination and release of funds before assuming cancellation is complete. The plugin cannot buy credits or change spending limits.
 
 Start with “Let me experiment with a virtual robot.” Choose one of sixteen guided experiments. Play the trace, keep a baseline and adjust one variable. Compare the result and download a report. The studio includes an arm, a rover, a camera, a gimbal, an inertial sensor, a pendulum, a sorting conveyor and a thermal chamber. Projects persist when you save a local file.
 
