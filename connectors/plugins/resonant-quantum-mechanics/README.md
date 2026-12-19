@@ -1,13 +1,15 @@
 # Resonant Quantum Mechanics for Claude
 
-Ask “How does interference change what I measure?” or “Can I try Gate Order?” Choose a lesson and predict the outcomes. Claude can compare your predictions with ideal probabilities in the conversation. Free lessons and supported circuit explanations require no RQM account, credits or hardware. An ideal probability describes a model. It does not measure a device.
+Learn quantum computing by predicting what you'll measure, then checking your prediction. Ask Claude something like "How does interference change what I measure?" or "Can I try Gate Order?" Pick a lesson, make a prediction, and Claude compares it with the ideal probabilities.
 
-You can also explore Qubits, Superposition, Measurement, Entanglement and the Interference Lab. In the lab, choose a phase and whether to include the last Hadamard gate. You can do all 19 previews without spending anything.
+Lessons cover Qubits, Superposition, Measurement, Interference, Entanglement, Gate Order and an Interference Lab, where you choose a phase and whether to include the last Hadamard gate. You can also paste an OpenQASM 3 circuit and ask Claude to explain what it does.
 
-## Optional paid work
+Everything in this plugin is free. It needs no RQM account, credits or quantum hardware, and it never spends money. Results are ideal probabilities from a mathematical model, not measurements from a physical device.
 
-RQM software jobs require prepaid credits, the relevant owner spending policy and approval. A Claude subscription does not supply RQM funds.
+## What the plugin sends
 
-For a separate hardware request, choose one circuit, readout and eligible Braket device. Each 100-shot experiment needs its own fresh quote and explicit approval of the exact maximum charge. A quote alone starts no job. The untouched qubit also needs a device reviewed for measurement alone. If that option is unavailable, continue with the free prediction.
+The plugin connects to the RQM quantum service at `https://jobs.rqmtechnologies.com/mcp/plugins/quantum`. Claude sends only what each tool needs: your lesson choice, your predictions or the circuit source you paste. The plugin has no local program, file reader or analytics. See the [privacy notice](PRIVACY.md) for how RQM handles this data.
 
-A comparison needs separate results for each setting. Keep the original execution ID to reopen a settled result. Delivery can settle a previously approved charge. See the [privacy notice](PRIVACY.md) for data handling.
+## Support
+
+Report problems in the [issue tracker](https://github.com/RQM-Technologies-dev/rqm-relay-examples/issues). Don't post private circuits or personal data there.

@@ -1,7 +1,7 @@
 {
   "name": "resonant-quantum-mechanics",
-  "version": "0.3.7",
-  "description": "Discover and run bounded quantum circuit jobs with prepaid RQM credits and an owner-saved spending policy. No RQM subscription is required.",
+  "version": "0.3.8",
+  "description": "Learn quantum computing with free interactive lessons: predict measurement outcomes, compare them with ideal probabilities, and get plain-language explanations of OpenQASM circuits. No account, credits or hardware needed.",
   "author": {
     "name": "RQM Technologies LLC"
   },
@@ -11,13 +11,14 @@
   "keywords": [
     "mcp",
     "quantum",
-    "computation",
-    "prepaid-credits"
+    "learning",
+    "education",
+    "openqasm"
   ],
   "skills": "./skills/",
   "mcpServers": "./.mcp.json",
-  "privacyPolicyUrl": "https://github.com/RQM-Technologies-dev/rqm-relay-examples/blob/49084729464dea83d5cba78a7daaad51ac9fa35f/connectors/plugins/resonant-quantum-mechanics/PRIVACY.md",
+  "privacyPolicyUrl": "https://github.com/RQM-Technologies-dev/rqm-relay-examples/blob/codex/claude-033-lesson-presets/connectors/plugins/resonant-quantum-mechanics/PRIVACY.md",
   "supportUrl": "https://github.com/RQM-Technologies-dev/rqm-relay-examples/issues",
-  "documentationUrl": "https://github.com/RQM-Technologies-dev/rqm-relay-examples/blob/49084729464dea83d5cba78a7daaad51ac9fa35f/connectors/plugins/resonant-quantum-mechanics/README.md",
+  "documentationUrl": "https://github.com/RQM-Technologies-dev/rqm-relay-examples/blob/codex/claude-033-lesson-presets/connectors/plugins/resonant-quantum-mechanics/README.md",
   "displayName": "Resonant Quantum Mechanics"
 }
