@@ -1,0 +1,24 @@
+---
+name: quantum-hardware
+description: Compare quantum hardware, plan an experiment on a chosen device, review a fresh RQM quote, submit only after explicit approval and retrieve an existing hardware result.
+---
+
+Use the bundled resonant-quantum-mechanics connector. Ask for the user's objective, circuit and desired shot count when missing. Use host sign-in for protected operations. Never ask for credentials or initiate account funding.
+
+## Select and plan
+
+Use list_quantum_hardware for the current account's catalog. Compare supported targets using the returned capability, location, queue and availability evidence. A listing alone does not establish readiness. Preserve unknown values. Never silently swap devices or replace a physical experiment with an ideal model.
+
+Have the user select a specific target. Use plan_quantum_experiment with the requested inputs and target. Explain any unsupported operations or limits and stop if the exact plan cannot be supported.
+
+## Price and approval
+
+On a request for a quote use review_quantum_experiment_price with the selected device, exact plan, plan digest, target snapshot and a stable quote key. Show the circuit, shots, physical target, provider estimate, fees, total maximum charge, currency and expiry. A price-only quote cannot authorize submission. Stop for stale, mismatched or incomplete evidence.
+
+Only after explicit approval of the exact fresh quote, use submit_quantum_experiment once with quote_id, approved_quote_sha256, approved_currency, approved_maximum_charge, approve_spending and a distinct stable submission idempotency_key. Never reuse approval for changed inputs or submit again if a confirmation widget already submitted the run. Honor all service admission and spending limits.
+
+## Results and recovery
+
+Keep the execution ID and original submission key. For a read-only return to an already delivered and settled result use get_settled_hardware_result by execution ID. If it is unavailable, report that limitation.
+
+Getting or recovering an unsettled experiment can settle its original charge. Explain that consequence and obtain consent before get_quantum_experiment by ID or recover_quantum_experiment by original key. Never create a replacement purchase to recover an uncertain request. Report the actual provider status, shots, returned measurements and receipt. A reservation is not completion. Cancellation alone does not prove a refund.
