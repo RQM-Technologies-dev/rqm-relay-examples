@@ -116,9 +116,12 @@ describe('Quantum 0.3.3 review boundaries', () => {
   it('keeps the Claude directory identity and a free-only learning scope', () => {
     const base = 'connectors/plugins/resonant-quantum-mechanics';
     const claude = json(`${base}/.claude-plugin/plugin.json`);
-    // plugin.json and PRIVACY.md stay byte-identical to live 0.3.0: directory policy refuses
-    // text changes to them because they contain web addresses.
-    expect(claude.version).toBe('0.3.0');
+    // Directory policy refuses any text change while plugin.json or PRIVACY.md holds a web
+    // address or email, so both stay free of them; the listing keeps its submitted links.
+    expect(claude.version).toBe('0.3.11');
+    expect(claude.description).toContain('free');
+    for (const text of [read(`${base}/.claude-plugin/plugin.json`), read(`${base}/PRIVACY.md`)])
+      expect(text).not.toMatch(/https?:|mailto:|@|www\.|\]\(/);
     // Keep the explicit server declaration identical to the live directory version.
     expect(claude.mcpServers).toBe('./.mcp.json');
     // An update must keep images exactly as in the live version, which ships none.
