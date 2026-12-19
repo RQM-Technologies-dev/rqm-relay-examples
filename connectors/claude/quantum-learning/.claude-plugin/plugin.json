@@ -1,0 +1,14 @@
+{
+  "name": "rqm-quantum-learning",
+  "displayName": "RQM Quantum Learning",
+  "version": "1.0.0",
+  "description": "Predict quantum measurements, compare gate order and explore entanglement. Get plain-language explanations of OpenQASM 3 circuits with free interactive lessons.",
+  "author": { "name": "RQM Technologies LLC" },
+  "license": "Apache-2.0",
+  "keywords": ["education", "quantum", "openqasm", "physics"],
+  "icon": "./.claude-plugin/icon.png",
+  "skills": "./skills/",
+  "privacyPolicyUrl": "https://github.com/RQM-Technologies-dev/rqm-relay-examples/blob/db6fd86752f50e4bf600fc1f997a6ee380b3fded/connectors/plugins/resonant-quantum-mechanics/PRIVACY.md",
+  "supportUrl": "https://github.com/RQM-Technologies-dev/rqm-relay-examples/issues",
+  "documentationUrl": "https://github.com/RQM-Technologies-dev/rqm-relay-examples/tree/claude/quantum-learning-v1/connectors/claude/quantum-learning"
+}

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "resonant-quantum-mechanics": {
+      "type": "http",
+      "url": "https://jobs.rqmtechnologies.com/mcp/plugins/quantum/claude"
+    }
+  }
+}
