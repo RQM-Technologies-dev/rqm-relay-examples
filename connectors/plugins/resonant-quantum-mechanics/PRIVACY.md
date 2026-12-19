@@ -1,6 +1,6 @@
 # Resonant Quantum Mechanics privacy notice
 
-RQM Technologies LLC operates the remote quantum service. For privacy, retention or deletion requests, email jvg@rqmtechnologies.com privately. Keep credentials and job data out of public issues.
+RQM Technologies LLC operates the remote quantum service. For privacy, retention or deletion requests, use the private email address in the privacy policy linked from the plugin manifest. Keep credentials and job data out of public issues.
 
 ## Information processed
 

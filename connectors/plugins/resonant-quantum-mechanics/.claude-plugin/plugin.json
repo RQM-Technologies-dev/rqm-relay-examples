@@ -1,6 +1,6 @@
 {
   "name": "resonant-quantum-mechanics",
-  "version": "0.3.16",
+  "version": "0.3.17",
   "description": "Explore circuits with free lessons and analysis. Run paid software and hardware jobs with RQM credits. Hardware status checks can settle existing charges.",
   "author": {
     "name": "RQM Technologies LLC"
@@ -15,8 +15,7 @@
     "prepaid-credits"
   ],
   "skills": "./skills/",
-  "mcpServers": "./.mcp.json",
-  "privacyPolicyUrl": "https://github.com/RQM-Technologies-dev/rqm-relay-examples/blob/codex/claude-033-lesson-presets/connectors/plugins/resonant-quantum-mechanics/PRIVACY.md",
+  "privacyPolicyUrl": "https://github.com/RQM-Technologies-dev/rqm-relay-examples/blob/97a93027235ce1aa06976266eb594099972a61a2/connectors/plugins/resonant-quantum-mechanics/PRIVACY.md",
   "supportUrl": "https://github.com/RQM-Technologies-dev/rqm-relay-examples/issues",
   "documentationUrl": "https://github.com/RQM-Technologies-dev/rqm-relay-examples/tree/codex/claude-033-lesson-presets/connectors/plugins/resonant-quantum-mechanics",
   "displayName": "Resonant Quantum Mechanics"
