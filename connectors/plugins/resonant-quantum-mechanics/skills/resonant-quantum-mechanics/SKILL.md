@@ -27,4 +27,10 @@ Require explicit approval of the operation, exact inputs and maximum price. Resp
 
 Only on explicit hardware requests, check list_quantum_hardware and plan_quantum_experiment. Have the user select the target. Use review_quantum_experiment_price and show device, circuit, shots, fees, currency, total ceiling and expiry. Stop for price-only requests, expired quotes, unavailable devices or missing permissions.
 
-Require explicit approval of the exact fresh quote. Any change requires renewed approval. Use submit_quantum_experiment with quote_id, approved_quote_sha256, approved_currency, approved_maximum_charge, approve_spending and a stable idempotency_key. Keep the original identifiers. Reconcile uncertain submissions without resubmitting. Explain possible settlement and obtain consent before delivery or recovery. A reservation does not prove completion. Cancellation does not guarantee a refund.
+Require explicit approval of the exact fresh quote. Any change requires renewed approval. Use submit_quantum_experiment with quote_id, approved_quote_sha256, approved_currency, approved_maximum_charge, approve_spending and a stable idempotency_key. Keep the original identifiers. A reservation does not prove completion.
+
+A workflow budget can authorize separately billable child runs. Explain the cumulative and per-run limits and require explicit approval before committing a budget. Check each child against the approved budget and fresh quote. Never transfer approval between workflows.
+
+## Hardware follow-up
+
+For an already settled result use get_settled_hardware_result with the original execution ID. If unavailable, stop before switching tools. Before using get_quantum_experiment, recover_quantum_experiment, get_hardware_execution, refresh_hardware_execution or get_hardware_receipt, explain that acknowledging delivery can settle the original charge and obtain consent. Reconcile uncertain submissions with the original identifiers without resubmitting. Use cancel_hardware_execution only on explicit request. Report the actual outcome and original refund terms. Cancellation does not guarantee a refund.

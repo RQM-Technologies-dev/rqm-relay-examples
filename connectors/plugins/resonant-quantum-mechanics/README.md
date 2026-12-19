@@ -1,15 +1,19 @@
 # Resonant Quantum Mechanics for Claude
 
-Explore quantum circuits, inspect service descriptions and review experiments. Try a free gate-order lesson or paste a supported OpenQASM 3 circuit for an explanation. Ideal probabilities describe a model and do not establish a physical measurement.
+Try a free gate order lesson, explain an OpenQASM 3 circuit or browse the quantum service catalog. Claude sends the inputs for these tools to RQM. Lesson probabilities describe a mathematical model. They do not establish a hardware measurement.
 
-## Account and cost
+## Account access and paid work
 
-The full-service connector also supports protected RQM account operations. Use the host sign-in flow for account access. Never paste credentials into a chat. Public discovery and lessons require no RQM account.
+Use Claude’s sign-in flow to connect your RQM account. The connector can access your balance, job history, results and receipts. Keep credentials out of chat.
 
-Software computations can spend prepaid credits. Review the selected operation, exact inputs and maximum price before approving a job. An owner-saved spending policy and sufficient balance are required. A Claude subscription does not provide RQM credits.
+Software jobs, including optimization, spend prepaid RQM credits. Check the operation, inputs and maximum price before approving. The account needs sufficient credits and an applicable spending policy.
 
-Hardware has a separate process. A device listing or plan does not authorize execution. Check the exact device, circuit, shots, currency, expiration and maximum charge before approving a fresh quote. Result delivery or recovery can settle an existing charge. If a submission times out, look up the original job before taking any further action.
+For hardware, review the device, circuit, shots, fees, currency, expiry and maximum charge before approving a quote. Submission can reserve credits. Approving a workflow budget can authorize separately billable hardware runs within its limits.
 
-## Data
+## Checking an existing job
 
-Claude sends selected tool inputs to the RQM quantum service. These can include lesson predictions, search queries, circuits, state amplitudes, job references and approved spending limits. Account and job records persist for recovery and reconciliation. See the [privacy notice](PRIVACY.md). Do not put secrets or customer data in support requests.
+Checking hardware status, refreshing an execution, retrieving a receipt or recovering an experiment can settle the original charge when the service acknowledges delivery. For an already settled result, ask for the settled result lookup by execution ID. If it fails, check the consequences before using another tool.
+
+Keep the original job ID and request key. After a timeout, avoid submitting a duplicate. You can request hardware cancellation. The quoted terms govern refunds, and a cancellation request guarantees neither cancellation nor a refund.
+
+See the [privacy notice](PRIVACY.md) for data handling and retention.

@@ -1,17 +1,17 @@
 # Resonant Quantum Mechanics privacy notice
 
-RQM Technologies LLC publishes this plugin. For privacy, retention or deletion questions, email jvg@rqmtechnologies.com privately. Keep secrets, personal data and job results out of public issues.
+RQM Technologies LLC operates the remote quantum service. For privacy, retention or deletion requests, email jvg@rqmtechnologies.com privately. Keep credentials and job data out of public issues.
 
-## What Claude sends
+## Information processed
 
-Claude sends selected tool inputs to the RQM quantum service. Discovery uses search terms and filters. Lessons and analysis may use predictions, circuits or amplitudes. Software jobs include the selected operation, technical inputs, a unique request key and a price ceiling. Hardware requests may include a device, circuit, shot count, quote and approval details. Retrieval uses job identifiers or request keys. Send only what the task requires. Avoid secrets, unrelated files and full conversation histories.
+Claude sends tool inputs to RQM, including for free features. Depending on the task these may include search terms, predictions, circuit source, amplitudes, device choices, shot counts, workflow parameters, job identifiers, request keys, quotes, spending limits and approval records. Share only the information needed for the task.
 
-## Accounts and charges
+RQM Account Core uses Firebase for sign-in. The host manages authorization credentials. Account tools can read the connected account’s balance, jobs, results and receipts. RQM and its hosting and execution providers process data needed to provide the requested services. Hardware providers may receive circuits and execution parameters. Claude handles conversations and tool data under its own policies.
 
-RQM Account Core uses Firebase for sign-in. The host holds the authorization credentials. Each client has a separate delegated identity. The plugin has no credential store, local executable, analytics SDK, file reader or wallet.
+## Jobs and charges
 
-Account Core enforces the account owner’s spending policy and reserves prepaid credits. Approved software jobs can spend credits up to the agreed limit. Hardware submission can reserve credits. Delivery or recovery can settle a charge. Cancellation and refunds are not guaranteed. The connector cannot add credits, enable automatic top-ups or sign wallet transactions.
+Software jobs can spend prepaid credits under the applicable spending policy and price ceiling. Hardware submission can reserve credits. A workflow budget can authorize separately billable runs. Hardware status checks, refreshes, receipt retrieval and recovery can settle an existing charge on acknowledgement of delivery. The connector can request hardware cancellation. Cancellation and refunds depend on execution state and the original quote terms.
 
-## Processing and retention
+## Retention
 
-RQM Jobs sends accepted work to the relevant RQM workflow and service. Hosting providers process data to deliver the service. RQM excludes raw inputs from application diagnostic logs. RQM stores necessary inputs, results, job status, consent, identity, request keys, reservations, ledger entries and receipts for execution, retrieval, recovery and reconciliation. Records may persist beyond 30 days. There is no fixed deletion period promised. Claude handles conversations and tool data under its own policies.
+RQM stores necessary inputs, results, job status, identity, consent, request keys, reservations, ledger entries and receipts for execution, retrieval, recovery and reconciliation. Records may persist beyond 30 days. RQM promises no fixed deletion period.
