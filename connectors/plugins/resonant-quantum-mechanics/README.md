@@ -21,7 +21,9 @@ h q[0];
 
 ## What the plugin sends
 
-The plugin connects to the RQM quantum service at `https://jobs.rqmtechnologies.com/mcp/plugins/quantum/claude`. Claude sends only what each tool needs: your lesson choice, predictions, search terms, circuit or state amplitudes. The plugin has no local program, file reader or analytics. See the [privacy notice](PRIVACY.md) for how RQM handles this data.
+The plugin connects to the [free RQM quantum service](https://jobs.rqmtechnologies.com/mcp/plugins/quantum/claude). Claude sends only what each tool needs: your lesson choice, predictions, search terms, circuit or state amplitudes. The plugin has no local program, file reader or analytics.
+
+[Privacy policy](https://github.com/RQM-Technologies-dev/rqm-relay-examples/blob/db6fd86752f50e4bf600fc1f997a6ee380b3fded/connectors/plugins/resonant-quantum-mechanics/PRIVACY.md)
 
 ## Support
 

@@ -118,7 +118,7 @@ describe('Quantum 0.3.3 review boundaries', () => {
     const claude = json(`${base}/.claude-plugin/plugin.json`);
     // Directory policy refuses any text change while plugin.json or PRIVACY.md holds a web
     // address or email, so both stay free of them; the listing keeps its submitted links.
-    expect(claude.version).toBe('0.3.12');
+    expect(claude.version).toBe('0.3.13');
     expect(claude.description).toContain('free');
     for (const text of [read(`${base}/.claude-plugin/plugin.json`), read(`${base}/PRIVACY.md`)])
       expect(text).not.toMatch(/https?:|mailto:|@|www\.|\]\(/);
@@ -126,7 +126,7 @@ describe('Quantum 0.3.3 review boundaries', () => {
     expect(claude).not.toHaveProperty('mcpServers');
     expect(json(`${base}/.mcp.json`)).toEqual({
       mcpServers: { 'resonant-quantum-mechanics': {
-        type: 'http', url: 'https://jobs.rqmtechnologies.com/mcp/plugins/quantum'
+        type: 'http', url: 'https://jobs.rqmtechnologies.com/mcp/plugins/quantum/claude'
       } }
     });
     // An update must keep images exactly as in the live version, which ships none.
@@ -134,7 +134,7 @@ describe('Quantum 0.3.3 review boundaries', () => {
     expect(claude.skills).toBe('./skills/');
     expect(claude.name).toBe('resonant-quantum-mechanics');
     expect(json(`${base}/.mcp.json`).mcpServers).toEqual({
-      [claude.name]: {type: 'http', url: 'https://jobs.rqmtechnologies.com/mcp/plugins/quantum'}
+      [claude.name]: {type: 'http', url: 'https://jobs.rqmtechnologies.com/mcp/plugins/quantum/claude'}
     });
     const skill = read(`${base}/skills/resonant-quantum-mechanics/SKILL.md`);
     for (const tool of ['learn_quantum_circuit', 'learn_quantum_gate_order', 'explain_quantum_circuit'])
