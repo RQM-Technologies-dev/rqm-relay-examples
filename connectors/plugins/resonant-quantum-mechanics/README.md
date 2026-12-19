@@ -6,9 +6,22 @@ Lessons cover Qubits, Superposition, Measurement, Interference, Entanglement, Ga
 
 Everything in this plugin is free. It needs no RQM account, credits or quantum hardware, and it never spends money. Results are ideal probabilities from a mathematical model, not measurements from a physical device.
 
+## Free Claude connector
+
+Connect using the server URL below. No credentials are needed. Ask for a beginner resource, compare two circuits, or supply a normalized two-qubit state to explore its entanglement. Public hardware descriptions cover processor classes and capabilities. The connector has no live availability, job submission, account or billing tools.
+
+Try asking “What happens if I reverse the two gates in the Gate Order lesson?” or “Explain the probabilities in this circuit.”
+
+```qasm
+OPENQASM 3.0;
+include "stdgates.inc";
+qubit[1] q;
+h q[0];
+```
+
 ## What the plugin sends
 
-The plugin connects to the RQM quantum service at `https://jobs.rqmtechnologies.com/mcp/plugins/quantum`. Claude sends only what each tool needs: your lesson choice, your predictions or the circuit source you paste. The plugin has no local program, file reader or analytics. See the [privacy notice](PRIVACY.md) for how RQM handles this data.
+The plugin connects to the RQM quantum service at `https://jobs.rqmtechnologies.com/mcp/plugins/quantum/claude`. Claude sends only what each tool needs: your lesson choice, predictions, search terms, circuit or state amplitudes. The plugin has no local program, file reader or analytics. See the [privacy notice](PRIVACY.md) for how RQM handles this data.
 
 ## Support
 
