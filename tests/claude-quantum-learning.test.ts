@@ -8,8 +8,8 @@ it("keeps Claude quantum learning scoped to the free connector", () => {
   const manifest = JSON.parse(read(".claude-plugin/plugin.json"));
   expect(manifest.name).toBe("rqm-quantum-learning");
   expect(manifest.version).toBe("1.0.1");
-  expect(manifest.author).toEqual({ name: "RQM Technologies LLC", url: "https://www.rqmtechnologies.com/" });
-  expect(manifest.homepage).toBe(manifest.author.url);
+  expect(manifest.author).toEqual({ name: "RQM Technologies LLC" });
+  expect(manifest.homepage).toBe("https://www.rqmtechnologies.com/");
   expect(manifest.repository).toBe("https://github.com/RQM-Technologies-dev/rqm-relay-examples");
   expect(manifest.privacyPolicyUrl).toMatch(/^https:.*PRIVACY\.md$/);
   expect(manifest).not.toHaveProperty("mcpServers");
