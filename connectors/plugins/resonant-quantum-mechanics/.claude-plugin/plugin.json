@@ -1,6 +1,6 @@
 {
   "name": "resonant-quantum-mechanics",
-  "version": "0.3.14",
+  "version": "0.3.15",
   "description": "Discover and run bounded quantum circuit jobs with prepaid RQM credits and an owner-saved spending policy. No RQM subscription is required.",
   "author": {
     "name": "RQM Technologies LLC"

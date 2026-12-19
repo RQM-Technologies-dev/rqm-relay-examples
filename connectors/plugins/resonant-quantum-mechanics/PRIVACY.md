@@ -1,13 +1,17 @@
 # Resonant Quantum Mechanics privacy notice
 
-Publisher: RQM Technologies LLC. Privacy contact: jvg@rqmtechnologies.com.
+RQM Technologies LLC publishes this plugin. For privacy, retention or deletion questions, email jvg@rqmtechnologies.com privately. Keep secrets, personal data and job results out of public issues.
 
-This package sends selected tool arguments to `https://jobs.rqmtechnologies.com/mcp/plugins/quantum`. Discovery sends a short query and product/list filters. Learning and analysis may send predictions, circuits or amplitudes. Hardware requests may include a selected target, shot count, quote and approval details. Computation sends the selected capability, technical input, idempotency key and maximum price. Retrieval sends a job ID or original idempotency key. Do not send secrets, unnecessary personal information, unrelated files or full conversation history.
+## What Claude sends
 
-OAuth sign-in uses RQM Account Core at `account.rqmtechnologies.com` and the existing Firebase identity service. The host holds OAuth credentials; the package has no credential store. Each brand/client has a distinct delegated principal. Account Core enforces the saved owner policy and prepaid-credit reservations. Jobs dispatches accepted work to the existing company Workflow and product implementation. Hosting providers process execution data to deliver the service.
+Claude sends selected tool inputs to the RQM quantum service. Discovery uses search terms and filters. Lessons and analysis may use predictions, circuits or amplitudes. Software jobs include the selected operation, technical inputs, a unique request key and a price ceiling. Hardware requests may include a device, circuit, shot count, quote and approval details. Retrieval uses job identifiers or request keys. Send only what the task requires. Avoid secrets, unrelated files and full conversation histories.
 
-Raw inputs are not written to application diagnostic logs. Necessary execution inputs, results, job state, consent, identity, idempotency records, credit reservations, ledger records and receipts are durably stored for execution, retrieval, recovery and reconciliation. This is not zero retention. This credit contract does not promise the former subscription route's 30-day result-access cutoff. No unverified deletion interval is asserted; contact the publisher for applicable record retention and deletion policies.
+## Accounts and charges
 
-The package contains only skills, manifests and remote MCP configuration. It has no local executable, analytics SDK, filesystem reader or wallet. Approved software jobs can spend existing prepaid credits within the owner's saved policy and the submitted price ceiling. The connector cannot fund credits, top up automatically, sign a wallet transaction or guarantee cancellation. Hardware submission can reserve credits and delivery can settle a charge. Claude process and retain conversation/tool data under their own policies.
+RQM Account Core uses Firebase for sign-in. The host holds the authorization credentials. Each client has a separate delegated identity. The plugin has no credential store, local executable, analytics SDK, file reader or wallet.
 
-Use private email for privacy requests. Do not post private inputs, tokens or results in public GitHub issues.
+Account Core enforces the account owner’s spending policy and reserves prepaid credits. Approved software jobs can spend credits up to the agreed limit. Hardware submission can reserve credits. Delivery or recovery can settle a charge. Cancellation and refunds are not guaranteed. The connector cannot add credits, enable automatic top-ups or sign wallet transactions.
+
+## Processing and retention
+
+RQM Jobs sends accepted work to the relevant RQM workflow and service. Hosting providers process data to deliver the service. RQM excludes raw inputs from application diagnostic logs. RQM stores necessary inputs, results, job status, consent, identity, request keys, reservations, ledger entries and receipts for execution, retrieval, recovery and reconciliation. Records may persist beyond 30 days. There is no fixed deletion period promised. Claude handles conversations and tool data under its own policies.
