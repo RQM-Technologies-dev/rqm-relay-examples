@@ -1,6 +1,6 @@
 {
   "name": "resonant-quantum-mechanics",
-  "version": "0.3.8",
+  "version": "0.3.9",
   "description": "Learn quantum computing with free interactive lessons: predict measurement outcomes, compare them with ideal probabilities, and get plain-language explanations of OpenQASM circuits. No account, credits or hardware needed.",
   "author": {
     "name": "RQM Technologies LLC"
@@ -17,8 +17,8 @@
   ],
   "skills": "./skills/",
   "mcpServers": "./.mcp.json",
-  "privacyPolicyUrl": "https://github.com/RQM-Technologies-dev/rqm-relay-examples/blob/codex/claude-033-lesson-presets/connectors/plugins/resonant-quantum-mechanics/PRIVACY.md",
+  "privacyPolicyUrl": "https://github.com/RQM-Technologies-dev/rqm-relay-examples/blob/main/connectors/plugins/resonant-quantum-mechanics/PRIVACY.md",
   "supportUrl": "https://github.com/RQM-Technologies-dev/rqm-relay-examples/issues",
-  "documentationUrl": "https://github.com/RQM-Technologies-dev/rqm-relay-examples/blob/codex/claude-033-lesson-presets/connectors/plugins/resonant-quantum-mechanics/README.md",
+  "documentationUrl": "https://github.com/RQM-Technologies-dev/rqm-relay-examples/tree/main/connectors/plugins/resonant-quantum-mechanics",
   "displayName": "Resonant Quantum Mechanics"
 }
