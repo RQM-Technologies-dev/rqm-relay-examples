@@ -116,7 +116,7 @@ describe('Quantum 0.3.3 review boundaries', () => {
   it('keeps the Claude directory identity and a free-only learning scope', () => {
     const base = 'connectors/plugins/resonant-quantum-mechanics';
     const claude = json(`${base}/.claude-plugin/plugin.json`);
-    expect(claude.version).toBe('0.3.9');
+    expect(claude.version).toBe('0.3.10');
     // Keep the explicit server declaration identical to the live directory version.
     expect(claude.mcpServers).toBe('./.mcp.json');
     expect(claude.description).toContain('free');
@@ -128,9 +128,8 @@ describe('Quantum 0.3.3 review boundaries', () => {
     expect(privacy).not.toMatch(/https?:|mailto:|\]\(/);
     expect(claude.privacyPolicyUrl).toBe(`${claude.repository}/blob/main/${base}/PRIVACY.md`);
     expect(claude.documentationUrl).toBe(`${claude.repository}/tree/main/${base}`);
-    const icon = readFileSync(resolve(root, base, '.claude-plugin/icon.png'));
-    expect(icon.subarray(0, 8).toString('hex')).toBe('89504e470d0a1a0a');
-    expect(icon.readUInt32BE(16)).toBe(icon.readUInt32BE(20));
+    // An update must keep images exactly as in the live version, which ships none.
+    expect(existsSync(resolve(root, base, '.claude-plugin/icon.png'))).toBe(false);
     expect(claude.skills).toBe('./skills/');
     expect(claude.name).toBe('resonant-quantum-mechanics');
     expect(json(`${base}/.mcp.json`).mcpServers).toEqual({
