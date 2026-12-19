@@ -1,7 +1,7 @@
 {
   "name": "robotics-lab",
   "displayName": "Robotics Lab",
-  "version": "1.5.0",
+  "version": "1.5.2",
   "description": "Explore robot motion, calibrate sensors and compare recordings. Try 16 virtual experiments, pair read-only sensors or run an approved camera simulation. Physical movement is disabled.",
   "author": {
     "name": "RQM Technologies LLC"

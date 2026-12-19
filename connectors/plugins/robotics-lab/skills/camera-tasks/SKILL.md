@@ -5,7 +5,7 @@ description: Preview a hosted marker-centering simulation, request operator appr
 
 ## Hosted marker simulation
 
-Use the user's selected personal connection. Give [Devices and approvals](https://account.rqmtechnologies.com/account/robotics/devices) for adding the hosted simulator, reviewing a pending goal, enrolling one channel or revoking access. The [bridge and SDK](https://www.rqmtechnologies.com/robotics-lab) are optional for sensor owners. Never ask for codes, tokens or credentials.
+Use the user's selected personal connection. Give [Devices and approvals](https://account.rqmtechnologies.com/account/robotics/devices) for adding the hosted simulator, reviewing a pending goal, enrolling one channel or revoking access. Never ask for codes, tokens or credentials.
 
 Ask which account or camera to use if ambiguous. A request to list devices or preview a pose ends there. Account confirmation is separate from a request to execute. Use the original task and device IDs throughout.
 

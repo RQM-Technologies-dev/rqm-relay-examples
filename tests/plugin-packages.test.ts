@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { readFileSync, existsSync } from "node:fs";
+import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { resolve, relative } from "node:path";
 import { describe, it, expect } from "vitest";
 const root = resolve(import.meta.dirname, "..");
@@ -8,6 +8,19 @@ const json = (path: string) => JSON.parse(read(path));
 const cursorRoot = (name: string) => name === "robotics-lab" ? "connectors/cursor/robotics-lab" : `connectors/plugins/${name}`;
 const brands = ["resonant-quantum-mechanics", "waveengine", "robotics-lab"];
 describe("portable product package release", () => {
+  it("keeps Claude sensor guidance on the declared hosted service", () => {
+    const base = "connectors/plugins/robotics-lab";
+    const docs = ["README.md", ...readdirSync(resolve(root, base, "skills")).map(skill => "skills/" + skill + "/SKILL.md")];
+    for (const file of docs) {
+      expect(read(base + "/" + file), file).not.toMatch(/list_local_devices|get_local_device_capabilities|observe_local_device|local (?:stdio|MCP)|download the optional bridge/i);
+    }
+    const sensor = read(base + "/skills/connect-robot-sensors/SKILL.md");
+    const contract = json("connectors/capabilities/claude-robotics.json");
+    for (const tool of ["list_connected_devices", "get_device_capabilities", "observe_device_state"]) {
+      expect(contract.device_tools).toContain(tool);
+      expect(sensor).toContain(tool);
+    }
+  });
   it("retains the existing Cursor plugin and resolves every new marketplace source", () => {
     const entries = json(".cursor-plugin/marketplace.json").plugins;
     expect(entries.some((entry: {name: string}) => entry.name === "rqm-jobs")).toBe(true);
@@ -99,7 +112,7 @@ describe("approved Robotics branding", () => {
     expect(json(`${plugin}/.cursor-plugin/plugin.json`).logo).toBe(`./${local}`);
     const claude = 'connectors/plugins/robotics-lab';
     const manifest = json(`${claude}/.claude-plugin/plugin.json`);
-    expect(manifest.version).toBe('1.5.0');
+    expect(manifest.version).toBe('1.5.2');
     expect(manifest.mcpServers).toBeUndefined();
     expect(manifest.icon).toBe('./.claude-plugin/icon.png');
     const b5 = readFileSync(resolve(root,claude,manifest.icon));

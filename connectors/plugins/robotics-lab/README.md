@@ -1,4 +1,4 @@
-# Robotics Lab 1.5.0 for Claude
+# Robotics Lab 1.5.2 for Claude
 
 ![Robotics Lab gimbal](.claude-plugin/icon.png)
 
@@ -6,9 +6,9 @@ Choose a task in ordinary language. Seven skills cover getting started and virtu
 
 Start with “Let me experiment with a virtual robot.” Choose one of sixteen guided experiments. Play the trace, keep a baseline and adjust one variable. Compare the result and download a report. The studio includes an arm, a rover, a camera, a gimbal, an inertial sensor, a pendulum, a sorting conveyor and a thermal chamber. Projects persist when you save a local file.
 
-For your own measurements, open a CSV or JSON file in the dashboard or use the separate local bridge. Only the local recorder can start a hardware recording. The virtual recorder generates a simulation.
+For your own measurements, open a CSV or JSON file in the dashboard or request a reading from a paired sensor. Only the local recorder can start a hardware recording. The virtual recorder generates a simulation.
 
-Ask “Which of my sensors can I connect?” An operator selects one named measurement per channel in the offline Device Setup page. The separate bridge can share those channels with a local MCP client. An adapter describes a supported data format. Check compatibility with your exact equipment before connecting.
+Ask “Which of my sensors can I connect?” An operator selects one named measurement per channel in the offline Device Setup page. Claude can read only channels shared with the selected account through the hosted service. An adapter describes a supported data format. Check compatibility with your exact equipment before connecting.
 
 Ask “Show me something surprising about robot motion.” Explore a synthetic Panda configuration or see how three sensors can agree while missing the true angle by eight degrees. No robot, account or credits are needed for the ten CPU analyses and five guided learning paths.
 
@@ -18,9 +18,9 @@ Compare trajectories, frame transforms, calibration and orientation coverage. Ra
 
 The optional Panda workcell is precomputed. Existing account services retain separate access and approval requirements.
 
-## Physical AI Bridge
+## Paired devices
 
-Download the optional bridge from [Robotics Lab](https://www.rqmtechnologies.com/robotics-lab). Local access requires operator-selected channels. Choose [Devices and approvals](https://account.rqmtechnologies.com/account/robotics/devices) to pair a read-only sensor or add a hosted simulated camera. Preview marker 7 in chat, review the task in your account, then execute the same approved simulation and inspect its evidence. In an enabled preview installation, a separately enrolled ROS 2 pan–tilt camera supports one supervised pose at a time. The operator reviews it in their account and confirms at the device. Check availability before use.
+Choose [Devices and approvals](https://account.rqmtechnologies.com/account/robotics/devices) to pair a read-only sensor or add a hosted simulated camera. Preview marker 7 in chat, review the task in your account, then execute the same approved simulation and inspect its evidence. In an enabled preview installation, a separately enrolled ROS 2 pan–tilt camera supports one supervised pose at a time. The operator reviews it in their account and confirms at the device. Check availability before use.
 
 ## Using Claude
 
