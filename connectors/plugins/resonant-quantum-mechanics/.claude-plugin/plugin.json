@@ -1,7 +1,7 @@
 {
   "name": "resonant-quantum-mechanics",
-  "version": "0.3.18",
-  "description": "Explore circuits with free lessons and analysis. Run paid software and hardware jobs with RQM credits. Hardware status checks can settle existing charges.",
+  "version": "0.3.19",
+  "description": "Send circuits to RQM for free analysis or paid software and hardware jobs. Access accounts, quote and approve budgets, spend credits, request cancellation and manage workflows. Hardware checks can settle charges.",
   "author": {
     "name": "RQM Technologies LLC"
   },
