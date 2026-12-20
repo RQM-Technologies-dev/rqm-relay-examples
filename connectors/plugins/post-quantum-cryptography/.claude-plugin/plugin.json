@@ -1,9 +1,9 @@
 {
   "name": "post-quantum-cryptography",
   "displayName": "Post-Quantum Cryptography",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "author": {"name": "RQM Technologies LLC"},
-  "description": "Sign and verify files locally with ML-DSA, save private proof fingerprints and explore quantum readiness without GitHub.",
+  "description": "Encrypt and decrypt files locally with hybrid age, verify ML-DSA signatures and explore quantum readiness without GitHub.",
   "homepage": "https://jobs.rqmtechnologies.com/pqc",
   "repository": "https://github.com/RQM-Technologies-dev/rqm-relay-examples",
   "documentationUrl": "https://jobs.rqmtechnologies.com/pqc",

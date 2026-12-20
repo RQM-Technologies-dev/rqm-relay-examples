@@ -26,3 +26,10 @@ it("ships only the hosted Claude PQC integration", () => {
   expect([...new Set(read(`skills/${name}/SKILL.md`).match(/pqc_\w+/g))].sort()).toEqual(
     ["pqc_list_projects","pqc_open_lab","pqc_propose_migration","pqc_run_status","pqc_verify_project"]);
 });
+
+it("routes file encryption only through the local lab view", () => {
+  const instructions = read(`skills/${name}/SKILL.md`);
+  expect(instructions).toContain("pqc_open_lab once with activity encrypt");
+  expect(instructions).toContain("Never request attachments");
+  expect(read("PRIVACY.md")).toContain("does not upload selected files");
+});

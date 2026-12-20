@@ -1,5 +1,7 @@
 # Privacy and access
 
+File encryption and decryption run in the browser. The lab does not upload selected files, keys or passphrases. It does not store them in your account. The locked key download is protected by your passphrase. Decrypted downloads contain readable data. Your download folder, backups, password manager and browser extensions are under your control. Avoid synced folders and keep your passphrase separate.
+
 Signing runs locally. The portable proof includes a file digest, size, public key and signature. Keep the proof safe. It can reveal whether a file matches. The optional account link passes the proof fingerprint through the host to Account Core. Saving requires confirmation and retains the fingerprint and server registration time under your account until removed. No file or key is needed to save a fingerprint.
 
 The inline lab and browser assessment run locally. RQM receives the requested view name when you open the panel. RQM account sign-in opens separately. The panel does not read your account or send assessment answers to Claude. Opening a page can produce access logs. Neither answers nor generated keys are submitted by the lab. Saved reports are yours to protect. Answers typed in chat are subject to the assistant provider’s retention policies.

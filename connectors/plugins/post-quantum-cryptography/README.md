@@ -1,5 +1,7 @@
 # Post-Quantum Cryptography
 
+Ask “Help me encrypt a file locally.” Use Encrypt & decrypt in the panel. Create keys and download the locked key and public recipient separately, or select someone else's verified public recipient. Encrypt files up to 32 MiB. To decrypt, choose the encrypted file, your locked key and your passphrase. Test recovery before deleting any original. Use a local folder without cloud sync. If downloads are blocked, restart in the browser lab. Never attach files or paste secrets in chat.
+
 Choose Try in chat and ask “Show me how to sign and verify a file.” In Sign & verify, use a sample or select a file directly in the panel. Do not attach it to the conversation. Choose Sign locally and keep the portable proof separately. Verify it against the original file. Compare its fingerprint through a trusted independent channel.
 
 Use the optional RQM Account Core page to save just the fingerprint and registration time. This private history does not keep a copy of your proof or certify your identity. Each signature uses a fresh disposable key.

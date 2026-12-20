@@ -1,7 +1,13 @@
 ---
 name: post-quantum-cryptography
-description: Sign or verify files locally with ML-DSA, create portable provenance proofs and save private fingerprints. Open an interactive post-quantum lab, test signatures and shared secrets, assess quantum readiness or check an enrolled Go HTTPS project.
+description: Encrypt and decrypt files locally with hybrid age. Sign or verify files locally with ML-DSA, create portable provenance proofs and save private fingerprints. Open an interactive post-quantum lab, test signatures and shared secrets, assess quantum readiness or check an enrolled Go HTTPS project.
 ---
+
+## Encrypt and decrypt
+
+For local file encryption, decryption or creating hybrid recipient keys, open pqc_open_lab once with activity encrypt. Send only the activity. Never request attachments, file names, passphrases, keys or ciphertext in chat. Explain that the user performs every operation in the panel. If downloads are blocked, open the returned browser link and start there. No state transfers.
+
+To receive files, choose Create keys, use a unique strong passphrase and save both files outside synced folders. Keep the locked key and passphrase private and separate. Share only the public recipient file. Nothing here recovers lost keys or passphrases. For Encrypt, choose a local file up to 32 MiB, select the public recipient and independently confirm its fingerprint. Save the encrypted .age file. For Decrypt, select that file and the matching locked key and enter the passphrase locally. Save the recovered bytes and check them before deleting originals. The preview uses hybrid ML-KEM-768 and X25519 with age. It does not authenticate the sender or hide file size. Never claim to see results or certify security.
 
 ## Sign and verify
 
