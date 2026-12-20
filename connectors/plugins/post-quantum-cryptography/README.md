@@ -1,5 +1,7 @@
 # Post-Quantum Cryptography
 
+Ask “Which file changed? Show me the three-file demo.” Choose **Run three-file demo** to see a one-bit edit detected. Choose **Open batch signing** for your own files. Select up to 50 files in the browser, sign and save one JSON proof. To check the set later, select the files and proof, add a fingerprint received independently and choose **Verify batch**. No account or GitHub connection is needed for the lab.
+
 Ask “Help me encrypt a file locally.” In Encrypt & decrypt, try the disposable sample or choose Open file encryption to work with real files in the browser lab. Create keys and download the locked key and public recipient separately, or select someone else's verified public recipient. Encrypt files up to 32 MiB. To decrypt, choose the encrypted file, your locked key and your passphrase. Test recovery before deleting any original. Use a local folder without cloud sync. Never attach files or paste secrets in chat.
 
 Choose Try in chat and ask “Show me how to sign and verify a file.” In Sign & verify, use a sample or select a file directly in the panel. Do not attach it to the conversation. Choose Sign locally and keep the portable proof separately. Verify it against the original file. Compare its fingerprint through a trusted independent channel.

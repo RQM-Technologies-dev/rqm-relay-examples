@@ -33,3 +33,10 @@ it("routes file encryption only through the local lab view", () => {
   expect(instructions).toContain("Never request attachments");
   expect(read("PRIVACY.md")).toContain("does not upload selected files");
 });
+
+it("routes collections to the batch activity with a private browser handoff", () => {
+  const instructions = read(`skills/${name}/SKILL.md`);
+  expect(instructions).toContain("pqc_open_lab once with activity batch");
+  expect(instructions).toContain("Never request files, filenames, proofs");
+  expect(read("PRIVACY.md")).toContain("sensitive metadata");
+});

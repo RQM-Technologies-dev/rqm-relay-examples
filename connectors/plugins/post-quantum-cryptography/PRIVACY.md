@@ -1,5 +1,7 @@
 # Privacy and access
 
+Batch signing and verification take place locally. The exported JSON contains file names, sizes, digests, public keys and signatures. Protect it as sensitive metadata. No file contents or secret keys are bundled. The lab discards the signing keys after use. Files and batch proofs are never submitted to chat or stored in your account by this tool.
+
 File encryption and decryption run in the browser. The lab does not upload selected files, keys or passphrases. It does not store them in your account. The locked key download is protected by your passphrase. Decrypted downloads contain readable data. Your download folder, backups, password manager and browser extensions are under your control. Avoid synced folders and keep your passphrase separate.
 
 Signing runs locally. The portable proof includes a file digest, size, public key and signature. Keep the proof safe. It can reveal whether a file matches. The optional account link passes the proof fingerprint through the host to Account Core. Saving requires confirmation and retains the fingerprint and server registration time under your account until removed. No file or key is needed to save a fingerprint.

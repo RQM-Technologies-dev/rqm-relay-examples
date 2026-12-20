@@ -1,7 +1,13 @@
 ---
 name: post-quantum-cryptography
-description: Encrypt and decrypt files locally with hybrid age. Sign or verify files locally with ML-DSA, create portable provenance proofs and save private fingerprints. Open an interactive post-quantum lab, test signatures and shared secrets, assess quantum readiness or check an enrolled Go HTTPS project.
+description: Sign and verify batches of files locally. Detect changed, missing and extra files. Encrypt and decrypt files locally with hybrid age. Sign or verify files locally with ML-DSA, create portable provenance proofs and save private fingerprints. Open an interactive post-quantum lab, test signatures and shared secrets, assess quantum readiness or check an enrolled Go HTTPS project.
 ---
+
+## Sign or verify several files
+
+For several files, a batch proof or a collection integrity check, open pqc_open_lab once with activity batch. Send only the activity. Offer Run three-file demo in the panel for a quick example. For real files show the returned browser_url as a clickable link and choose Open batch signing before selecting any files. Never request files, filenames, proofs, keys or fingerprints in chat. No GitHub or account is needed. The user performs all file operations locally.
+
+To sign, select 1 to 50 uniquely named files up to 32 MiB each and 128 MiB total. Use Sign batch, then Save batch proof. The JSON reveals names, sizes, hashes, public keys and signatures. Keep the batch fingerprint separately through a trusted channel. A standalone proof covers only one file's bytes. To verify, select the files in any order, select the batch proof, enter the independent fingerprint when available and choose Verify batch. Explain changed, missing or unexpected entries. Renaming a file counts as a missing name and an unexpected one. A valid proof without an independent fingerprint cannot rule out substitution of the entire set. Disposable signatures establish neither identity nor signing time. Do not claim to see the results.
 
 ## Encrypt and decrypt
 
