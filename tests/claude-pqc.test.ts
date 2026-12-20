@@ -40,3 +40,17 @@ it("routes collections to the batch activity with a private browser handoff", ()
   expect(instructions).toContain("Never request files, filenames, proofs");
   expect(read("PRIVACY.md")).toContain("sensitive metadata");
 });
+
+it("prioritizes the embedded batch demo for discovery and multi-file requests", () => {
+  const skill = read(`skills/${name}/SKILL.md`);
+  const intro = skill.split("## Sign or verify several files")[0];
+  for (const phrase of ["Which file changed?", "show me which of three files changed", "Please walk me through what it can do"]) {
+    const rule = intro.split("\n").find(line => line.startsWith("- ") && line.includes(phrase));
+    expect(rule).toContain('pqc_open_lab({"activity":"batch"})');
+  }
+  expect(skill).not.toMatch(/For a first visit or|For a demonstration or a lab request/);
+  expect(skill).toContain("choose Batch signing in the panel");
+  expect(skill).toContain("verify a single-file proof");
+  const { description } = JSON.parse(read(".claude-plugin/plugin.json"));
+  expect(description).toMatch(/^Which file changed\?.*three-file demo.*without a GitHub or RQM account/);
+});

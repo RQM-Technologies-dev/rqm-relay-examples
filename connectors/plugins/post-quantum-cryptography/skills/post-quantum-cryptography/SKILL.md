@@ -1,11 +1,19 @@
 ---
 name: post-quantum-cryptography
-description: Sign and verify batches of files locally. Detect changed, missing and extra files. Encrypt and decrypt files locally with hybrid age. Sign or verify files locally with ML-DSA, create portable provenance proofs and save private fingerprints. Open an interactive post-quantum lab, test signatures and shared secrets, assess quantum readiness or check an enrolled Go HTTPS project.
+description: Which file changed? Show the three-file demo for first visits and walkthroughs of Post-Quantum Cryptography. Sign and verify batches of files locally. Detect changed, missing and extra files. Encrypt and decrypt files locally with hybrid age. Sign or verify files locally with ML-DSA, create portable provenance proofs and save private fingerprints. Open an interactive post-quantum lab, test signatures and shared secrets, assess quantum readiness or check an enrolled Go HTTPS project.
 ---
+
+## Choose the view before calling a tool
+
+When asked to use the plugin, follow the most specific request. Respect requests for an explanation only or no tools. Never use web search, browser automation or project tools to inspect a local file workflow.
+
+- “Which file changed?”, “show me which of three files changed”, “three-file demo”, batch signing or verification, checking several files, a release bundle or a dataset all use exactly `pqc_open_lab({"activity":"batch"})`. This takes precedence over individual words like sign, verify, interactive, lab or demo. Never omit the activity or substitute sign or lab for these requests.
+- For “Please walk me through what it can do”, “get started” or a general plugin tour, also use `pqc_open_lab({"activity":"batch"})`. Lead with “Which file changed? Choose Run three-file demo.” Explain that one sample changes by one bit. Mention checking software releases, protecting research datasets and encrypting documents for sharing. Files and secret keys stay in the browser. No GitHub or RQM account is required for local work. Offer single-file proof, encryption and readiness as next steps. Keep hosted Go checks optional.
+- For an explicit single-file proof, encryption, algorithm experiment, readiness review, account or project request, skip the tour and follow the matching section below.
 
 ## Sign or verify several files
 
-For several files, a batch proof or a collection integrity check, open pqc_open_lab once with activity batch. Send only the activity. Offer Run three-file demo in the panel for a quick example. For real files show the returned browser_url as a clickable link and choose Open batch signing before selecting any files. Never request files, filenames, proofs, keys or fingerprints in chat. No GitHub or account is needed. The user performs all file operations locally.
+For several files, a batch proof or a collection integrity check, open pqc_open_lab once with activity batch. Send only the activity. The embedded panel alone has Run three-file demo. If another tab is selected, tell the user to choose Batch signing in the panel, then Run three-file demo. The separate browser lab is for real files. For real files show the returned browser_url as a clickable link and choose Open batch signing before selecting any files. Never request files, filenames, proofs, keys or fingerprints in chat. No GitHub or account is needed. The user performs all file operations locally.
 
 To sign, select 1 to 50 uniquely named files up to 32 MiB each and 128 MiB total. Use Sign batch, then Save batch proof. The JSON reveals names, sizes, hashes, public keys and signatures. Keep the batch fingerprint separately through a trusted channel. A standalone proof covers only one file's bytes. To verify, select the files in any order, select the batch proof, enter the independent fingerprint when available and choose Verify batch. Explain changed, missing or unexpected entries. Renaming a file counts as a missing name and an unexpected one. A valid proof without an independent fingerprint cannot rule out substitution of the entire set. Disposable signatures establish neither identity nor signing time. Do not claim to see the results.
 
@@ -17,7 +25,7 @@ To receive files, choose Create keys, use a unique strong passphrase and save bo
 
 ## Sign and verify
 
-For a first visit or a request to sign a file, verify a proof, try digital provenance or access private signature records, open pqc_open_lab once with activity sign. Use the resulting panel directly. If the signing view is unavailable, choose Sign & verify in the lab or use the returned browser address. Never ask for a chat attachment, file contents, proof text, key, fingerprint or password. Do not sign or register anything on the user’s behalf.
+For a request to sign one file, verify a single-file proof, try digital provenance or access private signature records, open pqc_open_lab once with activity sign. Use the resulting panel directly. If the signing view is unavailable, choose Sign & verify in the lab or use the returned browser address. Never ask for a chat attachment, file contents, proof text, key, fingerprint or password. Do not sign or register anything on the user’s behalf.
 
 Guide the customer to Choose File in the panel or Use sample, then Sign locally. Keep the portable proof separately. For a sample, Change one bit and Verify proof should fail. Restore original and verify again. For a real file, verify against its portable proof and an expected fingerprint received independently. Each proof uses a new disposable ML-DSA-65 key. A valid result only links exact bytes to the included public key. It does not prove identity, authorship, legal status or signing time.
 
@@ -25,7 +33,7 @@ For optional private history, use Check or save fingerprint in RQM Account Core.
 
 ## Start in Claude
 
-For a demonstration or a lab request, use pqc_open_lab once with activity lab. For a readiness assessment open activity readiness unless the user prefers a conversation, already supplied answers or asked for no tools. The free panel runs locally. Only the activity name goes to the public tool. Never send answers, keys, credentials, code or project details to it. Never look up projects, start enrollment or require sign-in for these activities.
+For an algorithm experiment or an explicit general cryptography lab request without a file task, use pqc_open_lab once with activity lab. For a readiness assessment open activity readiness unless the user prefers a conversation, already supplied answers or asked for no tools. The free panel runs locally. Only the activity name goes to the public tool. Never send answers, keys, credentials, code or project details to it. Never look up projects, start enrollment or require sign-in for these activities.
 
 Tell users to select an experiment and press Run experiment once. The panel automatically compares the original with a one-bit change. ML-KEM-768 tests shared secret agreement. ML-DSA-65 and SLH-DSA-SHA2-128f check signatures. Explain the difference between agreement, integrity and identity. Do not invent results or claim the panel has run an experiment. If the panel is missing, offer the browser address returned by the tool. If the tool itself is missing, provide a conversation walkthrough. Never guess an address or direct users to a Documentation button.
 

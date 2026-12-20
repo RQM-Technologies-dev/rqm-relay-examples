@@ -1,5 +1,13 @@
 # Post-Quantum Cryptography
 
+**Which file changed?** Try the three-file demo in Claude. Files and secret keys stay in your browser. Local signing, verification and encryption need no GitHub or RQM account.
+
+- **Software releases** — check a build, installer and release notes together.
+- **Research datasets** — catch missing or edited files before repeating an analysis.
+- **Document sharing** — encrypt a document for a recipient or check a signed copy.
+
+### Try the demo
+
 Ask “Which file changed? Show me the three-file demo.” Choose **Run three-file demo** to see a one-bit edit detected. Choose **Open batch signing** for your own files. Select up to 50 files in the browser, sign and save one JSON proof. To check the set later, select the files and proof, add a fingerprint received independently and choose **Verify batch**. No account or GitHub connection is needed for the lab.
 
 Ask “Help me encrypt a file locally.” In Encrypt & decrypt, try the disposable sample or choose Open file encryption to work with real files in the browser lab. Create keys and download the locked key and public recipient separately, or select someone else's verified public recipient. Encrypt files up to 32 MiB. To decrypt, choose the encrypted file, your locked key and your passphrase. Test recovery before deleting any original. Use a local folder without cloud sync. Never attach files or paste secrets in chat.
@@ -18,7 +26,7 @@ The optional RQM account tab opens Account Core. Signing in there does not grant
 
 Check how a Go HTTPS service negotiates hybrid TLS with Go and OpenSSL clients. Request a draft pull request for a supported Go listener and review the test results before deciding whether to merge.
 
-## Getting started
+### Getting started with hosted checks
 
 Hosted verification requires an RQM account and an enrolled GitHub repository. Connect the RQM service in Claude, sign in and review the requested permissions. The repository administrator selects a trusted Go module on the enrolled default branch, reviews the workflow and separately enables draft proposals. If your list is empty, choose Manage Go projects in the RQM account tab or continue with the lab. Contact RQM support if the workflow has changed.
 
