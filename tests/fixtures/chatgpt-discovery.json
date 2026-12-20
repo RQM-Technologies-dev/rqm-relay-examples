@@ -639,8 +639,9 @@
   ],
   "default_prompts": {
     "resonant-quantum-mechanics": [
-      "Explain a Bell circuit and its ideal probabilities for free; show the OpenQASM and a text fallback.",
-      "Help me plan one real hardware run. Review an exact quote before I approve any spend."
+      "Start a free interference experiment. Let me predict the outcomes before you show the results.",
+      "Open Quantum Circuit Studio with a free one-qubit example. Use the native RQM viewer with Rx then Rz, both 90 degrees.",
+      "Start the free Gate Order experiment. Let me predict both X distributions before revealing any X or Z results."
     ],
     "waveengine": [
       "Compare these two IQ captures using my supplied sample rate and error tolerances.",
@@ -655,12 +656,10 @@
   },
   "default_prompt_tools": {
     "resonant-quantum-mechanics": [
+      ["learn_quantum_circuit"],
+      ["explain_quantum_circuit"],
       [
-        "explain_quantum_circuit"
-      ],
-      [
-        "describe_hardware_execution",
-        "list_quantum_hardware"
+        "learn_quantum_gate_order"
       ]
     ]
   }

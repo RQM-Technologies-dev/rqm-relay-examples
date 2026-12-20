@@ -7,7 +7,7 @@ import {fileURLToPath} from 'node:url';
 import Ajv2020 from 'ajv/dist/2020.js';
 export const ROOT=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 export const PRODUCTS=[
- {name:'resonant-quantum-mechanics',product:'quantum',asset:'quantum-f31ff3a084358055.png',hash:'f31ff3a08435805579b6385010b0cfbfd855361bd3fbe21312a12423ec533e8e'},
+ {name:'resonant-quantum-mechanics',product:'quantum',asset:'quantum-f31ff3a084358055.png',hash:'f12134f2ef279c0a51a33d39d1fa151566a7001cf250989cc428587f8c3f9496'},
  {name:'waveengine',product:'wave',asset:'wave-dab197da82677d4.png',hash:'dab197da82677d489445c1322c0583f837fed5e54ae288bb1c953d749e722633'},
  {name:'robotics-lab',product:'robotics',asset:'robotics-d94a234335751083.png',hash:'d94a23433575108391242b81d9a494e9aa1c4dbfc13e10ac36f0e3df20f1fa88'}
 ];

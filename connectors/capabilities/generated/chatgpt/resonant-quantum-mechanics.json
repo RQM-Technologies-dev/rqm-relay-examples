@@ -113,21 +113,21 @@
   ],
   "package": {
     "source_path": "connectors/chatgpt/resonant-quantum-mechanics",
-    "version": "0.6.4",
-    "package_content_sha256": "a4c47acedc68a224dd31aba2afb63fdc21b243eb111d2dcf90d1071b6cd9f6f3",
+    "version": "0.6.11",
+    "package_content_sha256": "ae5d0ab829009c7ce94cf79d1f7717dc3c0dcb9104b2cdbde22223066db81379",
     "files": {
-      "plugin.json": "f4d3d130028ecd1aea1e7db546c26de7e6202bbf3b09049870a44d6c3e99e6e2",
+      "plugin.json": "aea8c0fa88276bb25d0c01359c43d24a56fb043ee62ade8aac10700186d9c4a9",
       "mcp.json": "27543c0d407a2d274527dd3fbbeac37671affcb4fbff5b3b4759ed14ff88a912",
-      "README.md": "e3c17a67e2e79c09861f9144f0218d887c776b8687c36f4de446b7c25b481b3f",
+      "README.md": "0596af00ecc052f474adc9076f3e4c498a2f64fc8208dd937c7abcaa1e5a1da6",
       "PRIVACY.md": "f7b9967df96579e5d143c90a8d3d366eadcb99eed2af55962a673d880c4ed32a",
       "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
       "NOTICE": "e470d59ae422d9a1c8e45dfa515db006046b9230ae9cf2c587d922c067cd5e00",
-      "assets/PROVENANCE.md": "c73a66d9c8aa5b38a51c1c19d4ea69f9095469129b65157d5fc11189bfcaa313",
-      "assets/quantum-f31ff3a084358055.png": "f31ff3a08435805579b6385010b0cfbfd855361bd3fbe21312a12423ec533e8e",
-      "skills/resonant-quantum-mechanics/SKILL.md": "1a8210336bde769f1bd1fffd20a1631877be82102a1fc0c77aea570c9460eec1",
-      "skills/resonant-quantum-mechanics/agents/openai.yaml": "3a67b9611e90be36bedcfb99e8540a11a8a26aa4599364cbdb6db09cc102c11b",
-      "skills/run-quantum-hardware/SKILL.md": "907c7b2256a83787ed83321eca05d66a49d28de86a26c1cef9f35739e83aaafb",
-      "skills/run-quantum-hardware/agents/openai.yaml": "4543acd1edda23340c33471d0168c609ea9c9a60ce3fc50315ca6b0ef1d40b1e"
+      "assets/PROVENANCE.md": "d70837b86b7ec935bdd3908a8885c457b931059f92e379df2d126b514c229d91",
+      "assets/quantum-f31ff3a084358055.png": "f12134f2ef279c0a51a33d39d1fa151566a7001cf250989cc428587f8c3f9496",
+      "skills/resonant-quantum-mechanics/SKILL.md": "8e66ccdd61a064f2efee956af2157fb875792990137a327d47ec8e01a55c8bac",
+      "skills/resonant-quantum-mechanics/agents/openai.yaml": "e39254f531833f0af6b24623e92d3cb4baf3bb8ab02da402265b0eac3637721a",
+      "skills/run-quantum-hardware/SKILL.md": "6fcbf9b40b26215446e39f2a60ec041b67cbe4f1f2cd18e98348b020288bc68b",
+      "skills/run-quantum-hardware/agents/openai.yaml": "499f95bad3d2d4ea18709d7c7a5bf0d5c6555716570487e63c8b890659c0b460"
     }
   },
   "deployed": "not_observed",

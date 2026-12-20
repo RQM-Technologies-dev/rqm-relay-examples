@@ -4,7 +4,7 @@
   "generator_sha256": "0e98251295faca64cbec12be986f378b0824edd9ad5011a7ea79f1adb38db9ad",
   "named_operation_mappings_sha256": "2ffbb9434e0d0ada053a25815d666378d9e19158841e521026502171c3ebd32f",
   "artifacts": {
-    "chatgpt/resonant-quantum-mechanics.json": "bc3159b9cfb04f35b74f6e331d11e94515237203a600521c99e87d6fd07e84b6",
+    "chatgpt/resonant-quantum-mechanics.json": "54dba077992b3710828dfca088ad888c5a0a338e51ec25715912a6303ec7eedf",
     "claude/resonant-quantum-mechanics.json": "0c7e4f30878176c4103358de0c39817d65118baefd3cc220088739c7819807fc",
     "cursor/resonant-quantum-mechanics.json": "17d947249c6b438d9d8311574614baee88bb09a995f65657e639993b38a6f6a4",
     "chatgpt/waveengine.json": "549e37ea034b7be5c7156731d9f05a6b3296c5896ba2957b81fb4d90d40281ab",

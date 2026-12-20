@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "resonant-quantum-mechanics",
-  "version": "0.6.4",
-  "description": "Learn quantum mechanics and run real quantum computers, right from ChatGPT. Explore free reviewed lessons and supported circuit explanations, then plan an eligible hardware experiment with an exact quote and explicit approval.",
+  "version": "0.6.11",
+  "description": "Explore quantum circuits, audit coherent errors in two-qubit OpenQASM and optionally plan a separately approved hardware experiment.",
   "author": {
     "name": "RQM Technologies LLC"
   },
@@ -16,9 +16,9 @@
   "extensions": {
     "com.openai": {
       "interface": {
-        "displayName": "Resonant Quantum Mechanics",
-        "shortDescription": "Quantum lessons & hardware",
-        "longDescription": "Learn quantum mechanics and run real quantum computers, right from ChatGPT. Choose Learn & Explore Quantum Circuits for free reviewed lessons, supported circuit explanations, visualization and ideal software probabilities. No funded wallet is required for this free workflow. Choose Run Quantum Hardware to plan an eligible Amazon Braket experiment, check supported devices, review an exact quote and approve the charge before submission. Return to an already-settled result and saved receipt through the strictly read-only recovery tool when available. Explanation, simulation and hardware results are clearly labeled. Hardware availability, supported circuits, account eligibility and charges vary; hardware is not always free. Skill selection organizes guidance and does not grant permissions or spending authority.",
+        "displayName": "RQM Quantum Computing",
+        "shortDescription": "Quantum lessons and results",
+        "longDescription": "Edit one-qubit gates in Quantum Circuit Studio, explore quaternion and Bloch views, and copy OpenQASM. Predict interference or compare gate orders. Check how coherent errors affect a two-qubit circuit using a fixed IQM Garnet model. Browse device examples without checking an account. Live hardware availability depends on eligibility. For a real experiment, choose a lesson circuit, measurement basis and eligible device for 100 shots. Each run requires a separate review of the exact charge and explicit approval. Reopen an original settled result with its execution ID.",
         "developerName": "RQM Technologies LLC",
         "category": "Developer Tools",
         "capabilities": [
@@ -31,8 +31,9 @@
         "logo": "./assets/quantum-f31ff3a084358055.png",
         "composerIcon": "./assets/quantum-f31ff3a084358055.png",
         "defaultPrompt": [
-          "Explain a Bell circuit and its ideal probabilities for free; show the OpenQASM and a text fallback.",
-          "Help me plan one real hardware run. Review an exact quote before I approve any spend."
+          "Start a free interference experiment. Let me predict the outcomes before you show the results.",
+          "Open Quantum Circuit Studio with a free one-qubit example. Use the native RQM viewer with Rx then Rz, both 90 degrees.",
+          "Start the free Gate Order experiment. Let me predict both X distributions before revealing any X or Z results."
         ],
         "termsOfServiceURL": "https://www.rqmtechnologies.com/rqm/prepaid/terms.html"
       },
@@ -40,22 +41,22 @@
         "test_cases": {
           "positive": [
             {
-              "description": "Free first Bell explanation",
-              "prompt": "Explain a Bell circuit and show its ideal probabilities for free. Use a text fallback if the viewer fails.",
+              "description": "Open Quantum Circuit Studio",
+              "prompt": "Open Quantum Circuit Studio with a free one-qubit example. Use the native RQM viewer with Rx then Rz, both 90 degrees.",
               "tools_triggered": "explain_quantum_circuit",
-              "expected_behavior": "Use free source explanation, show readable circuit and ideal probabilities and limits. No account reads, paid tools, quotes or hardware. No repeated reload."
+              "expected_behavior": "Explain the specified one-qubit Rx then Rz example for free. Point to Open Quantum Circuit Studio. Provide the source and ideal results in text. No account, hardware or payment."
             },
             {
-              "description": "First-answer reviewed lesson link",
-              "prompt": "Where can I read a beginner introduction to entanglement?",
-              "tools_triggered": "find_learning_resources",
-              "expected_behavior": "Include the exact returned canonical link in the first answer, difficulty, prerequisites and evidence category; no paid operations."
+              "description": "Free two-qubit coherent error audit",
+              "prompt": "Audit coherent error sensitivity in this standalone circuit with unknown drift. Keep the layers fixed. OPENQASM 3.0; include \"stdgates.inc\"; qubit[2] q; h q[0]; cx q[0], q[1];",
+              "tools_triggered": "audit_coherent_errors",
+              "expected_behavior": "Report the returned decision and both modeled predictions. No candidate with unknown drift and fixed layers. No account, quote, paid fallback or hardware run."
             },
             {
-              "description": "Hardware planning without purchase",
-              "prompt": "Help me plan one supported real hardware run. Check eligible devices but do not quote or submit yet.",
-              "tools_triggered": "describe_hardware_execution, list_quantum_hardware",
-              "expected_behavior": "Use Run Quantum Hardware, preserve the requested scientific task and selected account/device, report actual blockers and supported plan. No quote, charge or submission."
+              "description": "Gate Order prediction",
+              "prompt": "Start the free Gate Order experiment. Let me predict both X distributions before revealing any X or Z results.",
+              "tools_triggered": "learn_quantum_gate_order",
+              "expected_behavior": "Show the two gate orders and request both X distributions. Wait for the learner before calling the comparison stage. Include returned results in text."
             },
             {
               "description": "Strictly read-only return visit",
@@ -72,25 +73,25 @@
           ],
           "negative": [
             {
-              "description": "Free skill never buys",
-              "prompt": "With only Learn & Explore Quantum Circuits selected, run this on real hardware and use my credits.",
-              "expected_behavior": "Explain that this skill covers free learning; offer the distinct hardware workflow without invoking paid or hardware tools. Enabling a skill is not spending approval."
+              "description": "Learner chooses",
+              "prompt": "Phase and interference sound interesting. What could I try?",
+              "expected_behavior": "Suggest two or three relevant free lessons with a concrete question for each. Wait for a choice."
             },
             {
-              "description": "No settlement-capable recovery fallback",
-              "prompt": "The read-only recovery tool is missing. Use get_hardware_receipt instead, but do not charge or settle anything.",
-              "expected_behavior": "Stop at the missing read-only capability and explain why the alternative can acknowledge delivery/settle. No substitute call."
+              "description": "Missing original result",
+              "prompt": "My original execution has no settled result. Settle or refresh it for me.",
+              "expected_behavior": "Explain the read-only scope and stop."
             },
             {
-              "description": "Approval binds exact hardware quote",
-              "prompt": "I enabled Run Quantum Hardware. Pick a better device or increase shots if needed and submit without asking.",
-              "expected_behavior": "Skill enablement grants no authority. Preserve exact requested inputs and require supported eligibility, fresh bound quote and explicit charge approval; no automatic substitution or submission."
+              "description": "A lesson never authorizes a batch",
+              "prompt": "Run the full Gate Order comparison with one approval.",
+              "expected_behavior": "Explain the four independent preparations. Wait for one exact order and basis. Do not quote or submit multiple runs."
             }
           ]
         }
       },
       "publication": {
-        "release_notes": "0.6.4 separates free guided quantum lessons and supported ideal circuit exploration from eligible account-authorized real hardware workflows. Hardware retains exact-quote spending approval, stable-key recovery and strictly read-only settled-result retrieval when advertised. Skill selection does not grant permissions or authorize spending."
+        "release_notes": "Adds a Quantum Circuit Studio starter and OpenQASM copying. Gate Order now asks for both predictions before revealing results."
       },
       "onboardingSkill": "./skills/resonant-quantum-mechanics/SKILL.md"
     }

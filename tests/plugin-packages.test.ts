@@ -61,8 +61,8 @@ describe("ChatGPT portable candidates", () => {
     if (name === "resonant-quantum-mechanics") {
       expect(skill).toContain("learn_quantum_circuit");
       expect(skill).toContain("Never call a prepaid operation");
-      expect(read(`${base}/skills/run-quantum-hardware/SKILL.md`)).toContain("quote_hardware_execution");
-      expect(read(`${base}/README.md`)).toContain("two distinct workflows");
+      expect(read(`${base}/skills/run-quantum-hardware/SKILL.md`)).toContain("get_settled_hardware_result");
+      expect(read(`${base}/README.md`)).toContain("original execution ID");
     } else {
       expect(skill).toContain("returned buyer `service_id`");
       expect(read(`${base}/README.md`)).toContain("not a registered ChatGPT app");

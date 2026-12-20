@@ -1,27 +1,7 @@
-# Resonant Quantum Mechanics 0.6.4
+# Resonant Quantum Mechanics
 
-Learn quantum mechanics and run real quantum computers, right from ChatGPT.
+Choose a free lesson based on your interests, predict outcomes and compare ideal probabilities. On a separate request, select one lesson circuit, measurement basis and eligible device for 100 shots. Review the price of that single job and explicitly approve it before submission. A comparison spanning several circuits requires a separate choice, quote and approval for every run. The untouched-state Qubits experiment requires a device reviewed for measurement alone. Reopen an original settled result with its original execution ID.
 
-One plugin, two distinct workflows:
+Ask for a coherent error audit with a standalone two-qubit Clifford OpenQASM 3 circuit. The free audit compares modeled persistent and independent offsets before you decide whether to test a change. Jobs sends the supplied source and analysis options to the RQM API. The audit creates no saved RQM job and uses no hardware or credits. Host history settings still apply.
 
-- **Learn & Explore Quantum Circuits:** free reviewed lessons, supplied-circuit
-  explanations, supported source inspection, visualization and ideal lesson
-  probabilities. No funded wallet is required. A readable text result remains
-  available if the viewer fails. Formal prepaid validation/repair/equivalence or
-  managed sampled simulation is outside this free skill.
-- **Run Quantum Hardware:** prepare a supported account-authorized Amazon Braket
-  experiment, review the exact price and approve its charge before submission.
-  Reopen an original settled result and saved receipt through the strictly
-  read-only recovery tool when advertised. Missing tools or pending/held results
-  do not authorize another retrieval path or purchase.
-
-The original `resonant-quantum-mechanics` skill identifier remains the free
-learning entry point; the hardware skill is `run-quantum-hardware`. The plugin
-identity, approved artwork and existing scoped MCP endpoint are unchanged.
-Skill selection organizes guidance; it does not grant access or spending rights.
-Hardware availability, account eligibility, supported circuits and charges vary.
-Hardware is not always free. Software explanations are not hardware evidence.
-
-The host controls how skills are presented and selected. Independent enable
-switches are not promised. Neither workflow changes the account's permissions
-or replaces explicit approval of an exact hardware quote.
+Choose **Open Quantum Circuit Studio** to edit a one-qubit example. Reverse the gates, change measurement basis, and compare the quaternion and Bloch views. Expand **SU(2) matrix & OpenQASM 3** and choose **Copy OpenQASM** to copy the preparation. If the host blocks copying, use Ctrl+C or ⌘C on the selected text. Edits stay in the viewer.

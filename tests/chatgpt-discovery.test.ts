@@ -73,10 +73,17 @@ describe("ChatGPT discovery contract proposals", () => {
       const prompts = manifest.extensions["com.openai"].interface.defaultPrompt;
       expect(prompts).toEqual(fixtures.default_prompts[brand]);
       if (brand === "resonant-quantum-mechanics") {
-        expect(prompts).toHaveLength(2);
+        expect(prompts).toHaveLength(3);
+        expect(prompts[0]).toMatch(/free interference.*predict/i);
         const toolRoutes = fixtures.default_prompt_tools[brand];
         expect(toolRoutes).toHaveLength(prompts.length);
         const reviewed = manifest.extensions["com.openai"].review.test_cases.positive;
+        expect(toolRoutes[0]).toEqual(["learn_quantum_circuit"]);
+        expect(toolRoutes[1]).toEqual(["explain_quantum_circuit"]);
+        expect(prompts[1]).toMatch(/^Open Quantum Circuit Studio/);
+        expect(prompts[2]).toMatch(/Gate Order.*predict both X distributions before revealing/);
+        expect(toolRoutes[2]).toEqual(["learn_quantum_gate_order"]);
+        for (const prompt of prompts.slice(1)) expect(reviewed.some((row: {prompt:string}) => row.prompt === prompt)).toBe(true);
         for (const tools of toolRoutes) {
           expect(reviewed.some((entry: {tools_triggered: string}) => entry.tools_triggered === tools.join(", "))).toBe(true);
         }

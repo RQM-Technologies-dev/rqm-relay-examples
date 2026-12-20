@@ -10,3 +10,7 @@ Copied byte-for-byte from the owner-approved public Jobs artwork. No regeneratio
 - Source: the approved Quantum artwork above (SHA256 59c0e77394f411979214606d8c19af7e90a2735d84154e9390aab8c3e9f9e354).
 - Edited with the image-editing tool to tighten the centered framing and remove the baked-in white perimeter and gray rounded outline, retaining the sphere, arrow and color design. This is an image-tool derivative, not a claimed pixel-exact geometric crop.
 - Intended display: 48x48 CSS pixels with a 12px rounded mask. Quantum ChatGPT logo and composerIcon only; no shared runtime, Claude, Cursor or other-product artwork change.
+
+## ChatGPT version 0.6.10 onward
+
+The published 960 × 960 PNG retains the previous filename. Copied unchanged from the published RQM Quantum Computing package. SHA256 f12134f2ef279c0a51a33d39d1fa151566a7001cf250989cc428587f8c3f9496.
