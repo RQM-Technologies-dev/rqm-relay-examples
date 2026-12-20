@@ -116,7 +116,7 @@ describe('Quantum 0.3.3 review boundaries', () => {
   it('preserves the live Claude full-service connection and requires explicit spending approval', () => {
     const base = 'connectors/plugins/resonant-quantum-mechanics';
     const manifest = json(base + '/.claude-plugin/plugin.json');
-    expect(manifest.version).toBe('0.3.14');
+    expect(manifest.version).toBe('0.3.20');
     expect(manifest.name).toBe('resonant-quantum-mechanics');
     expect(manifest.displayName).toBe('Resonant Quantum Mechanics');
     expect(manifest.author).toEqual({ name: 'RQM Technologies LLC' });
@@ -151,4 +151,46 @@ it('packages the 19 lesson circuits without changing the reviewed inputs', () =>
   const rows = catalog.trim().split('\n').map(line => JSON.parse(line));
   expect(rows).toHaveLength(19);
   expect(rows.filter(row => row.circuit_ir.operations.length === 0)).toMatchObject([{lesson: 'qubits', id: 'initial'}]);
+});
+
+describe("Claude directory disclosures", () => {
+  const base = "connectors/plugins/resonant-quantum-mechanics";
+  const manifest = json(base + "/.claude-plugin/plugin.json");
+  const readme = read(base + "/README.md");
+  const skill = read(base + "/skills/resonant-quantum-mechanics/SKILL.md");
+  const privacy = read(base + "/PRIVACY.md");
+
+  it("keeps the live MCP declaration and explains account changes up front", () => {
+    expect(createHash("sha256").update(read(base + "/.mcp.json")).digest("hex"))
+      .toBe("8262d85f0ed53770e981e9fb5aba44d25749a0bb6c9c355949c31b65153ca800");
+    for (const text of [manifest.description, skill.split("---")[1], readme.split("##")[0]]) {
+      for (const term of ["paid", "spend", "budget", "cancellation", "settle", "workflow", "template"])
+        expect(text.toLowerCase()).toContain(term);
+    }
+    expect(manifest.privacyPolicyUrl).toBe(
+      manifest.repository + "/blob/codex/claude-033-lesson-presets/docs/claude-quantum-privacy.md"
+    );
+    const linked = read("docs/claude-quantum-privacy.md");
+    expect(linked).toContain("mailto:");
+    expect(linked.slice(linked.indexOf("## Information"))).toBe(privacy.slice(privacy.indexOf("## Information")));
+  });
+
+  it("covers delivery on submission, follow-up, cancellation and multi-job budget checks", () => {
+    const rows = new Map([...readme.matchAll(/^\| (\w+) \| ([^|]+) \|$/gm)].map(m => [m[1], m[2]]));
+    for (const name of ["submit_quantum_experiment", "submit_hardware_execution", "submit_variational_child",
+      "get_variational_budget", "cancel_hardware_execution", "review_quantum_experiment_price"])
+      expect(rows.get(name), name).toContain("settle");
+    for (const name of ["get_hardware_execution", "get_hardware_receipt", "refresh_hardware_execution",
+      "get_quantum_experiment", "recover_quantum_experiment"]) {
+      expect(readme.split("## Hardware status, receipts and recovery")[1].split("##")[0]).toContain("| " + name + " |");
+      expect(skill.split("Before using ")[1].split("obtain consent")[0]).toContain(name);
+    }
+    for (const text of [readme, privacy, skill]) {
+      expect(text).toContain("12 automatic");
+      expect(text).toContain("multiple");
+    }
+    for (const verb of ["describe", "get", "prepare", "revoke"])
+      expect(skill).toContain(verb + "_hardware_readiness");
+    expect(skill).toContain("never submit the job again in chat");
+  });
 });

@@ -10,7 +10,7 @@ RQM Account Core uses Firebase for sign-in. The host manages authorization crede
 
 ## Jobs and charges
 
-Software jobs can spend prepaid credits under the applicable spending policy and price ceiling. Hardware submission can reserve credits. A workflow budget can authorize separately billable runs. Hardware status checks, refreshes, receipt retrieval and recovery can settle an existing charge on acknowledgement of delivery. The connector can request hardware cancellation. Cancellation and refunds depend on execution state and the original quote terms.
+Software jobs can spend prepaid credits under the applicable spending policy and price ceiling. Hardware submission can reserve credits. RQM saves jobs and quotes, records budget approvals, and can update or stop workflow iterations. For eligible owners it can save and revoke test templates. A workflow budget can authorize separately billable runs. If you approve a run in the optional confirmation card, it can send up to 12 automatic status requests for that execution. When a verified result is available against a reservation, hardware submission, status checks, refreshes, receipt retrieval, recovery and cancellation requests can acknowledge delivery and settle the original charge. Checking a workflow budget can do this for multiple child jobs. Cancellation and refunds depend on execution state and the original quote terms.
 
 ## Retention
 
