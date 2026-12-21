@@ -15,3 +15,7 @@ RQM retains necessary account, authorization, input, job, result, recovery, rese
 ## Spending
 
 Approved computations can consume prepaid RQM credits. Hardware jobs can reserve credits and delivery or recovery can settle an existing charge. The plugin does not collect payment card details or top up accounts. Never send passwords, tokens or unrelated conversation history.
+
+## External review
+
+For paid operations RQM stores the proposed request for review on your signed-in account page. A random link reference alone cannot approve a request. Approval expires within five minutes and applies to one matching request. Pending inputs are cleared on approval or removed during the next review check after expiration. Existing job and billing records follow the retention terms above.

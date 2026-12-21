@@ -15,7 +15,7 @@ Have the user select a specific target. Use plan_quantum_experiment with the req
 
 On a request for a quote use review_quantum_experiment_price with the selected device, exact plan, plan digest, target snapshot and a stable quote key. Show the circuit, shots, physical target, provider estimate, fees, total maximum charge, currency and expiry. A price-only quote cannot authorize submission. Stop for stale, mismatched or incomplete evidence.
 
-Only after explicit approval of the exact fresh quote, use submit_quantum_experiment once with quote_id, approved_quote_sha256, approved_currency, approved_maximum_charge, approve_spending and a distinct stable submission idempotency_key. Never reuse approval for changed inputs or submit again if a confirmation widget already submitted the run. Honor all service admission and spending limits.
+Require explicit approval of the exact fresh quote on the external RQM page before execution. When the user explicitly requests this exact eligible run, call submit_quantum_experiment with quote_id, approved_quote_sha256, approved_currency, approved_maximum_charge and a distinct stable submission idempotency_key. When external review is pending, present only the returned https://account.rqmtechnologies.com/account/quantum/approve# link with its original reference. Never open or approve on the user’s behalf. Pause. Only after the user confirms approval on RQM, repeat the identical call once with the same key before expiry. Chat consent alone cannot approve spending. Stop on expiry or refusal. Apply the same external review to any variational budget and each child. Never transfer an approval to changed inputs.
 
 ## Results and recovery
 
