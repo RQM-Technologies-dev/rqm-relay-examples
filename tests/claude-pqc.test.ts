@@ -27,6 +27,17 @@ it("ships only the hosted Claude PQC integration", () => {
     ["pqc_list_projects","pqc_open_lab","pqc_propose_migration","pqc_run_status","pqc_verify_project"]);
 });
 
+it("discloses every hosted tool and its effects before installation", () => {
+  const guide = read("README.md");
+  const server = JSON.parse(read(".mcp.json")).mcpServers[name];
+  expect(guide).toContain(`](${server.url})`);
+  const tools = (text: string) => [...new Set(text.match(/pqc_\w+/g))].sort();
+  expect(tools(guide)).toEqual(tools(read(`skills/${name}/SKILL.md`)));
+  expect(guide).toMatch(/pqc_verify_project.*starts the approved GitHub Actions workflow/);
+  expect(guide).toMatch(/pqc_propose_migration.*creates a branch and opens a draft pull request/);
+  expect(guide).toContain("GitHub Actions minutes");
+});
+
 it("distinguishes the connected lab from a walkthrough in chat", () => {
   const skill = read(`skills/${name}/SKILL.md`);
   for (const text of [skill, read("README.md")]) {

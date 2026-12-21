@@ -14,7 +14,21 @@ You can use the same account across RQM plugins. Free tools require no card or c
 - **Research datasets** — catch missing or edited files before repeating an analysis.
 - **Document sharing** — encrypt a document for a recipient or check a signed copy.
 
-### CNSA 2.0 readiness
+## What the plugin can do on your behalf
+
+Claude connects to the [RQM Post-Quantum Cryptography server](https://jobs.rqmtechnologies.com/mcp/plugins/pqc). Opening the lab does not grant access to a GitHub repository.
+
+| Tool | What Claude sends and what happens |
+| --- | --- |
+| Open the lab (`pqc_open_lab`) | Claude sends the selected activity to RQM. The lab processes files in your browser. |
+| List projects (`pqc_list_projects`) | RQM returns the enrolled projects you can access and their draft permissions. |
+| Check HTTPS (`pqc_verify_project`) | When you request a check, Claude sends the project alias to RQM. RQM starts the approved GitHub Actions workflow on the default branch. |
+| Propose a migration (`pqc_propose_migration`) | When you request a draft for an enabled project, RQM starts a workflow that creates a branch and opens a draft pull request on GitHub. |
+| Read status (`pqc_run_status`) | Claude sends the project alias, request ID and run number to RQM to retrieve an existing result. This does not start another run. |
+
+Checks and proposals use GitHub Actions minutes and may incur GitHub charges. The plugin never merges or deploys changes. If a request times out, check GitHub Actions before trying again to avoid duplicate work.
+
+## CNSA 2.0 readiness
 
 Ask Claude to “Open the CNSA 2.0 readiness scanner.” Choose Scan sample or use Open private scanner to check public settings and PEM certificates locally. Save a report with line numbers and recommended next steps. Static matches cannot establish compliance, deployed behavior or certificate trust.
 
@@ -51,7 +65,7 @@ Hosted verification requires an RQM account and an enrolled GitHub repository. C
 - Open one draft hybrid TLS migration for demo.
 - What passed on the run we just started?
 
-Checks and proposals use GitHub Actions minutes. A proposal creates a branch and draft pull request. It can disable TLS session tickets to force fresh handshakes. Review the diff and any pending GitHub approvals. The plugin never merges or deploys changes.
+Review the draft and any pending GitHub approvals. A proposed change can disable TLS session tickets to force fresh handshakes.
 
 A passing check covers fresh loopback connections on the tested revision. Compatible mode permits classical fallback. Strict mode rejects classical-only clients. The test certificate uses classical authentication. These checks cannot establish production protection or FIPS validation.
 
