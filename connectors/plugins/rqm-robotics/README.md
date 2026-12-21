@@ -1,8 +1,10 @@
 # RQM Robotics for Claude
 
-Build a robot path in 3D, compare it with a baseline, or diagnose a sensor trace. Version 1.7.3 includes spatial harmonics for positions and quaternion poses and clarifies where operators review device access. Use one plugin connection per task.
+Connect your free RQM account before using hosted tools. Choose **Sign in with Google** or enter your email and a password and choose **Create free RQM account**. For a new email login, open the verification email, return to this window and choose **I verified my email**. Review the permissions and choose **Allow connection**. Use the same account across RQM plugins. Free tools require no card or credits. Connecting does not authorize purchases.
 
-## Try it without an account
+Build a robot path in 3D, compare it with a baseline, or diagnose a sensor trace. Version 1.7.4 includes spatial harmonics for positions and quaternion poses and clarifies where operators review device access. Use one plugin connection per task.
+
+## Try it with a free account
 
 - “Show me the synthetic spatial harmonics example with wrist motion and three sessions.” Rotate the 8 Hz position error ellipse, check the 24 Hz direction warning, inspect tracking error magnitude, compare AC RMS across runs and switch to the 5 Hz wrist spectrum.
 - “Open the RQM 7R playground in free mode.” Drag the teal grip, move a block and add two poses. Replay the path. The arm is a simulation.
@@ -31,7 +33,7 @@ For your own measurements, open a CSV or JSON file in the dashboard or request a
 
 Ask “Which of my sensors can I connect?” An operator selects one named measurement per channel in the offline Device Setup page. Claude can read only channels shared with the selected account through the hosted service. An adapter describes a supported data format. Check compatibility with your exact equipment before connecting.
 
-Ask “Show me something surprising about robot motion.” Explore a synthetic Panda configuration or see how three sensors can agree while missing the true angle by eight degrees. No robot, account or credits are needed for the eleven CPU analyses and five guided learning paths.
+Ask “Show me something surprising about robot motion.” Explore a synthetic Panda configuration or see how three sensors can agree while missing the true angle by eight degrees. No robot or credits are needed for the eleven CPU analyses and five guided learning paths.
 
 Results keeps your measurements intact. Explore changes one simulated variable at a time. The mathematics explains the computation and its assumptions. Discover more opens related lessons. You can also ask for the answer in text.
 
@@ -49,4 +51,4 @@ Ask Claude to “Show the virtual inertial sensor and find its peak frequency.�
 
 For a calibration example, ask “What changes when the wrist tilts around a second axis?” For measured data, include frame directions, metres, seconds and scalar-first quaternions (w, x, y, z). Label simulated and measured data separately.
 
-Claude connects to the hosted RQM Robotics service. You can inspect the server address in the connector details. The plugin starts no local process. Of 52 tools, 31 are free without RQM sign-in. Ten device operations and eleven account and cloud operations use your selected account. Cloud planning requires availability, prepaid credits and separate human approval of the exact price and request. Recover interrupted jobs with their original identifiers. The listing links to the Robotics Lab privacy notice for the shared service. The included privacy notice also covers playground edits and comparisons with earlier recordings.
+Claude connects to the hosted RQM Robotics service. You can inspect the server address in the connector details. The plugin starts no local process. Of 52 tools, 31 are free with RQM sign-in. Ten device operations and eleven account and cloud operations use your selected account. Cloud planning requires availability, prepaid credits and separate human approval of the exact price and request. Recover interrupted jobs with their original identifiers. The listing links to the Robotics Lab privacy notice for the shared service. The included privacy notice also covers playground edits and comparisons with earlier recordings.

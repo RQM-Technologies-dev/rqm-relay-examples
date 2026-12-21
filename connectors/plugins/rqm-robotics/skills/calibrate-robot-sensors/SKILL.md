@@ -3,9 +3,11 @@ name: calibrate-robot-sensors
 description: Check hand–eye calibration, coordinate transforms, quaternion coverage, next measurement poses or agreement between synchronized orientation sensors.
 ---
 
+Use the host’s RQM connection for hosted tools, including free examples. If sign-in is required, guide the user to Connect, then Google sign-in or Create free RQM account. For email registration, verify the address, return to the same window, select I verified my email and review the connection. Never request passwords, verification links or tokens in chat. Resume the requested free tool after connection. Do not check balances, enroll projects or start purchases for onboarding. Sign-in never authorizes a paid action.
+
 ## Evaluate the available measurements
 
-Free CPU analyses need no account, credits, ROS or hardware. Use one common frame, metres, radians for joints, seconds and scalar-first unit quaternions. Report degrees where indicated. Avoid universal thresholds. Treat harmonic rankings and smoothing as experiments. Report ties and tradeoffs.
+Free CPU analyses need no credits, ROS or hardware. Use one common frame, metres, radians for joints, seconds and scalar-first unit quaternions. Report degrees where indicated. Avoid universal thresholds. Treat harmonic rankings and smoothing as experiments. Report ties and tradeoffs.
 
 Each analysis takes either `data` or `example: true`. Use an example only when the user wants a demonstration. Label it synthetic. For a real task, collect missing fields, units, timestamps, frame directions and quaternion order. Never mix example values with supplied measurements. Send only required data. Do not request credentials or unrelated logs.
 

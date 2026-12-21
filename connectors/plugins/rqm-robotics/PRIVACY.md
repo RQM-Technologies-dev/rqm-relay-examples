@@ -1,12 +1,14 @@
 # RQM Robotics for Claude – privacy notice
 
+Hosted tool calls require RQM sign-in, including free calls. RQM Account Core verifies the connection and the permissions for this plugin. RQM can associate tool usage counts with the connected account. The host manages OAuth credentials. Do not enter credentials in chat. Disconnecting the plugin does not delete the RQM account.
+
 RQM Technologies LLC operates the hosted service that processes RQM Robotics requests. To check the server address, open the RQM Robotics connector details in Claude. Claude processes your conversation and tool use under Anthropic’s policies. Send the smallest relevant dataset. Keep credentials, personal identifiers and unrelated files out of tool inputs.
 
 ## Free analyses and examples
 
 The 3D playground sends a mode choice to the service. Edits in the playground stay in the viewer. The endpoint receives selected observations, frame labels, timestamps, rotation data, reference poses or an example selection. Spatial harmonics can include up to five earlier recordings you select alongside the latest run. The analysis service keeps no session history for these comparisons. A motion input check receives your draft. RQM computes these diagnostics in memory and returns measurements, input corrections and, where applicable, chart or replay data. The embedded viewer includes its own assets and sends no interaction telemetry. An example or input check does not create a quote or a job.
 
-RQM records aggregate counts using predefined tool, source, example, outcome and issue categories. These counters exclude measurements, customer identifiers and conversation text. Anonymous counts may combine several clients.
+RQM records aggregate counts using predefined tool, source, example, outcome and issue categories. These counters exclude measurements, customer identifiers and conversation text. Usage counts can include more than one client.
 
 ## Sensor sessions and device access
 

@@ -1,8 +1,8 @@
 {
   "name": "rqm-robotics",
   "displayName": "RQM Robotics",
-  "version": "1.7.3",
-  "description": "Explore 3D robot motion, vibration, tracking errors and wrist oscillations. Compare runs or replay the RQM 7R playground.",
+  "version": "1.7.4",
+  "description": "Connect a free RQM account. Explore 3D robot motion, vibration, tracking errors and wrist oscillations. Compare runs or replay the RQM 7R playground.",
   "author": {
     "name": "RQM Technologies LLC"
   },
