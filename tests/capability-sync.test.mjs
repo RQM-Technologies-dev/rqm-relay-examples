@@ -69,14 +69,14 @@ describe('capability propagation candidates', () => {
   it('preserves host auth and detects an incorrect Cursor client ID', () => {
     const temp = mkdtempSync(resolve(tmpdir(), 'rqm-sync-'));
     try {
-      for (const folder of ['chatgpt', 'plugins']) {
+      for (const folder of ['chatgpt', 'cursor-plugins']) {
         for (const brand of ['waveengine', 'robotics-lab', 'resonant-quantum-mechanics']) {
           const source = resolve(root, 'connectors', folder, brand);
           cpSync(source, resolve(temp, 'connectors', folder, brand), {recursive: true});
         }
       }
       expect(generate(baseline, temp)).toEqual(generate(baseline));
-      const path = resolve(temp, 'connectors/plugins/waveengine/mcp.json');
+      const path = resolve(temp, 'connectors/cursor-plugins/waveengine/mcp.json');
       const config = JSON.parse(readFileSync(path));
       config.mcpServers.waveengine.auth.CLIENT_ID = 'wrong-product';
       writeFileSync(path, JSON.stringify(config));

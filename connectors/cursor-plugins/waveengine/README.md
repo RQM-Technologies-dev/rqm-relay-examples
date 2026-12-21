@@ -24,6 +24,6 @@ After a timeout, use the same connector's `list_account_jobs` with the original 
 
 ## Release status
 
-Version 0.3.0 is a candidate pending coordinated release and host acceptance. [Submission tracking](../SUBMISSION.md) distinguishes source validation, hosted acceptance, submission, approval and publication. Earlier discovery-only or subscription tests do not validate this release. No host surface is claimed accepted until its evidence is recorded.
+Version 0.3.0 is a candidate pending coordinated release and host acceptance. [Submission tracking](../../plugins/SUBMISSION.md) distinguishes source validation, hosted acceptance, submission, approval and publication. Earlier discovery-only or subscription tests do not validate this release. No host surface is claimed accepted until its evidence is recorded.
 
 Apache-2.0 covers this plugin folder only. Backend software and service terms retain their existing licenses.
