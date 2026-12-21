@@ -1,14 +1,19 @@
 # RQM Robotics for Claude
 
-Build a robot path in 3D, compare it with a baseline, or diagnose a sensor trace. RQM Robotics is the proposed successor to Robotics Lab. It uses the same hosted service and adds explicit guidance for the interactive RQM 7R playground. Use one plugin connection per task.
+Build a robot path in 3D, compare it with a baseline, or diagnose a sensor trace. Version 1.7.0 adds spatial harmonics for positions and quaternion poses. Use one plugin connection per task.
 
 ## Try it without an account
 
+- “Show me the synthetic spatial harmonics example with wrist motion and three sessions.” Rotate the 8 Hz position error ellipse, check the 24 Hz direction warning, inspect tracking error magnitude, compare AC RMS across runs and switch to the 5 Hz wrist spectrum.
 - “Open the RQM 7R playground in free mode.” Drag the teal grip, move a block and add two poses. Replay the path. The arm is a simulation.
 - “Show the RQM 7R path comparison example.” Switch between the direct sweep and raised waypoint. Edit a waypoint and replay. Sampled clearance does not establish physical safety.
 - “Show a virtual IMU and find its peak frequency.” The default example peaks at 4 Hz. Open Spectrum and compare it with the trace.
 
 The playground edits stay in the viewer. Describe your changes if you want Claude to discuss them. A simulation does not start a cloud job or control hardware.
+
+## Compare recorded motion
+
+Supply 16–512 uniformly spaced poses in one right-handed frame. Use seconds, metres and scalar-first unit quaternions. Include a synchronized plan for tracking error. A comparison can include up to five earlier runs, oldest first, with matching channels, plan, frame, rate and length. Check load and speed before attributing changes to the machine. Motion trends alone cannot establish a mechanical fault. The tool neither records nor stores a history.
 
 ## If a viewer is missing
 
@@ -44,4 +49,4 @@ Ask Claude to “Show the virtual inertial sensor and find its peak frequency.�
 
 For a calibration example, ask “What changes when the wrist tilts around a second axis?” For measured data, include frame directions, metres, seconds and scalar-first quaternions (w, x, y, z). Label simulated and measured data separately.
 
-Claude connects to the [hosted MCP service](https://jobs.rqmtechnologies.com/mcp/plugins/robotics-lab). Installing this plugin starts no local process. Of 51 tools, 30 are free without RQM sign-in. Ten device operations and eleven account and cloud operations use your selected account. Cloud planning requires availability, prepaid credits and separate human approval of the exact price and request. Recover interrupted jobs with their original identifiers. See the [privacy notice](PRIVACY.md).
+Claude connects to the [hosted MCP service](https://jobs.rqmtechnologies.com/mcp/plugins/robotics-lab). Installing this plugin starts no local process. Of 52 tools, 31 are free without RQM sign-in. Ten device operations and eleven account and cloud operations use your selected account. Cloud planning requires availability, prepaid credits and separate human approval of the exact price and request. Recover interrupted jobs with their original identifiers. See the [privacy notice](PRIVACY.md).

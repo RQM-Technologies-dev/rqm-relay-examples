@@ -4,7 +4,7 @@ RQM Robotics uses the same hosted service as Robotics Lab. RQM Technologies LLC 
 
 ## Free analyses and examples
 
-The 3D playground sends a mode choice to the service. Edits in the playground stay in the viewer. The endpoint receives selected observations, frame labels, timestamps, rotation data, reference poses or an example selection. A motion input check receives your draft. RQM computes these diagnostics in memory and returns measurements, input corrections and, where applicable, chart or replay data. The embedded viewer includes its own assets and sends no interaction telemetry. An example or input check does not create a quote or a job.
+The 3D playground sends a mode choice to the service. Edits in the playground stay in the viewer. The endpoint receives selected observations, frame labels, timestamps, rotation data, reference poses or an example selection. Spatial harmonics can include up to five earlier recordings you select alongside the latest run. The analysis service keeps no session history for these comparisons. A motion input check receives your draft. RQM computes these diagnostics in memory and returns measurements, input corrections and, where applicable, chart or replay data. The embedded viewer includes its own assets and sends no interaction telemetry. An example or input check does not create a quote or a job.
 
 RQM records aggregate counts using predefined tool, source, example, outcome and issue categories. These counters exclude measurements, customer identifiers and conversation text. Anonymous counts may combine several clients.
 

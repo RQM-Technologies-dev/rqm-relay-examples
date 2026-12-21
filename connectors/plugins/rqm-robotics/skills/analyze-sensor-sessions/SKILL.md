@@ -11,6 +11,8 @@ review_device_permissions explains policy only. A hardware recording requires a 
 
 ## Analyze the trace
 
+Use analyze_spatial_harmonics for uniformly sampled 3D positions or quaternion poses and comparisons across repeated runs. Keep scalar signals on the sensor tools. Never pass acceleration readings as positions.
+
 For real measurements each channel has tag, metric, unit and points of [seconds, value] in increasing order, 2–2048 samples. Use open_device_dashboard for 1–8 supplied channels, replay_sensor_session for playback, analyze_sensor_signal for the trend and spectrum, discover_physical_patterns for a measurement-based suggestion and compare_sensor_sessions for matching metrics and units. Compare paired RMS only for common times and time origins. Explain irregular sampling, possible aliasing, physical provenance and any gap. A spectral peak or flagged residual alone cannot establish a fault. generate_experiment_report returns a text report. manage_robotics_project opens local file controls. Only the user can save, restore or delete these files. Use the text results if downloads or cards are unavailable.
 
 Explain one observation in terms of the measured data. For a signal peak, suggest changing one variable while keeping sample rate and duration fixed. For Cartesian robot paths, use trajectory analysis instead of treating coordinates as scalar sensors.

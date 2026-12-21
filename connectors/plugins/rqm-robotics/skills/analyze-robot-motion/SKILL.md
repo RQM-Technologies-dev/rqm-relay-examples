@@ -1,6 +1,6 @@
 ---
 name: analyze-robot-motion
-description: Compare planned and observed trajectories, inspect singularities and workspace geometry, simulate rotation paths or validate a Panda scene without a paid job.
+description: Analyze spatial harmonics, 3D vibration, mechanical condition trends, wrist oscillations and tracking errors, inspect singularities and workspace geometry, simulate rotation paths or validate a Panda scene without a paid job.
 ---
 
 ## Analyze motion and geometry
@@ -14,6 +14,16 @@ Each analysis takes either `data` or `example: true`. Use an example only when t
 - analyze_robot_singularities takes 1–128 panda_joints_rad rows of seven angles or a frame, length_m, jacobians (6 by N, linear then angular per radian, 1–12 columns) and optional matching orientations_wxyz. Compare the same scaling only.
 - compare_rotation_interpolation and plan_orientation_path use 2–9 waypoints_wxyz, optional steps_per_segment (2–16) and heat (0–0.2). Describe fixed-waypoint SLERP, NLERP, SQUAD and harmonic paths. Planning is orientation simulation only.
 - analyze_workspace_geometry requires frame, cell_m and 1–256 poses. Compare cells with similar counts. Singletons have no diversity estimate.
+
+## Spatial harmonics and condition monitoring
+
+Use analyze_spatial_harmonics for 3D displacement vibration, tracking error geometry, rotational oscillations or condition trends. It is a free read-only analysis. For a requested demonstration use example=true alone. For measurements send data.frame and data.observed, 16–512 uniformly spaced samples with time_s and either position_m as XYZ, quaternion_wxyz, or both. Keep the same channels on every pose in a right-handed frame. Do not silently interpolate, truncate or convert acceleration to displacement.
+
+Add data.planned with matching timestamps for observed minus planned error. Without a plan, describe motion, never tracking accuracy. Rotation uses the principal log of planned inverse times observed or the first observed orientation as reference. Report degrees in the stated tool frame. Near half turns or a discontinuous log can suppress rotation results.
+
+For repeated runs put the latest recording at the top level of data and 1–5 earlier records in data.history, oldest first. Each earlier record includes frame, observed and any planned samples. Match frame, count, sample rate, channels and plan. Unplanned rotations need the same initial orientation. Verify comparable speed, load and mounting with the user before interpreting changes. State baseline and latest AC RMS, baseline-frequency amplitude change and peak shifts when available. A null comparison is unavailable. This tool keeps no history and starts no recorder.
+
+Use mean removal by default. Choose data.preprocessing="linear" only to inspect oscillations about a fitted trend. Removing slope can reverse partial turns. Distinguish path.directed_normal from each frequency's ellipse normal. Explain the minor-to-major axis ratio, semiaxes and right-hand circulation. Respect withheld directions. A frequency peak may be intentional, aliased or affected by drift. Never infer a fault or authorize movement from these measurements.
 
 ## Free Panda examples and input validation
 

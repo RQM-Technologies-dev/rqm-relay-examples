@@ -1,8 +1,8 @@
 {
   "name": "rqm-robotics",
   "displayName": "RQM Robotics",
-  "version": "1.6.0",
-  "description": "Build and replay RQM 7R paths in 3D, analyze motion and read sensors. Optional camera dispatch and paid cloud jobs require approval.",
+  "version": "1.7.0",
+  "description": "Explore 3D robot motion, vibration, tracking errors and wrist oscillations. Compare runs or replay the RQM 7R playground.",
   "author": {
     "name": "RQM Technologies LLC"
   },
@@ -17,7 +17,9 @@
     "qsg",
     "sensor data",
     "simulation",
-    "physical AI"
+    "physical AI",
+    "vibration",
+    "spatial harmonics"
   ],
   "skills": "./skills/",
   "privacyPolicyUrl": "https://github.com/RQM-Technologies-dev/rqm-relay-examples/blob/7162b0efab022c47aab16643bc93eef9cd3951b5/connectors/plugins/robotics-lab/PRIVACY.md",
