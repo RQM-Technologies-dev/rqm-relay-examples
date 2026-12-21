@@ -62,3 +62,10 @@ it("prioritizes local CNSA scanning and profile operations", () => {
   for (const text of ["ML-KEM-1024", "ML-DSA-87", "Open private scanner", "Do not claim to see results or certify compliance"]) expect(skill).toContain(text);
   expect(read("PRIVACY.md")).toContain("without filenames or source text");
 });
+
+it("documents new file defaults and routes older files to compatible readers", () => {
+  const instructions = read(`skills/${name}/SKILL.md`);
+  for (const text of ["New encryption defaults to ML-KEM-1024", "New batch proofs default to ML-DSA-87", "new disposable ML-DSA-87 key", "Older .age files still decrypt", "Existing ML-DSA-65 proofs still verify"]) {
+    expect(instructions).toContain(text);
+  }
+});

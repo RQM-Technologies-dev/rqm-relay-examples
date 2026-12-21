@@ -10,7 +10,7 @@
 
 Ask Claude to “Open the CNSA 2.0 readiness scanner.” Choose Scan sample or use Open private scanner to check public settings and PEM certificates locally. Save a report with line numbers and recommended next steps. Static matches cannot establish compliance, deployed behavior or certificate trust.
 
-The free browser preview also offers ML-DSA-87 proofs and ML-KEM-1024 file protection with AES-256-GCM and HKDF-SHA-384. Its formats are separate from the default file tools. No NSA approval or FIPS module validation is claimed.
+New files in the free browser preview default to ML-DSA-87 proofs and ML-KEM-1024 file protection with AES-256-GCM and HKDF-SHA-384. The standard tabs accept the same key and file formats as the CNSA preview. Decrypt older .age files with the original locked key and verify older ML-DSA-65 proofs in the standard tabs. For new encryption ask the recipient for a .rqmpub file and verify its fingerprint. No NSA approval or FIPS module validation is claimed.
 
 ### Try the demo
 
