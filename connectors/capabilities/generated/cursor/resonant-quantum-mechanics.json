@@ -112,18 +112,18 @@
     }
   ],
   "package": {
-    "source_path": "connectors/plugins/resonant-quantum-mechanics",
+    "source_path": "connectors/cursor-plugins/resonant-quantum-mechanics",
     "version": "0.3.3",
-    "package_content_sha256": "ab164e2fd152b3dd09bf772dbe578da3db16cd341c360515598e1952eee7c9be",
+    "package_content_sha256": "ca0610965c750705bd66903643f6a920883fbebf2d10209e22beb116cb1b4799",
     "files": {
       ".cursor-plugin/plugin.json": "c1e968dac8ffcdad53cc1ec7655f0af0f11b41a59949b144b1c689040fdbe111",
       "mcp.json": "bdedfe1e851bf1d7c92644ea618562fcaf810500f9124cc97df362ba3bfe587a",
       "cursor-skills//resonant-quantum-mechanics/SKILL.md": "b97bcfe129e8979cde24948762a94db3af677c585aea1dbdf152a2377a01f979",
-      "README.md": "16712ebb8a8a0d5492121ad14a7849686f75627b3e7a836bb3211d247dc88422",
+      "README.md": "f099c742b350a38bd40e4777bdc44104718c5040dd3c94a80c06d7a7131248ac",
       "PRIVACY.md": "96f89d938cdc2f6ce7345972422d7ccf8ce4283a89304bb5f78c5ba46694225a",
       "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
       "NOTICE": "e470d59ae422d9a1c8e45dfa515db006046b9230ae9cf2c587d922c067cd5e00",
-      "listing.json": "2179db71efa820c4bcb2bcf3ca30a942180bd1d6dd5ec8c9710587423e82bb20",
+      "listing.json": "80a28c29a74472d4364bd9577f2204bbbd595470139e3e1f125870250d8c73af",
       "assets//icon.png": "d6cf88b3081ebb2a948b501c6fbd0e8ddee26690b983f3896d3b686f7a2f1a13"
     }
   },
