@@ -22,4 +22,4 @@ Claude handles OAuth credentials when an account tool requires sign-in. RQM Acco
 
 RQM retains necessary identity, approval, request, job, result, runtime, recovery, wallet and receipt records. This package cannot buy credits or change spending policy. A Claude subscription does not fund compute jobs.
 
-For access, retention or deletion questions, contact jvg@rqmtechnologies.com privately. Do not post scenes, tokens, receipts or private results in public issues.
+For access, retention or deletion questions, use the private email address in the privacy policy linked from the RQM Robotics listing. Do not submit personal information through the public support tracker. Do not post scenes, tokens, receipts or private results in public issues.

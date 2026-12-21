@@ -1,6 +1,6 @@
 # RQM Robotics for Claude
 
-Build a robot path in 3D, compare it with a baseline, or diagnose a sensor trace. Version 1.7.1 includes spatial harmonics for positions and quaternion poses and clarifies where operators review device access. Use one plugin connection per task.
+Build a robot path in 3D, compare it with a baseline, or diagnose a sensor trace. Version 1.7.2 includes spatial harmonics for positions and quaternion poses and clarifies where operators review device access. Use one plugin connection per task.
 
 ## Try it without an account
 
