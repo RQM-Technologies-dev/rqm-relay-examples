@@ -8,7 +8,7 @@ const base = new URL("../connectors/claude/quantum-computing/", import.meta.url)
 const config = JSON.parse(readFileSync(new URL(".mcp.json", base), "utf8"));
 const endpoint = config.mcpServers["resonant-quantum-mechanics"].url;
 assert.equal(endpoint, "https://jobs.rqmtechnologies.com/mcp/plugins/quantum/claude-full");
-const client = new Client({ name: "rqm-claude-catalog-check", version: "1.1.3" });
+const client = new Client({ name: "rqm-claude-catalog-check", version: "1.1.4" });
 try {
   await client.connect(new StreamableHTTPClientTransport(new URL(endpoint)));
   const { tools } = await client.listTools();

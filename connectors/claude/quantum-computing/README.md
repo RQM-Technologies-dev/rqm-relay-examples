@@ -2,6 +2,13 @@
 
 Use Claude to inspect circuits, discover software services and plan quantum hardware experiments. The plugin connects to the [RQM full-service MCP server](https://jobs.rqmtechnologies.com/mcp/plugins/quantum/claude-full). It includes two skills for software computations and hardware experiments.
 
+## What the server can do on your behalf
+
+- **Send data.** The plugin can send your circuit, code and job settings to RQM for analysis or execution. When you approve a hardware run, RQM can send the workload to the selected hardware provider.
+- **Pay for jobs.** After your approval, the server can submit paid software and hardware jobs and use your prepaid RQM credits to pay for them. A hardware submission can reserve credits. Checking status, refreshing a job, fetching a receipt or recovering a result can settle an existing charge.
+- **Manage a series of runs.** The server can save a workflow, record your budget approval, submit separately billed runs within that budget, and use results to update the saved plan. Review both the per-run limit and the total before approving.
+- **Request cancellation or stop future runs.** The server can request cancellation of a hardware job or stop a workflow. Jobs already accepted may still run and cost money. Cancellation and refunds are not guaranteed.
+
 ## Start without spending
 
 - “Explain a Bell circuit and show the ideal outcome probabilities.”

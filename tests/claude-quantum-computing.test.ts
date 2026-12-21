@@ -8,7 +8,7 @@ const read = (name: string) => readFileSync(resolve(base, name), "utf8");
 it("packages the Claude directory listing endpoint without embedded credentials", () => {
   const manifest = JSON.parse(read(".claude-plugin/plugin.json"));
   expect(manifest).toMatchObject({
-    name: "rqm-quantum-computing", version: "1.1.3",
+    name: "rqm-quantum-computing", version: "1.1.4",
     displayName: "RQM Quantum Computing",
     repository: "https://github.com/RQM-Technologies-dev/rqm-relay-examples",
     author: { name: "RQM Technologies LLC" }
@@ -49,4 +49,12 @@ it("keeps the privacy notice address-free and preserves approval and retention d
     "Approval expires within five minutes and applies to one matching request",
     "Pending inputs are cleared on approval"
   ]) expect(notice).toContain(phrase);
+});
+
+it("discloses data transfers and paid actions before installation", () => {
+  const { description } = JSON.parse(read(".claude-plugin/plugin.json"));
+  for (const phrase of ["send your inputs", "submit paid jobs with your approval", "charge prepaid credits", "request cancellation"])
+    expect(description).toContain(phrase);
+  for (const phrase of ["selected hardware provider", "settle an existing charge", "separately billed runs", "Cancellation and refunds"])
+    expect(read("README.md")).toContain(phrase);
 });
