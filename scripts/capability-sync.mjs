@@ -8,7 +8,7 @@ import { StreamableHTTPClientTransport } from '@modelcontextprotocol/sdk/client/
 import { PRODUCTS, ROOT, packageFiles } from './chatgpt-publication.mjs';
 import { NAMED_ACCOUNT_OPERATIONS } from './named-account-operations.mjs';
 
-export const HOSTS = ['chatgpt', 'claude', 'cursor'];
+export const HOSTS = ['chatgpt', 'cursor'];
 const TOOL_NAMES = ['get_account_balance', 'get_account_job', 'list_account_jobs', 'list_buyer_jobs', 'run_account_job', 'search_buyer_jobs'];
 export const encode = value => JSON.stringify(value, null, 2) + '\n';
 export const hash = value => createHash('sha256').update(JSON.stringify(value, (_key, v) =>
@@ -178,14 +178,11 @@ export function classify(before, after) {
     host_acceptance: 'not_observed', automatic_publication: false};
 }
 
-const isClaudeLab = (item, host) => host === 'claude' && item.name === 'robotics-lab';
-const labEndpoint = 'https://jobs.rqmtechnologies.com/mcp/plugins/robotics-lab';
-
 function packageEvidence(root, item, host) {
-  const base = resolve(root, host === 'chatgpt' ? 'connectors/chatgpt' : host === 'cursor' && item.name === 'robotics-lab' ? 'connectors/cursor' : 'connectors/plugins', item.name);
+  const base = resolve(root, host === 'chatgpt' ? 'connectors/chatgpt' : 'connectors/plugins', item.name);
   const manifestPath = host === 'chatgpt' ? 'plugin.json' : `.${host}-plugin/plugin.json`;
   const manifest = json(resolve(base, manifestPath));
-  const configPath = host === 'chatgpt' ? 'mcp.json' : manifest.mcpServers ?? (host === 'claude' ? '.mcp.json' : undefined);
+  const configPath = host === 'chatgpt' ? 'mcp.json' : manifest.mcpServers;
   const files = {};
   const visit = path => {
     const absolute = resolve(base, path);
@@ -195,11 +192,11 @@ function packageEvidence(root, item, host) {
     if (stat.isDirectory()) for (const child of readdirSync(absolute).sort()) visit(`${path}/${child}`);
     else files[path.replace(/^\.\//, '')] = bytesHash(readFileSync(absolute));
   };
-  const packagePaths = host === 'chatgpt' ? packageFiles(item) : [manifestPath, configPath, manifest.skills ?? './skills/', ...(manifest.icon === './.claude-plugin/icon.png' ? [manifest.icon] : []), ...['README.md', 'PRIVACY.md', 'LICENSE', 'NOTICE', 'listing.json', 'assets/'].filter(path => existsSync(resolve(base, path)))];
-  for (const path of new Set(packagePaths)) visit(isClaudeLab(item, host) ? path.replace(/\/$/, '') : path);
+  const packagePaths = host === 'chatgpt' ? packageFiles(item) : [manifestPath, configPath, manifest.skills ?? './skills/', ...['README.md', 'PRIVACY.md', 'LICENSE', 'NOTICE', 'listing.json', 'assets/'].filter(path => existsSync(resolve(base, path)))];
+  for (const path of new Set(packagePaths)) visit(path);
   const config = json(resolve(base, configPath)).mcpServers;
   assert.deepEqual(Object.keys(config), [item.name]);
-  const connectionEndpoint = isClaudeLab(item, host) ? labEndpoint : host === 'cursor' && item.product === 'quantum'
+  const connectionEndpoint = host === 'cursor' && item.product === 'quantum'
     ? `${endpoint(item.product)}/cursor` : endpoint(item.product);
   assert.equal(config[item.name].url, connectionEndpoint, 'Host endpoint drift');
   if (host === 'cursor') {
@@ -207,7 +204,7 @@ function packageEvidence(root, item, host) {
     assert.deepEqual(config[item.name].auth.scopes, ['jobs.read', 'jobs.run', 'balance.read']);
     assert(!config[item.name].auth.CLIENT_SECRET);
   } else {
-    assert.deepEqual(config[item.name], {type: host === 'chatgpt' ? 'streamable-http' : 'http', url: connectionEndpoint});
+    assert.deepEqual(config[item.name], {type: host === 'chatgpt' ? 'streamable-http' : 'http', url: endpoint(item.product)});
   }
   return {source_path: relative(root, base), version: manifest.version, package_content_sha256: hash(files), files};
 }
@@ -216,31 +213,6 @@ export function generate(contract, root = ROOT) {
   validateContract(contract);
   const artifacts = {};
   for (const item of PRODUCTS) for (const host of HOSTS) {
-    // The Claude Lab now uses named tools, separately from the legacy buyer catalog.
-    if (isClaudeLab(item, host)) {
-      const lab = json(resolve(root, 'connectors/capabilities/claude-robotics.json'));
-      assert.equal(lab.endpoint, labEndpoint);
-      const tools = [lab.discovery_tool, ...lab.analysis_tools, ...lab.demo_and_validation_tools,
-        ...lab.studio_tools, ...lab.device_tools, ...lab.account_tools];
-      assert.equal(tools.length, 50);
-      assert.equal(new Set(tools).size, tools.length);
-      const dir = resolve(root, 'connectors/plugins/robotics-lab/skills');
-      const skills = readdirSync(dir).sort();
-      assert.equal(skills.length, 7);
-      const words = new Set();
-      for (const skill of skills) {
-        const body = readFileSync(resolve(dir, skill, 'SKILL.md'), 'utf8');
-        assert(body.startsWith('---\nname: ' + skill + '\ndescription: '), 'Invalid Claude skill ' + skill);
-        for (const word of body.match(/\w+/g)) words.add(word);
-      }
-      for (const name of tools) assert(words.has(name), 'Missing Claude Lab tool ' + name);
-      artifacts[`${host}/${item.name}.json`] = encode({
-        schema_version: 'rqm.robotics-lab-coverage.v1', host, product: item.product,
-        ...lab, package: packageEvidence(root, item, host),
-        deployed: 'not_observed', host_discovered: 'not_observed', published: 'not_observed',
-      });
-      continue;
-    }
     const source = contract.products[item.product];
     const fixed = validateToolSurface(item.product, source.tools);
     artifacts[`${host}/${item.name}.json`] = encode({

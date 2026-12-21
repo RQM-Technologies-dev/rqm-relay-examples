@@ -1,8 +1,0 @@
-{
-  "mcpServers": {
-    "waveengine": {
-      "type": "http",
-      "url": "https://jobs.rqmtechnologies.com/mcp/plugins/wave"
-    }
-  }
-}

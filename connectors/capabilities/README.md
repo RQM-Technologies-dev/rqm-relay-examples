@@ -54,8 +54,8 @@ tracked source snapshot, bypass the provider gitlink check, or establish host
 acceptance. `live` still exits 2 on reviewed-source drift and records the observed
 contract for the independent infrastructure pin check.
 
-There are nine derived cells: three products times ChatGPT, Claude and Cursor.
-All three hosts for a product share the same endpoint, catalog hash, tool hash
+The generator covers three products on ChatGPT and Cursor. The legacy Claude plugins are retired.
+Both hosts for a product share the same endpoint, catalog hash, tool hash
 and buyer service IDs. Host metadata, referenced skills and MCP config have
 separate hashes and versions. The manifest includes generator and artifact hashes.
 These are reproducible source artifacts, **not imported host state**. They do not
@@ -110,18 +110,8 @@ Cursor application remain unchanged by this tooling.
 
 After reviewing a candidate, explicitly coordinate provider/Workflow/Jobs
 deployment. Re-run infrastructure pin and public catalog checks. Then collect
-fresh host discovery evidence in all nine cells. If package copy must change,
+fresh host discovery evidence in all six active packages. If package copy must change,
 coordinate the current draft/update route with the package owner, increment the
 appropriate version, run existing validators/packer and complete host review.
 No tool here deploys, changes OAuth grants, funds accounts, executes paid jobs,
 withdraws applications, submits packages, merges PRs or publishes a host listing.
-
-## Claude Robotics Lab 1.5.0
-
-The Claude Robotics Lab package uses the dedicated computational MCP endpoint.
-Its named tool contract is in `claude-robotics.json`. Only the Cursor and historical
-ChatGPT catalog cells follow the legacy robotics buyer snapshot. Run
-`node scripts/check-claude-robotics.mjs` for an explicit, unauthenticated check of
-all 50 names, 29 free examples and checks, missing-data handling and the three
-viewer resource hashes and B5 assets. The probe does not invoke any account operation or verify
-a Claude client's visual rendering.

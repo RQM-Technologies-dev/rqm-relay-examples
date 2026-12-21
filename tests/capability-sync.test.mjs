@@ -10,10 +10,11 @@ const baseline = JSON.parse(readFileSync(resolve(root, 'connectors/capabilities/
 const clone = () => structuredClone(baseline);
 
 describe('capability propagation candidates', () => {
-  it('reruns deterministically across all nine cells and detects tracked artifact drift', () => {
+  it('reruns deterministically across all six active packages and detects tracked artifact drift', () => {
     const first = generate(baseline);
     expect(first).toEqual(generate(baseline));
-    expect(Object.keys(first)).toHaveLength(10);
+    expect(Object.keys(first)).toHaveLength(7);
+    expect(Object.keys(first).some(path => path.startsWith('claude/'))).toBe(false);
     for (const [name, body] of Object.entries(first)) expect(body).toBe(readFileSync(resolve(root, 'connectors/capabilities/generated', name), 'utf8'));
   });
   it('propagates synthetic added and changed jobs to each product host without package edits', () => {
@@ -29,18 +30,6 @@ describe('capability propagation candidates', () => {
     for (const [path, text] of Object.entries(output)) {
       if (path === 'manifest.json') continue;
       const cell = JSON.parse(text);
-      if (path === 'claude/robotics-lab.json') {
-        expect(text).toEqual(generate(baseline)[path]);
-        expect(cell.endpoint).toBe('https://jobs.rqmtechnologies.com/mcp/plugins/robotics-lab');
-        expect(cell.discovery_tool).toBe('get_robotics_lab_capability');
-        expect(cell.analysis_tools).toHaveLength(10);
-        expect(cell.studio_tools).toHaveLength(14);
-        expect(cell.device_tools).toHaveLength(10);
-        expect(cell.demo_and_validation_tools).toHaveLength(4);
-        expect(cell.account_tools).toHaveLength(11);
-        expect(cell.services).toBeUndefined();
-        continue;
-      }
       expect(cell.services.some(s => s.service_id === `synthetic-${cell.product}-addition-v1`)).toBe(cell.product === 'robotics');
       const oldServices = baseline.products[cell.product].services;
       expect(cell.services.some(s => oldServices.some(old => old.service_id === s.service_id && old.descriptor_sha256 !== s.descriptor_sha256))).toBe(true);
@@ -80,7 +69,13 @@ describe('capability propagation candidates', () => {
   it('preserves host auth and detects an incorrect Cursor client ID', () => {
     const temp = mkdtempSync(resolve(tmpdir(), 'rqm-sync-'));
     try {
-      cpSync(resolve(root, 'connectors'), resolve(temp, 'connectors'), {recursive: true});
+      for (const folder of ['chatgpt', 'plugins']) {
+        for (const brand of ['waveengine', 'robotics-lab', 'resonant-quantum-mechanics']) {
+          const source = resolve(root, 'connectors', folder, brand);
+          cpSync(source, resolve(temp, 'connectors', folder, brand), {recursive: true});
+        }
+      }
+      expect(generate(baseline, temp)).toEqual(generate(baseline));
       const path = resolve(temp, 'connectors/plugins/waveengine/mcp.json');
       const config = JSON.parse(readFileSync(path));
       config.mcpServers.waveengine.auth.CLIENT_ID = 'wrong-product';

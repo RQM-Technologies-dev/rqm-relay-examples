@@ -1,5 +1,9 @@
 # Current three-product target — October 2, 2026
 
+The Claude directory plugins for WaveEngine, Robotics Lab, Resonant Quantum Mechanics and RQM Quantum Learning are retired. Keep them delisted. This retirement leaves Cursor, ChatGPT and standalone MCP connectors in place.
+
+## Historical release notes
+
 The owner now requires Resonant Quantum Mechanics, WaveEngine and Robotics Lab, separately scoped across ChatGPT, Cursor and Claude. The [readiness inventory](READINESS.md) supersedes the older two-brand restriction below for future engineering. Existing receipts and drafts remain preserved; no new submission, grant, paid acceptance or publication is implied. The previous prepaid release record follows unchanged for provenance.
 
 # Active submission scope — 2026-09-26 prepaid-credit revision

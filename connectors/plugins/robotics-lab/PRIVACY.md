@@ -1,25 +1,19 @@
-# Robotics Lab for Claude – privacy notice
+# Robotics Lab privacy notice
 
-RQM Technologies LLC operates the Robotics Lab MCP endpoint at https://jobs.rqmtechnologies.com/mcp/plugins/robotics-lab. Claude processes your conversation and tool use under Anthropic’s policies. Send the smallest relevant dataset. Keep credentials, personal identifiers and unrelated files out of tool inputs.
+Publisher: RQM Technologies LLC. Privacy contact: jvg@rqmtechnologies.com.
 
-## Free analyses and examples
+This package sends selected tool arguments to `https://jobs.rqmtechnologies.com/mcp/plugins/robotics`. Discovery sends a short query and product/list filters. Computation sends the selected capability, technical input, idempotency key and maximum price. Retrieval sends a job ID or original idempotency key. Do not send secrets, unnecessary personal information, unrelated files or full conversation history.
 
-The endpoint receives selected observations, frame labels, timestamps, rotation data, reference poses or an example selection. A motion input check receives your draft. RQM computes these diagnostics in memory and returns measurements, input corrections and, where applicable, chart or replay data. The embedded viewer includes its own assets and sends no interaction telemetry. An example or input check does not create a quote or a job.
+OAuth sign-in uses RQM Account Core at `account.rqmtechnologies.com` and the existing Firebase identity service. The host holds OAuth credentials; the package has no credential store. Each brand/client has a distinct delegated principal. Account Core enforces the saved owner policy and prepaid-credit reservations. Jobs dispatches accepted work to the existing company Workflow and product implementation. Hosting providers process execution data to deliver the service.
 
-RQM records aggregate counts using predefined tool, source, example, outcome and issue categories. These counters exclude measurements, customer identifiers and conversation text. Anonymous counts may combine several clients.
+Raw inputs are not written to application diagnostic logs. Necessary execution inputs, results, job state, consent, identity, idempotency records, credit reservations, ledger records and receipts are durably stored for execution, retrieval, recovery and reconciliation. This is not zero retention. This credit contract does not promise the former subscription route's 30-day result-access cutoff. No unverified deletion interval is asserted; contact the publisher for applicable record retention and deletion policies.
 
-## Sensor sessions and device access
+The package contains only skills, manifests and remote MCP configuration. It has no local executable, analytics SDK, filesystem reader or wallet. `run_account_job` can spend existing prepaid credits within the owner's saved policy and the submitted price ceiling. The connector cannot fund credits, top up automatically, sign a wallet transaction or cancel a job. ChatGPT/Claude/Cursor process and retain conversation/tool data under their own policies.
 
-Chat inputs can include a lesson choice, selected numerical channels, device model or a sanitized manual excerpt. Local experiments and predictions stay in the viewer. The offline dashboard opens files locally. Exports can contain measurements and notes. Review them before sharing. Optional local recording requires a bounded grant. The separate bridge can share selected readings with a local client, which may send them to its AI provider.
+Use private email for privacy requests. Do not post private inputs, tokens or results in public GitHub issues.
 
-Optional pairing sends a channel label, protocol, unit, timestamps and selected values to RQM Account Core. It retains credential digests and the latest reading per paired device. Hosted simulations retain goals, approvals and task evidence. Revocation stops sync and clears the current reading. Previous task records and chat copies remain. Keep addresses, codes, raw device messages and secrets out of chat.
+## Aggregate Robotics Lab usage
 
-Public camera tasks are simulated. A separately commissioned supervised installation also shares a device ID, configuration fingerprint, limits, permissions, requested angles and reported joint positions with timestamps. It keeps a local dispatch journal and hosted evidence. The bridge sends no raw camera frames to the model.
+To improve the catalog, identify gaps and diagnose problems connecting or paying, RQM groups activity on its shared Robotics Lab endpoint into daily counts. During a service search we classify the short search query in memory into predefined robotics task and mathematical method categories. We count broad match quality, suggested and attempted services, tool outcomes, sign-in challenges and spending barriers. Public searches are shared across clients. For authorized calls we may distinguish Claude from other clients using the verified authorization registration.
 
-## Account services
-
-Claude handles OAuth credentials when an account tool requires sign-in. RQM Account Core authenticates the user and enforces access. A planning request can include joint angles, a target pose and obstacles. RQM uses the original request, quote, consent, job and reservation identifiers to authorize, process and recover operations. Enabled compute providers may process the scene for a requested cloud job.
-
-RQM retains necessary identity, approval, request, job, result, runtime, recovery, wallet and receipt records. This package cannot buy credits or change spending policy. A Claude subscription does not fund compute jobs.
-
-For access, retention or deletion questions, contact jvg@rqmtechnologies.com privately. Do not post scenes, tokens, receipts or private results in public issues.
+These counters contain no search text, query hashes, prompts, job inputs or outputs, tokens, account or session identifiers, IP addresses or user profiles. We do not send searches to an external analytics or classification service. We retain at most 90 UTC dates of counter data, with routine expiry checks. Owner reports combine infrequent topics and service groups below five observations. Reporting also summarizes existing job and settlement records under the separate operational retention practices above. No extra content is required from the user. Contact the publisher with questions about these practices.

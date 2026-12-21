@@ -1,35 +1,15 @@
-# Robotics Lab 1.5.4 for Claude
+# Robotics Lab candidate 0.4.1
 
-Choose a task in ordinary language. Seven skills cover getting started and virtual experiments, calibration and orientation, motion analysis, sensor connection, recorded signals, camera tasks, and optional Panda cloud jobs. Ordinary sensor channels are read-only. Camera tasks and paid planning jobs can change device or account state.
+This package targets the separately scoped prepaid Robotics Lab connector at `https://jobs.rqmtechnologies.com/mcp/plugins/robotics`. Cursor uses the public client ID `rqm-cursor-robotics`. The manifest contains no credentials.
 
-## What Claude can send, change and spend
+The Core audience and Jobs route are deployed and verified at Core `a7afdd4` and Jobs `7555844`. Unpaid checks verified the exact six tools, scoped discovery and cross-product rejection. Host installation and consent acceptance remain separate. Package creation is not evidence of OAuth consent, a valid spending policy, payment, recovery or useful output. Do not fall back to shared discovery, subscriptions or another product.
 
-- **Analysis and files.** Claude sends selected measurements, scenes and instructions to Robotics Lab for analysis. You can generate virtual recordings, compare sessions, edit project data and export reports or project files. Review measurements before sharing them.
-- **Camera tasks.** Claude can read paired devices, submit a target, create a task preview, request operator approval, execute or cancel the task, and retrieve status and results. RQM stores the task and its evidence. Public camera tasks are simulations. On separately commissioned systems, dispatch can move a real ROS 2 pan–tilt camera. Each pose requires account approval, an explicit dispatch request and local operator confirmation. A cancellation request cannot guarantee a physical stop.
-- **Paid Panda cloud planning.** Claude can read your balance, send a scene for a quote, request account approval and submit a job to a compute provider. Submission can reserve and spend prepaid RQM credits up to the exact maximum price you approve in your account. Claude can recover or resolve a reservation, request cancellation and retrieve job status, results, artifacts and receipts. Confirm termination and release of funds before assuming cancellation is complete. The plugin cannot buy credits or change spending limits.
+Free discovery lists robotics contracts. The six tools are `list_buyer_jobs`, `search_buyer_jobs`, `get_account_balance`, `run_account_job`, `get_account_job` and `list_account_jobs`. Account-funded execution requires fresh consent, an owner-saved policy and approval for exact inputs and maximum price. Preserve the original idempotency key for recovery. No account funding or paid acceptance is performed by installation.
 
-Start with “Let me experiment with a virtual robot.” Choose one of sixteen guided experiments. Play the trace, keep a baseline and adjust one variable. Compare the result and download a report. The studio includes an arm, a rover, a camera, a gimbal, an inertial sensor, a pendulum, a sorting conveyor and a thermal chamber. Projects persist when you save a local file.
+Computational robotics reports do not control hardware or establish physical safety.
 
-For your own measurements, open a CSV or JSON file in the dashboard or request a reading from a paired sensor. Only the local recorder can start a hardware recording. The virtual recorder generates a simulation.
+## Approved graphic
 
-Ask “Which of my sensors can I connect?” An operator selects one named measurement per channel in the offline Device Setup page. Claude can read only channels shared with the selected account through the hosted service. An adapter describes a supported data format. Check compatibility with your exact equipment before connecting.
+![Robotics Lab](assets/robotics-d94a234335751083.png)
 
-Ask “Show me something surprising about robot motion.” Explore a synthetic Panda configuration or see how three sensors can agree while missing the true angle by eight degrees. No robot, account or credits are needed for the ten CPU analyses and five guided learning paths.
-
-Results keeps your measurements intact. Explore changes one simulated variable at a time. The mathematics explains the computation and its assumptions. Discover more opens related lessons. You can also ask for the answer in text.
-
-Compare trajectories, frame transforms, calibration and orientation coverage. Rank proposed poses, inspect Jacobians and workspace samples, compare interpolation, generate simulated orientation paths and check sensor agreement. Harmonic ranking and smoothing are experimental. Analyses cannot authorize hardware or certify safety.
-
-The optional Panda workcell is precomputed. Existing account services retain separate access and approval requirements.
-
-## Paired devices
-
-Choose [Devices and approvals](https://account.rqmtechnologies.com/account/robotics/devices) to pair a read-only sensor or add a hosted simulated camera. Preview marker 7 in chat, review the task in your account, then execute the same approved simulation and inspect its evidence. In an enabled preview installation, a separately enrolled ROS 2 pan–tilt camera supports one supervised pose at a time. The operator reviews it in their account and confirms at the device. Check availability before use.
-
-## Using Claude
-
-Ask Claude to “Show the virtual inertial sensor and find its peak frequency.” With the default settings the peak is 4 Hz. Use Start and the replay slider to inspect each sample. The dashboard displays its own component version.
-
-For a calibration example, ask “What changes when the wrist tilts around a second axis?” For measured data, include frame directions, metres, seconds and scalar-first quaternions (w, x, y, z). Label simulated and measured data separately.
-
-Claude connects to the [hosted MCP service](https://jobs.rqmtechnologies.com/mcp/plugins/robotics-lab). Installing this plugin starts no local process. Of 50 tools, 29 are free without RQM sign-in. Ten device operations and eleven account and cloud operations use your selected account. Cloud planning requires availability, prepaid credits and separate human approval of the exact price and request. Recover interrupted jobs with their original identifiers. See the [privacy notice](PRIVACY.md).
+This package contains the official metal-only mechanical gimbal PNG from the robotics-lab repository. The matching Robotics MCP icon URL is [https://jobs.rqmtechnologies.com/assets/branding/robotics-d94a234335751083.png](https://jobs.rqmtechnologies.com/assets/branding/robotics-d94a234335751083.png). Host rendering depends on the client; a connected custom connector does not prove its logo renders. No directory submission or new consent grant is included.
