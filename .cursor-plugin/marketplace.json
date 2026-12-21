@@ -11,17 +11,17 @@
     },
     {
       "name": "resonant-quantum-mechanics",
-      "source": "connectors/plugins/resonant-quantum-mechanics",
+      "source": "connectors/cursor-plugins/resonant-quantum-mechanics",
       "description": "Quantum circuit jobs with prepaid RQM credits"
     },
     {
       "name": "waveengine",
-      "source": "connectors/plugins/waveengine",
+      "source": "connectors/cursor-plugins/waveengine",
       "description": "Signal-processing jobs with prepaid RQM credits"
     },
     {
       "name": "robotics-lab",
-      "source": "connectors/plugins/robotics-lab",
+      "source": "connectors/cursor-plugins/robotics-lab",
       "description": "Robotics jobs with prepaid RQM credits; requires branded route deployment"
     }
   ]

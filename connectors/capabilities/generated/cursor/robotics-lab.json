@@ -92,9 +92,9 @@
     }
   ],
   "package": {
-    "source_path": "connectors/plugins/robotics-lab",
+    "source_path": "connectors/cursor-plugins/robotics-lab",
     "version": "0.4.1",
-    "package_content_sha256": "27fe6f50ce84b61bdea0dad01e0c8f70b21dd5b6c9ed712b676d0d2c83129bbe",
+    "package_content_sha256": "933d9b35cebf1daeb0a7521c5f5a9f0e67b59294f6b3f4fe1b08f59902e25a2b",
     "files": {
       ".cursor-plugin/plugin.json": "a71f4f046507cf55dda91282bfb29c8fbd2ba272583963c033ea2d6df0ea6084",
       "mcp.json": "09edd9555afb8a3bfb126a4eeabe6bb6e2ed2f88509c801a4324334ce9f2dd60",
@@ -103,7 +103,7 @@
       "PRIVACY.md": "44a4eb4641758b25fc1efea718f9bcf74296ea6bdbf4ec6caf23d6082be1c279",
       "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
       "NOTICE": "a8b3a23e6b7759e8499615a29fd050e6ad643a53e153f74fa34e751e9e104e74",
-      "listing.json": "7b1853631572ba7dbf0762290f2e9ae7f5fc0be22aa4e7a1da5ae1ac828e8270",
+      "listing.json": "aff720a2ed00e311896967dac490848552b50f6b9a98f857d65101586b5fbbb3",
       "assets//PROVENANCE.md": "06d365e9325657d4dfa3d44aa33a9a9ad48a827d0fe8793bc32012a829741871",
       "assets//icon.svg": "3062c2649828a71d86b14c9a523a0996e09d7df4d7a4967f263af85d27052eb6",
       "assets//robotics-54c5a66443a9c9ed.png": "54c5a66443a9c9ed1a21b810c2549d2e41270a9cc46f0275620d4b4f2f19f4bd",

@@ -15,29 +15,33 @@ const quantumChatGPTUpdates: Record<string, string> = {
 // Keep the historical baseline and all other products, auth and assets exact.
 const waveInstructionUpdates: Record<string, string> = {
   "connectors/chatgpt/waveengine/PRIVACY.md": "81aa11cf46d64dabaf36692f1f3bbf70f52ae04d753336267605f2fe76019a34",
-  "connectors/plugins/waveengine/PRIVACY.md": "75471cceb3e9fc39c0513662121b2b44df8cf8ad244896872945e175839a882b",
-  "connectors/plugins/waveengine/README.md": "7296ae8e4b3e943a868f5c765bba5689fe9d999ce581bb018ac8a56954f70be4",
-  "connectors/plugins/waveengine/REVIEWER.md": "b868f3baa988523c03107c2321cfa24542c4eda8c5eff44c3a6718ba8ce49a29",
-  "connectors/plugins/waveengine/skills/waveengine/SKILL.md": "be1dbfaab9f5c6486abad86e170584a4ea7870d41ec2de3a40cd4ba7d23c4d68",
+  "connectors/cursor-plugins/waveengine/PRIVACY.md": "75471cceb3e9fc39c0513662121b2b44df8cf8ad244896872945e175839a882b",
+  "connectors/cursor-plugins/waveengine/README.md": "7296ae8e4b3e943a868f5c765bba5689fe9d999ce581bb018ac8a56954f70be4",
+  "connectors/cursor-plugins/waveengine/REVIEWER.md": "b868f3baa988523c03107c2321cfa24542c4eda8c5eff44c3a6718ba8ce49a29",
+  "connectors/cursor-plugins/waveengine/skills/waveengine/SKILL.md": "be1dbfaab9f5c6486abad86e170584a4ea7870d41ec2de3a40cd4ba7d23c4d68",
 };
 // Cursor 0.3.3 discovery guidance; Claude configuration, manifests and assets stay pinned.
 const quantumInstructionUpdates: Record<string, string> = {
-  "connectors/plugins/resonant-quantum-mechanics/.cursor-plugin/plugin.json": "c1e968dac8ffcdad53cc1ec7655f0af0f11b41a59949b144b1c689040fdbe111",
-  "connectors/plugins/resonant-quantum-mechanics/listing.json": "2179db71efa820c4bcb2bcf3ca30a942180bd1d6dd5ec8c9710587423e82bb20",
-  "connectors/plugins/resonant-quantum-mechanics/PRIVACY.md": "96f89d938cdc2f6ce7345972422d7ccf8ce4283a89304bb5f78c5ba46694225a",
-  "connectors/plugins/resonant-quantum-mechanics/README.md": "b244d81f9da39d1fbd43f5685ee02a0af1d72e869ebba39fc422719827c323c3",
-  "connectors/plugins/resonant-quantum-mechanics/REVIEWER.md": "66467fd05744fa4e92435f293c35f4995f19b10b3ded98de89f3d5ec5df20fbc",
-  "connectors/plugins/resonant-quantum-mechanics/OPERATIONS.md": "fbd96310f47455baabc6c39901f8292d6674202dda5e598967c37a3bf7d28bce",
-  "connectors/plugins/resonant-quantum-mechanics/mcp.json": "bdedfe1e851bf1d7c92644ea618562fcaf810500f9124cc97df362ba3bfe587a"
+  "connectors/cursor-plugins/resonant-quantum-mechanics/.cursor-plugin/plugin.json": "c1e968dac8ffcdad53cc1ec7655f0af0f11b41a59949b144b1c689040fdbe111",
+  "connectors/cursor-plugins/resonant-quantum-mechanics/listing.json": "2179db71efa820c4bcb2bcf3ca30a942180bd1d6dd5ec8c9710587423e82bb20",
+  "connectors/cursor-plugins/resonant-quantum-mechanics/PRIVACY.md": "96f89d938cdc2f6ce7345972422d7ccf8ce4283a89304bb5f78c5ba46694225a",
+  "connectors/cursor-plugins/resonant-quantum-mechanics/README.md": "b244d81f9da39d1fbd43f5685ee02a0af1d72e869ebba39fc422719827c323c3",
+  "connectors/cursor-plugins/resonant-quantum-mechanics/REVIEWER.md": "66467fd05744fa4e92435f293c35f4995f19b10b3ded98de89f3d5ec5df20fbc",
+  "connectors/cursor-plugins/resonant-quantum-mechanics/OPERATIONS.md": "fbd96310f47455baabc6c39901f8292d6674202dda5e598967c37a3bf7d28bce",
+  "connectors/cursor-plugins/resonant-quantum-mechanics/mcp.json": "bdedfe1e851bf1d7c92644ea618562fcaf810500f9124cc97df362ba3bfe587a"
 };
 const retirementUpdates: Record<string, string> = {
-  "connectors/plugins/waveengine/README.md": "475f5c4af07e3528157e0c2dd27e2a4774a28fa0643e2b87417f4fbf87e66c7c",
-  "connectors/plugins/robotics-lab/README.md": "220466aa37dc2c9f9fddb978c21a251c7a9793999210c99e44af9ac1c5c52986",
-  "connectors/plugins/resonant-quantum-mechanics/README.md": "16712ebb8a8a0d5492121ad14a7849686f75627b3e7a836bb3211d247dc88422",
+  "connectors/cursor-plugins/waveengine/README.md": "1851850fe292c8f2c81ee2f288e5b87751fe8ba0a667d5cbfee1ea057723ea5b",
+  "connectors/cursor-plugins/robotics-lab/README.md": "220466aa37dc2c9f9fddb978c21a251c7a9793999210c99e44af9ac1c5c52986",
+  "connectors/cursor-plugins/resonant-quantum-mechanics/README.md": "f099c742b350a38bd40e4777bdc44104718c5040dd3c94a80c06d7a7131248ac",
   "connectors/plugins/READINESS.md": "b4d5763d3b9b6a7b241ff78bc8485d07c1be81854ed3748f27b97721d3c50bb6",
   "connectors/plugins/README.md": "bac18b99b9183f3a7a84a45d5e53463b9e0c19052991ba71565235fe30695f40",
   "connectors/plugins/SUBMISSION.md": "a6b627b24e483f3cb84f265b94f0234039ab19406938a08c4c4044fb9464cb41",
-  "connectors/claude-setup.md": "ca3075eb349c02c1bebab44049f94a92784ea799a6c97060dfdb892b7f666ad4"
+  "connectors/claude-setup.md": "d47fc627ee7baeec88c35658e56cd52838af44af79d726bbf07355df3e56ddf2",
+  ".cursor-plugin/marketplace.json": "0c4f45cc144b8f36b69797eb082e9cf235370f0ff66f46be194ffb05e39616c6",
+  "connectors/cursor-plugins/waveengine/listing.json": "8e59621a8323ac3ae6989a9bcb94bae2a46ab133179fda644ad88f228bb24658",
+  "connectors/cursor-plugins/robotics-lab/listing.json": "aff720a2ed00e311896967dac490848552b50f6b9a98f857d65101586b5fbbb3",
+  "connectors/cursor-plugins/resonant-quantum-mechanics/listing.json": "80a28c29a74472d4364bd9577f2204bbbd595470139e3e1f125870250d8c73af"
 };
 describe("ChatGPT discovery contract proposals", () => {
   it("maps nine coordinated flagship contracts without presenting host evaluation results", () => {
@@ -119,8 +123,8 @@ describe("Claude and Cursor non-regression", () => {
     // Pin the independent Claude pilot without weakening the existing host baseline.
     Object.assign(baseline.files, json("tests/fixtures/claude-pqc-files.json"));
     // Migrate the shared logo pin while retaining the original baseline fixture.
-    delete baseline.files["connectors/plugins/resonant-quantum-mechanics/assets/icon.svg"];
-    baseline.files["connectors/plugins/resonant-quantum-mechanics/assets/icon.png"] = "d6cf88b3081ebb2a948b501c6fbd0e8ddee26690b983f3896d3b686f7a2f1a13";
+    delete baseline.files["connectors/cursor-plugins/resonant-quantum-mechanics/assets/icon.svg"];
+    baseline.files["connectors/cursor-plugins/resonant-quantum-mechanics/assets/icon.png"] = "d6cf88b3081ebb2a948b501c6fbd0e8ddee26690b983f3896d3b686f7a2f1a13";
     // Release security fixes SDK/client transport and parser advisories in the
     // independent desktop lock. Keep PR22's baseline intact and pin only the
     // two reviewed dependency-file hashes; all manifests/auth/source stay exact.
@@ -136,11 +140,11 @@ describe("Claude and Cursor non-regression", () => {
       expect(createHash("sha256").update(readFileSync(resolve(root,path))).digest("hex"),path).toBe(retirementUpdates[path] ?? securityUpdates[path] ?? quantumInstructionUpdates[path] ?? waveInstructionUpdates[path] ?? digest);
     }
     // Catch added host files as well as modified or deleted files.
-    const directories = ["connectors/plugins", "connectors/claude-desktop", "connectors/cursor", ".cursor-plugin"];
+    const directories = ["connectors/cursor-plugins", "connectors/plugins", "connectors/claude-desktop", "connectors/cursor", ".cursor-plugin"];
     const walk = (directory: string): string[] => readdirSync(resolve(root,directory), {withFileTypes:true}).flatMap(entry => entry.isDirectory() ? walk(`${directory}/${entry.name}`) : [`${directory}/${entry.name}`]);
     for (const directory of directories) {
       const actual = walk(directory).filter(path => !path.includes("/dist/") && !path.includes("/node_modules/"));
-      expect(actual.sort()).toEqual([...Object.keys(baseline.files), "connectors/plugins/resonant-quantum-mechanics/OPERATIONS.md", "connectors/plugins/resonant-quantum-mechanics/cursor-skills/resonant-quantum-mechanics/SKILL.md"].filter(path => path.startsWith(directory+"/")).sort());
+      expect(actual.sort()).toEqual([...Object.keys(baseline.files), "connectors/cursor-plugins/resonant-quantum-mechanics/OPERATIONS.md", "connectors/cursor-plugins/resonant-quantum-mechanics/cursor-skills/resonant-quantum-mechanics/SKILL.md"].filter(path => path.startsWith(directory+"/")).sort());
     }
   });
 });

@@ -179,7 +179,7 @@ export function classify(before, after) {
 }
 
 function packageEvidence(root, item, host) {
-  const base = resolve(root, host === 'chatgpt' ? 'connectors/chatgpt' : 'connectors/plugins', item.name);
+  const base = resolve(root, host === 'chatgpt' ? 'connectors/chatgpt' : 'connectors/cursor-plugins', item.name);
   const manifestPath = host === 'chatgpt' ? 'plugin.json' : `.${host}-plugin/plugin.json`;
   const manifest = json(resolve(base, manifestPath));
   const configPath = host === 'chatgpt' ? 'mcp.json' : manifest.mcpServers;
