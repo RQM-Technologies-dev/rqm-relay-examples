@@ -5,10 +5,10 @@ import { resolve } from "node:path";
 const base = resolve(import.meta.dirname, "../connectors/claude/quantum-computing");
 const read = (name: string) => readFileSync(resolve(base, name), "utf8");
 
-it("packages the standalone full-service Claude endpoint without embedded credentials", () => {
+it("packages the published shared quantum endpoint without embedded credentials", () => {
   const manifest = JSON.parse(read(".claude-plugin/plugin.json"));
   expect(manifest).toMatchObject({
-    name: "rqm-quantum-computing", version: "1.1.0",
+    name: "rqm-quantum-computing", version: "1.1.1",
     displayName: "RQM Quantum Computing",
     repository: "https://github.com/RQM-Technologies-dev/rqm-relay-examples",
     author: { name: "RQM Technologies LLC" }
@@ -16,7 +16,7 @@ it("packages the standalone full-service Claude endpoint without embedded creden
   expect(manifest.privacyPolicyUrl).toMatch(/quantum-computing\/PRIVACY\.md$/);
   expect(manifest).not.toHaveProperty("mcpServers");
   expect(JSON.parse(read(".mcp.json"))).toEqual({mcpServers: {
-    "resonant-quantum-mechanics": { type: "http", url: "https://jobs.rqmtechnologies.com/mcp/plugins/quantum/claude-full" }
+    "resonant-quantum-mechanics": { type: "http", url: "https://jobs.rqmtechnologies.com/mcp/plugins/quantum" }
   }});
   expect(readdirSync(base).sort()).toEqual([".claude-plugin", ".mcp.json", "LICENSE", "NOTICE", "PRIVACY.md", "README.md", "skills"]);
   const icon = readFileSync(resolve(base, manifest.icon));
@@ -30,7 +30,7 @@ it("documents named operations, explicit approvals and charge-safe recovery", ()
   for (const phrase of ["operation_tools", "explicit user approval", "max_total_price", "list_account_jobs", "get_account_job"])
     expect(software).toContain(phrase);
   for (const skill of [software, hardware]) {
-    expect(skill).toContain("https://account.rqmtechnologies.com/account/quantum/approve#");
+    expect(skill).toContain("secure RQM account approval link returned by the tool");
     expect(skill).not.toMatch(/approve_spending|show_run_button/);
   }
   expect(software).not.toContain("run_account_job");

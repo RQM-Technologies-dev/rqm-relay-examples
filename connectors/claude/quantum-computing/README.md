@@ -1,6 +1,6 @@
 # RQM Quantum Computing
 
-Use Claude to inspect circuits, discover software services and plan quantum hardware experiments. The plugin connects to the [RQM full-service MCP server](https://jobs.rqmtechnologies.com/mcp/plugins/quantum/claude-full). It includes two skills for software computations and hardware experiments.
+Use Claude to inspect circuits, discover software services and plan quantum hardware experiments. The plugin connects to the [RQM full-service MCP server](https://jobs.rqmtechnologies.com/mcp/plugins/quantum). It includes two skills for software computations and hardware experiments.
 
 ## Start without spending
 
