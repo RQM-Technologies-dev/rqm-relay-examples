@@ -1,6 +1,6 @@
 # RQM Quantum Computing privacy notice
 
-RQM Technologies LLC operates this service. For privacy requests contact jvg@rqmtechnologies.com privately.
+RQM Technologies LLC operates this service. For privacy requests, use the email address in the Contact section of the RQM Technologies website. Include the product name and a brief description of your request. Keep personal information, circuit data and account details out of public issues.
 
 ## What the service receives
 

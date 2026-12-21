@@ -8,7 +8,7 @@ const read = (name: string) => readFileSync(resolve(base, name), "utf8");
 it("packages the published shared quantum endpoint without embedded credentials", () => {
   const manifest = JSON.parse(read(".claude-plugin/plugin.json"));
   expect(manifest).toMatchObject({
-    name: "rqm-quantum-computing", version: "1.1.1",
+    name: "rqm-quantum-computing", version: "1.1.2",
     displayName: "RQM Quantum Computing",
     repository: "https://github.com/RQM-Technologies-dev/rqm-relay-examples",
     author: { name: "RQM Technologies LLC" }
@@ -36,4 +36,17 @@ it("documents named operations, explicit approvals and charge-safe recovery", ()
   expect(software).not.toContain("run_account_job");
   for (const phrase of ["price-only", "explicit approval of the exact fresh quote", "approved_quote_sha256", "approved_maximum_charge", "get_settled_hardware_result", "can settle", "Never create a replacement purchase"])
     expect(hardware).toContain(phrase);
+});
+
+it("keeps the privacy notice address-free and preserves approval and retention disclosures", () => {
+  const notice = read("PRIVACY.md");
+  expect(notice).not.toMatch(/@|https?:\/\/|www\.|\]\s*\(|\b[a-z0-9-]+\.[a-z]{2,}\b/i);
+  for (const phrase of [
+    "Contact section of the RQM Technologies website",
+    "Retention can exceed 30 days",
+    "delivery or recovery can settle an existing charge",
+    "A random link reference alone cannot approve a request",
+    "Approval expires within five minutes and applies to one matching request",
+    "Pending inputs are cleared on approval"
+  ]) expect(notice).toContain(phrase);
 });
