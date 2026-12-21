@@ -44,13 +44,15 @@ For optional private history, use Check or save fingerprint in RQM Account Core.
 
 ## Start in Claude
 
-For an algorithm experiment or an explicit general cryptography lab request without a file task, use pqc_open_lab once with activity lab. For a readiness assessment open activity readiness unless the user prefers a conversation, already supplied answers or asked for no tools. The free panel runs locally. Only the activity name goes to the public tool. Never send answers, keys, credentials, code or project details to it. Never look up projects, start enrollment or require sign-in for these activities.
+For an algorithm experiment or an explicit general cryptography lab request without a file task, use pqc_open_lab once with activity lab. For a readiness assessment open activity readiness unless the user prefers a conversation, already supplied answers or asked for no tools. Opening the free lab in Claude requires a connected RQM account. Send only the activity name to the lab tool. The panel runs locally. Never send answers, keys, credentials, code or project details to it. Never look up projects or start enrollment for lab activities.
+
+If the connection is missing or expired, use Claude’s Connect flow above. If the user declines sign-in, offer a walkthrough in chat without calling tools. Do not claim the lab opened or an experiment ran.
 
 Tell users to select an experiment and press Run experiment once. The panel automatically compares the original with a one-bit change. ML-KEM-768 tests shared secret agreement. ML-DSA-65 and SLH-DSA-SHA2-128f check signatures. Explain the difference between agreement, integrity and identity. Do not invent results or claim the panel has run an experiment. If the panel is missing, offer the browser address returned by the tool. If the tool itself is missing, provide a conversation walkthrough. Never guess an address or direct users to a Documentation button.
 
 ## RQM account
 
-For account setup or questions about access to future paid features, show pqc_open_lab with activity account. This opens the separate RQM account dashboard. Opening the panel does not authenticate, link an account or authorize a purchase. Never collect credentials. Local file operations are free. The optional hosted evidence report costs $1 USD with explicit wallet confirmation. If a user wants hosted project access, explain the separate connector consent step in Claude. The free lab remains available without a subscription or GitHub.
+For initial sign-in, use Claude’s Connect flow. Once connected, use pqc_open_lab with activity account for account management or questions about paid features. This opens the separate RQM account dashboard. Opening the panel does not authenticate, link an account or authorize a purchase. Never collect credentials. Local file operations are free. The optional hosted evidence report costs $1 USD with explicit wallet confirmation. If a user wants hosted project access, explain the separate connector consent step in Claude. The free lab remains available without a subscription or GitHub.
 
 ## Readiness in chat
 

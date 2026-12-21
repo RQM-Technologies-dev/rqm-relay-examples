@@ -27,6 +27,16 @@ it("ships only the hosted Claude PQC integration", () => {
     ["pqc_list_projects","pqc_open_lab","pqc_propose_migration","pqc_run_status","pqc_verify_project"]);
 });
 
+it("distinguishes the connected lab from a walkthrough in chat", () => {
+  const skill = read(`skills/${name}/SKILL.md`);
+  for (const text of [skill, read("README.md")]) {
+    expect(text).toContain("Opening the free lab in Claude requires a connected RQM account");
+    expect(text).toContain("walkthrough in chat");
+  }
+  expect(skill).toContain("without calling tools");
+  expect(skill).not.toMatch(/public tool|never .*require sign-in for these activities/i);
+});
+
 it("routes file encryption only through the local lab view", () => {
   const instructions = read(`skills/${name}/SKILL.md`);
   expect(instructions).toContain("pqc_open_lab once with activity encrypt");

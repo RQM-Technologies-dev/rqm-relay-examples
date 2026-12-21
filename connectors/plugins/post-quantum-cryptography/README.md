@@ -1,6 +1,12 @@
 # Post-Quantum Cryptography
 
-Connect your free RQM account before using hosted tools. Choose **Sign in with Google** or enter your email and a password and choose **Create free RQM account**. For a new email login, open the verification email, return to this window and choose **I verified my email**. Review the permissions and choose **Allow connection**. Use the same account across RQM plugins. Free tools require no card or credits. Connecting does not authorize purchases.
+Opening the free lab in Claude requires a connected RQM account. You can ask for a walkthrough in chat without signing in.
+
+1. Choose **Connect** in Claude. On the RQM sign-in page, choose **Sign in with Google** or use your email. If you’re new, choose **Create free RQM account**.
+2. For a new email account, open the verification email, return to the sign-in window and choose **I verified my email**. Keep passwords and verification links out of chat.
+3. Review the permissions and choose **Allow connection**. Return to Claude to continue the demo.
+
+You can use the same account across RQM plugins. Free tools require no card or credits. Connecting does not authorize purchases, start a GitHub workflow or create a pull request.
 
 **Which file changed?** Try the three-file demo in Claude. Files and secret keys stay in your browser. Local signing, verification and encryption need no GitHub account.
 
