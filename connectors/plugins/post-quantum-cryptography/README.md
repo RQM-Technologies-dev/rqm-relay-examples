@@ -6,6 +6,12 @@
 - **Research datasets** — catch missing or edited files before repeating an analysis.
 - **Document sharing** — encrypt a document for a recipient or check a signed copy.
 
+### CNSA 2.0 readiness
+
+Ask Claude to “Open the CNSA 2.0 readiness scanner.” Choose Scan sample or use Open private scanner to check public settings and PEM certificates locally. Save a report with line numbers and recommended next steps. Static matches cannot establish compliance, deployed behavior or certificate trust.
+
+The free browser preview also offers ML-DSA-87 proofs and ML-KEM-1024 file protection with AES-256-GCM and HKDF-SHA-384. Its formats are separate from the default file tools. No NSA approval or FIPS module validation is claimed.
+
 ### Try the demo
 
 Ask “Which file changed? Show me the three-file demo.” Choose **Run three-file demo** to see a one-bit edit detected. Choose **Open batch signing** for your own files. Select up to 50 files in the browser, sign and save one JSON proof. To check the set later, select the files and proof, add a fingerprint received independently and choose **Verify batch**. No account or GitHub connection is needed for the lab.

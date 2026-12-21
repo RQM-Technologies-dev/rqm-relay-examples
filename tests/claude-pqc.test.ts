@@ -54,3 +54,11 @@ it("prioritizes the embedded batch demo for discovery and multi-file requests", 
   const { description } = JSON.parse(read(".claude-plugin/plugin.json"));
   expect(description).toMatch(/^Which file changed\?.*three-file demo.*without a GitHub or RQM account/);
 });
+
+it("prioritizes local CNSA scanning and profile operations", () => {
+  const skill = read(`skills/${name}/SKILL.md`);
+  expect(skill.indexOf('pqc_open_lab({"activity":"cnsa"})')).toBeGreaterThan(0);
+  expect(skill.indexOf('pqc_open_lab({"activity":"cnsa"})')).toBeLessThan(skill.indexOf('pqc_open_lab({"activity":"batch"})'));
+  for (const text of ["ML-KEM-1024", "ML-DSA-87", "Open private scanner", "Do not claim to see results or certify compliance"]) expect(skill).toContain(text);
+  expect(read("PRIVACY.md")).toContain("without filenames or source text");
+});

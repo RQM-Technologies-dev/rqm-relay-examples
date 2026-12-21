@@ -1,10 +1,10 @@
 {
   "name": "post-quantum-cryptography",
   "displayName": "Post-Quantum Cryptography",
-  "version": "0.5.1",
+  "version": "0.6.0",
   "author": {"name": "RQM Technologies LLC"},
-  "description": "Which file changed? Try the three-file demo. Sign, verify or encrypt files locally without a GitHub or RQM account.",
-  "keywords": ["file integrity", "digital signatures", "file encryption", "ML-DSA", "post-quantum cryptography"],
+  "description": "Which file changed? Try the three-file demo. Scan CNSA 2.0 readiness, sign or encrypt locally without a GitHub or RQM account.",
+  "keywords": ["file integrity", "digital signatures", "file encryption", "CNSA 2.0", "ML-DSA", "post-quantum cryptography"],
   "homepage": "https://jobs.rqmtechnologies.com/pqc",
   "repository": "https://github.com/RQM-Technologies-dev/rqm-relay-examples",
   "documentationUrl": "https://jobs.rqmtechnologies.com/pqc",
