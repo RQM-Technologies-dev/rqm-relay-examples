@@ -1,7 +1,7 @@
 {
   "name": "rqm-quantum-computing",
   "displayName": "RQM Quantum Computing",
-  "version": "1.1.4",
+  "version": "1.1.5",
   "description": "Analyze circuits and compare quantum hardware. Tools can send your inputs to RQM and hardware providers, submit paid jobs with your approval, charge prepaid credits, request cancellation and retrieve results.",
   "author": { "name": "RQM Technologies LLC" },
   "homepage": "https://www.rqmtechnologies.com/",
