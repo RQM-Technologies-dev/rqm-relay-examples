@@ -1,6 +1,6 @@
 # RQM Robotics for Claude
 
-Build a robot path in 3D, compare it with a baseline, or diagnose a sensor trace. Version 1.7.2 includes spatial harmonics for positions and quaternion poses and clarifies where operators review device access. Use one plugin connection per task.
+Build a robot path in 3D, compare it with a baseline, or diagnose a sensor trace. Version 1.7.3 includes spatial harmonics for positions and quaternion poses and clarifies where operators review device access. Use one plugin connection per task.
 
 ## Try it without an account
 
@@ -49,4 +49,4 @@ Ask Claude to “Show the virtual inertial sensor and find its peak frequency.�
 
 For a calibration example, ask “What changes when the wrist tilts around a second axis?” For measured data, include frame directions, metres, seconds and scalar-first quaternions (w, x, y, z). Label simulated and measured data separately.
 
-Claude connects to the hosted RQM Robotics service. You can inspect the server address in the connector details. The plugin starts no local process. Of 52 tools, 31 are free without RQM sign-in. Ten device operations and eleven account and cloud operations use your selected account. Cloud planning requires availability, prepaid credits and separate human approval of the exact price and request. Recover interrupted jobs with their original identifiers. The included privacy notice explains how RQM handles observations and account data.
+Claude connects to the hosted RQM Robotics service. You can inspect the server address in the connector details. The plugin starts no local process. Of 52 tools, 31 are free without RQM sign-in. Ten device operations and eleven account and cloud operations use your selected account. Cloud planning requires availability, prepaid credits and separate human approval of the exact price and request. Recover interrupted jobs with their original identifiers. The listing links to the Robotics Lab privacy notice for the shared service. The included privacy notice also covers playground edits and comparisons with earlier recordings.
