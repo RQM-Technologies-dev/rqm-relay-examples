@@ -5,10 +5,10 @@ import { resolve } from "node:path";
 const base = resolve(import.meta.dirname, "../connectors/claude/quantum-computing");
 const read = (name: string) => readFileSync(resolve(base, name), "utf8");
 
-it("packages the published shared quantum endpoint without embedded credentials", () => {
+it("packages the Claude directory listing endpoint without embedded credentials", () => {
   const manifest = JSON.parse(read(".claude-plugin/plugin.json"));
   expect(manifest).toMatchObject({
-    name: "rqm-quantum-computing", version: "1.1.2",
+    name: "rqm-quantum-computing", version: "1.1.3",
     displayName: "RQM Quantum Computing",
     repository: "https://github.com/RQM-Technologies-dev/rqm-relay-examples",
     author: { name: "RQM Technologies LLC" }
@@ -16,7 +16,7 @@ it("packages the published shared quantum endpoint without embedded credentials"
   expect(manifest.privacyPolicyUrl).toMatch(/quantum-computing\/PRIVACY\.md$/);
   expect(manifest).not.toHaveProperty("mcpServers");
   expect(JSON.parse(read(".mcp.json"))).toEqual({mcpServers: {
-    "resonant-quantum-mechanics": { type: "http", url: "https://jobs.rqmtechnologies.com/mcp/plugins/quantum" }
+    "resonant-quantum-mechanics": { type: "http", url: "https://jobs.rqmtechnologies.com/mcp/plugins/quantum/claude-full" }
   }});
   expect(readdirSync(base).sort()).toEqual([".claude-plugin", ".mcp.json", "LICENSE", "NOTICE", "PRIVACY.md", "README.md", "skills"]);
   const icon = readFileSync(resolve(base, manifest.icon));

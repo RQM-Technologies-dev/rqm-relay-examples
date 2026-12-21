@@ -7,10 +7,10 @@ import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/
 const base = new URL("../connectors/claude/quantum-computing/", import.meta.url);
 const config = JSON.parse(readFileSync(new URL(".mcp.json", base), "utf8"));
 const endpoint = config.mcpServers["resonant-quantum-mechanics"].url;
-assert.equal(endpoint, "https://jobs.rqmtechnologies.com/mcp/plugins/quantum");
-const client = new Client({ name: "rqm-claude-catalog-check", version: "1.1.2" });
+assert.equal(endpoint, "https://jobs.rqmtechnologies.com/mcp/plugins/quantum/claude-full");
+const client = new Client({ name: "rqm-claude-catalog-check", version: "1.1.3" });
 try {
-  await client.connect(new StreamableHTTPClientTransport(new URL(endpoint), { requestInit: { headers: { "User-Agent": "Claude/RQM-contract-check" } } }));
+  await client.connect(new StreamableHTTPClientTransport(new URL(endpoint)));
   const { tools } = await client.listTools();
   const byName = new Map(tools.map(t => [t.name, t]));
   for (const name of ["get_account_job", "list_account_jobs", "list_quantum_hardware",
