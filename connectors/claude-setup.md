@@ -19,7 +19,7 @@ After an uncertain response, retrieve the original job using its ID or original 
 
 ## Quantum hardware visibility
 
-Hardware discovery requires an active account in good standing, live prepaid enrollment, no review hold and a positive available USD balance. Zero balance can hide hardware tools. Funding is a separate user action; do not change account controls or infer spending permission. Read the current [Claude package guidance](plugins/resonant-quantum-mechanics/README.md#claude-031-current-capabilities-and-account-eligibility) for reviewed-device limitations and exact quote approval. Historical six-tool probes below are dated evidence, not the current inventory.
+Hardware discovery requires an active account in good standing, live prepaid enrollment, no review hold and a positive available USD balance. Zero balance can hide hardware tools. Funding is a separate user action; do not change account controls or infer spending permission. Check current device eligibility and approve the exact quote before submitting a job. Historical six-tool probes below are dated evidence, not the current inventory.
 
 ## Check a small quantum circuit
 

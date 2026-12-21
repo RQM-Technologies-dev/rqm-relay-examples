@@ -1,8 +1,0 @@
-{
-  "mcpServers": {
-    "robotics-lab": {
-      "type": "http",
-      "url": "https://jobs.rqmtechnologies.com/mcp/plugins/robotics"
-    }
-  }
-}

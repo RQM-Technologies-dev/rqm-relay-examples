@@ -54,8 +54,8 @@ tracked source snapshot, bypass the provider gitlink check, or establish host
 acceptance. `live` still exits 2 on reviewed-source drift and records the observed
 contract for the independent infrastructure pin check.
 
-There are nine derived cells: three products times ChatGPT, Claude and Cursor.
-All three hosts for a product share the same endpoint, catalog hash, tool hash
+The generator covers three products on ChatGPT and Cursor. The legacy Claude plugins are retired.
+Both hosts for a product share the same endpoint, catalog hash, tool hash
 and buyer service IDs. Host metadata, referenced skills and MCP config have
 separate hashes and versions. The manifest includes generator and artifact hashes.
 These are reproducible source artifacts, **not imported host state**. They do not
@@ -110,7 +110,7 @@ Cursor application remain unchanged by this tooling.
 
 After reviewing a candidate, explicitly coordinate provider/Workflow/Jobs
 deployment. Re-run infrastructure pin and public catalog checks. Then collect
-fresh host discovery evidence in all nine cells. If package copy must change,
+fresh host discovery evidence in all six active packages. If package copy must change,
 coordinate the current draft/update route with the package owner, increment the
 appropriate version, run existing validators/packer and complete host review.
 No tool here deploys, changes OAuth grants, funds accounts, executes paid jobs,
