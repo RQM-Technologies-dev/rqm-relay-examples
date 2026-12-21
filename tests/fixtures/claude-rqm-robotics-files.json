@@ -1,16 +1,16 @@
 {
   "connectors/plugins/rqm-robotics/.claude-plugin/icon.png": "94023ccb60e7c10316bf7a711a3c4a32e58e689ca0bed734405d4e715e4dcbf2",
-  "connectors/plugins/rqm-robotics/.claude-plugin/plugin.json": "cf8770c5fbc2832b4a423549ef934dff224fb58653a703ed9e959f4f2540ba14",
+  "connectors/plugins/rqm-robotics/.claude-plugin/plugin.json": "e029638c6d92139ad0d23920181eeeaad786fa9f7fd05fab273590b59dbd3dce",
   "connectors/plugins/rqm-robotics/.mcp.json": "1c8e126ee53eed78089dce52e6622d323d6c422d352f0e8a800f886be286c858",
   "connectors/plugins/rqm-robotics/LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
   "connectors/plugins/rqm-robotics/NOTICE": "7699876e11df546957e685efb305cd667d975b679a23604c69ca9dc625dba7fc",
-  "connectors/plugins/rqm-robotics/PRIVACY.md": "257f157ca811d500e2a6758462f8a0bbaf4936956bfee4b3e5eecb5d7a39601a",
-  "connectors/plugins/rqm-robotics/README.md": "e9470f92e9adb58ebf319a9729515d93294c8f61cdb4b7de9bc7a1c0357e1807",
+  "connectors/plugins/rqm-robotics/PRIVACY.md": "8148996d58c030ae03a2b1274ab0834e6edda908b18101f6fdc4308455a97cc0",
+  "connectors/plugins/rqm-robotics/README.md": "13baf1278fdc8df9b23c2a7242f08d90ef43f6f03c57813cdd1e893c1485133b",
   "connectors/plugins/rqm-robotics/skills/analyze-robot-motion/SKILL.md": "4f0a63b8baf6b4f0b6d33a4bb3e0c0984320915f901aa79659d119d958e51bb0",
   "connectors/plugins/rqm-robotics/skills/analyze-sensor-sessions/SKILL.md": "865642f267b36672d933c5cb01bd52844f3bbacee33a5fd7a74577eff390ed64",
   "connectors/plugins/rqm-robotics/skills/calibrate-robot-sensors/SKILL.md": "8aa41573e1b67eb6f5c78431d7e595fea3792db2b736c32c0496785f5a488eaa",
-  "connectors/plugins/rqm-robotics/skills/camera-tasks/SKILL.md": "1d6da884a4915cf9938b2c0f555e4bb8f20a65b11ced4edb48644c7c6e600008",
-  "connectors/plugins/rqm-robotics/skills/connect-robot-sensors/SKILL.md": "e1ce5da7ca9345b04dc7201077098d333b01fcd0110aa11fae69da90a5440b44",
+  "connectors/plugins/rqm-robotics/skills/camera-tasks/SKILL.md": "b8dcb79d28742b8ae8fd3e060fc3c97257c6b250c41117858b7a454071679913",
+  "connectors/plugins/rqm-robotics/skills/connect-robot-sensors/SKILL.md": "3a5719d8b56c6beddb8652e68067b1fc0ae0c2b11cb83827aab46190ec11ba19",
   "connectors/plugins/rqm-robotics/skills/panda-cloud-planning/SKILL.md": "820cc28ca6abc23b5804a60a7457a79e0e491d1229e3ef0286929ecb999130a2",
   "connectors/plugins/rqm-robotics/skills/rqm-robotics/SKILL.md": "caebe139abc1348af71c4cecefe1e1df8c4fd9edea6391b2ef47fa1e0620b1c8"
 }

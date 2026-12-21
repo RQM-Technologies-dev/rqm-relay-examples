@@ -11,7 +11,7 @@ For compatibility questions use get_robotics_lab_capability and device_bridge.se
 
 ## Connect a channel
 
-Use the user's selected personal connection. Give [Devices and approvals](https://account.rqmtechnologies.com/account/robotics/devices) for adding the hosted simulator, reviewing a pending goal, enrolling one channel or revoking access. Never ask for codes, tokens or credentials.
+Use the user's selected personal connection. To enroll a single sensor channel, review its permissions or revoke access, direct the operator to **Devices and approvals** in their RQM account. Never ask for codes, tokens or credentials.
 
 Only access the selected personal account. If it is unclear which connection to use, ask first. Use list_connected_devices for an inventory, get_device_capabilities for tasks and bounds, and observe_device_state for a requested reading. Report the source, unit and receipt age. A stale value is historical. Ordinary sensor pairings accept no commands.
 

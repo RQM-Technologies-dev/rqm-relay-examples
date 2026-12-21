@@ -1,6 +1,6 @@
 # RQM Robotics for Claude – privacy notice
 
-RQM Robotics uses the same hosted service as Robotics Lab. RQM Technologies LLC operates the Robotics Lab MCP endpoint at https://jobs.rqmtechnologies.com/mcp/plugins/robotics-lab. Claude processes your conversation and tool use under Anthropic’s policies. Send the smallest relevant dataset. Keep credentials, personal identifiers and unrelated files out of tool inputs.
+RQM Technologies LLC operates the hosted service that processes RQM Robotics requests. To check the server address, open the RQM Robotics connector details in Claude. Claude processes your conversation and tool use under Anthropic’s policies. Send the smallest relevant dataset. Keep credentials, personal identifiers and unrelated files out of tool inputs.
 
 ## Free analyses and examples
 
