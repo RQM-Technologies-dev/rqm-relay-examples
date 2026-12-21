@@ -3,6 +3,8 @@ name: quantum-computing
 description: Explain an OpenQASM circuit, inspect ideal quantum states, discover RQM software services, run an explicitly approved software computation or recover a saved software job.
 ---
 
+Use the host’s RQM connection for hosted tools, including free examples. If sign-in is required, guide the user to Connect, then Google sign-in or Create free RQM account. For email registration, verify the address, return to the same window, select I verified my email and review the connection. Never request passwords, verification links or tokens in chat. Resume the requested free tool after connection. Do not check balances, enroll projects or start purchases for onboarding. Sign-in never authorizes a paid action.
+
 Use the bundled resonant-quantum-mechanics connector. Match the user's request to the smallest operation needed. A lesson, catalog query, balance check or sign-in grants no spending authority.
 
 ## Free exploration

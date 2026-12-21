@@ -1,5 +1,7 @@
 # RQM Quantum Computing privacy notice
 
+Hosted tool calls require RQM sign-in, including free calls. RQM Account Core verifies the connection and the permissions for this plugin. RQM can associate tool usage counts with the connected account. The host manages OAuth credentials. Do not enter credentials in chat. Disconnecting the plugin does not delete the RQM account.
+
 RQM Technologies LLC operates this service. For privacy requests, use the email address in the Contact section of the RQM Technologies website. Include the product name and a brief description of your request. Keep personal information, circuit data and account details out of public issues.
 
 ## What the service receives

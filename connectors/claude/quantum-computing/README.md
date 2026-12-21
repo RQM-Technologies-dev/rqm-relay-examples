@@ -1,5 +1,7 @@
 # RQM Quantum Computing
 
+Connect your free RQM account before using hosted tools. Choose **Sign in with Google** or enter your email and a password and choose **Create free RQM account**. For a new email login, open the verification email, return to this window and choose **I verified my email**. Review the permissions and choose **Allow connection**. Use the same account across RQM plugins. Free tools require no card or credits. Connecting does not authorize purchases.
+
 Use Claude to inspect circuits, discover software services and plan quantum hardware experiments. The plugin connects to the [RQM full-service MCP server](https://jobs.rqmtechnologies.com/mcp/plugins/quantum). It includes two skills for software computations and hardware experiments.
 
 ## What the server can do on your behalf
@@ -15,7 +17,7 @@ Use Claude to inspect circuits, discover software services and plan quantum hard
 - “Which RQM services support OpenQASM 3? Describe their inputs and limits only.”
 - “Show me how reversing two rotations changes the predicted result.”
 
-Free public discovery and supported circuit explanations work without an RQM account. The ideal model does not produce hardware measurements. Interactive panels depend on the Claude client.
+Free public discovery and supported circuit explanations are free with an RQM account. The ideal model does not produce hardware measurements. Interactive panels depend on the Claude client.
 
 ## Work with an account
 

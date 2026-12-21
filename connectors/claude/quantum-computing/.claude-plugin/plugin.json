@@ -1,13 +1,21 @@
 {
   "name": "rqm-quantum-computing",
   "displayName": "RQM Quantum Computing",
-  "version": "1.1.5",
-  "description": "Analyze circuits and compare quantum hardware. Tools can send your inputs to RQM and hardware providers, submit paid jobs with your approval, charge prepaid credits, request cancellation and retrieve results.",
-  "author": { "name": "RQM Technologies LLC" },
+  "version": "1.1.6",
+  "description": "Connect a free RQM account. Analyze circuits and compare quantum hardware. Tools can send your inputs to RQM and hardware providers, submit paid jobs with your approval, charge prepaid credits, request cancellation and retrieve results.",
+  "author": {
+    "name": "RQM Technologies LLC"
+  },
   "homepage": "https://www.rqmtechnologies.com/",
   "repository": "https://github.com/RQM-Technologies-dev/rqm-relay-examples",
   "license": "Apache-2.0",
-  "keywords": ["quantum", "computing", "openqasm", "hardware", "physics"],
+  "keywords": [
+    "quantum",
+    "computing",
+    "openqasm",
+    "hardware",
+    "physics"
+  ],
   "icon": "./.claude-plugin/icon.png",
   "skills": "./skills/",
   "privacyPolicyUrl": "https://github.com/RQM-Technologies-dev/rqm-relay-examples/blob/claude/quantum-computing-v1/connectors/claude/quantum-computing/PRIVACY.md",
