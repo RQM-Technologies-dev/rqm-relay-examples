@@ -8,7 +8,7 @@ const read = (name: string) => readFileSync(resolve(base, name), "utf8");
 it("packages the standalone full-service Claude endpoint without embedded credentials", () => {
   const manifest = JSON.parse(read(".claude-plugin/plugin.json"));
   expect(manifest).toMatchObject({
-    name: "rqm-quantum-computing", version: "1.0.0",
+    name: "rqm-quantum-computing", version: "1.1.0",
     displayName: "RQM Quantum Computing",
     repository: "https://github.com/RQM-Technologies-dev/rqm-relay-examples",
     author: { name: "RQM Technologies LLC" }
@@ -16,7 +16,7 @@ it("packages the standalone full-service Claude endpoint without embedded creden
   expect(manifest.privacyPolicyUrl).toMatch(/quantum-computing\/PRIVACY\.md$/);
   expect(manifest).not.toHaveProperty("mcpServers");
   expect(JSON.parse(read(".mcp.json"))).toEqual({mcpServers: {
-    "resonant-quantum-mechanics": { type: "http", url: "https://jobs.rqmtechnologies.com/mcp/plugins/quantum" }
+    "resonant-quantum-mechanics": { type: "http", url: "https://jobs.rqmtechnologies.com/mcp/plugins/quantum/claude-full" }
   }});
   expect(readdirSync(base).sort()).toEqual([".claude-plugin", ".mcp.json", "LICENSE", "NOTICE", "PRIVACY.md", "README.md", "skills"]);
   const icon = readFileSync(resolve(base, manifest.icon));
@@ -29,6 +29,10 @@ it("documents named operations, explicit approvals and charge-safe recovery", ()
   const hardware = read("skills/quantum-hardware/SKILL.md");
   for (const phrase of ["operation_tools", "explicit user approval", "max_total_price", "list_account_jobs", "get_account_job"])
     expect(software).toContain(phrase);
+  for (const skill of [software, hardware]) {
+    expect(skill).toContain("https://account.rqmtechnologies.com/account/quantum/approve#");
+    expect(skill).not.toMatch(/approve_spending|show_run_button/);
+  }
   expect(software).not.toContain("run_account_job");
   for (const phrase of ["price-only", "explicit approval of the exact fresh quote", "approved_quote_sha256", "approved_maximum_charge", "get_settled_hardware_result", "can settle", "Never create a replacement purchase"])
     expect(hardware).toContain(phrase);

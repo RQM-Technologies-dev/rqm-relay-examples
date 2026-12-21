@@ -7,8 +7,8 @@ import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/
 const base = new URL("../connectors/claude/quantum-computing/", import.meta.url);
 const config = JSON.parse(readFileSync(new URL(".mcp.json", base), "utf8"));
 const endpoint = config.mcpServers["resonant-quantum-mechanics"].url;
-assert.equal(endpoint, "https://jobs.rqmtechnologies.com/mcp/plugins/quantum");
-const client = new Client({ name: "rqm-claude-catalog-check", version: "1.0.0" });
+assert.equal(endpoint, "https://jobs.rqmtechnologies.com/mcp/plugins/quantum/claude-full");
+const client = new Client({ name: "rqm-claude-catalog-check", version: "1.1.0" });
 try {
   await client.connect(new StreamableHTTPClientTransport(new URL(endpoint)));
   const { tools } = await client.listTools();
@@ -32,12 +32,14 @@ try {
       assert(tool.inputSchema.required.includes(key), tool_name + " requires " + key);
   }
   const quoteFields = ["selected_device_arn", "plan_request", "plan_sha256", "target_snapshot_id", "idempotency_key"];
-  const approvalFields = ["quote_id", "idempotency_key", "approved_quote_sha256", "approved_maximum_charge", "approved_currency", "approve_spending"];
+  const approvalFields = ["quote_id", "idempotency_key", "approved_quote_sha256", "approved_maximum_charge", "approved_currency"];
   for (const [name, keys] of [["review_quantum_experiment_price",quoteFields],["submit_quantum_experiment",approvalFields]]) {
     assert.deepEqual([...byName.get(name).inputSchema.required].sort(), keys.sort());
   }
   assert.equal(byName.get("get_settled_hardware_result").annotations.readOnlyHint, true);
   const resources = (await client.listResources()).resources;
+  assert.equal(resources.length,3);
+  assert.doesNotMatch(JSON.stringify(tools), /approve_spending|show_run_button|quantum-quote-card/);
   const advertised = new Set(tools.map(t => t._meta?.ui?.resourceUri).filter(Boolean));
   for (const uri of advertised) assert(resources.some(r => r.uri === uri));
   let total = 0;
@@ -46,6 +48,7 @@ try {
     assert.equal(page.mimeType, "text/html;profile=mcp-app");
     assert.equal(page.uri, uri);
     assert(page.text.length > 0);
+    assert.doesNotMatch(page.text, /Approve and run|submit_quantum_experiment|paymentRequest|cardNumber/i);
     total += Buffer.byteLength(page.text);
   }
   assert(total < 2_000_000);

@@ -10,7 +10,7 @@ import { AjvJsonSchemaValidator } from "@modelcontextprotocol/sdk/validation/ajv
 
 const config = JSON.parse(readFileSync(new URL("../connectors/claude/quantum-computing/.mcp.json", import.meta.url)));
 const endpoint = config.mcpServers["resonant-quantum-mechanics"].url;
-assert.equal(endpoint, "https://jobs.rqmtechnologies.com/mcp/plugins/quantum");
+assert.equal(endpoint, "https://jobs.rqmtechnologies.com/mcp/plugins/quantum/claude-full");
 // The server describes quaternion tuples using JSON Schema 2020-12 prefixItems.
 const validator = addFormats(new Ajv2020({ strict: false }));
 const client = new Client({ name: "claude-package-lesson-check", version: JSON.parse(readFileSync(new URL("../connectors/claude/quantum-computing/.claude-plugin/plugin.json", import.meta.url))).version },
