@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "post-quantum-cryptography": {
+      "type": "http",
+      "url": "https://jobs.rqmtechnologies.com/mcp/plugins/pqc"
+    }
+  }
+}
