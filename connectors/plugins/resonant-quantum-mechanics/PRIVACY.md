@@ -1,17 +1,13 @@
 # Resonant Quantum Mechanics privacy notice
 
-RQM Technologies LLC operates the remote quantum service. For privacy, retention or deletion requests, use the private email address in the privacy policy linked from the plugin manifest. Keep credentials and job data out of public issues.
+Publisher: RQM Technologies LLC. Privacy contact: jvg@rqmtechnologies.com.
 
-## Information processed
+This package sends selected tool arguments to `https://jobs.rqmtechnologies.com/mcp/plugins/quantum` for Claude and its `/cursor` connection route for Cursor. Discovery sends a short query and product/list filters. Computation sends the selected capability, technical input, idempotency key and maximum price. Retrieval sends a job ID or original idempotency key. Do not send secrets, unnecessary personal information, unrelated files or full conversation history.
 
-Claude sends tool inputs to RQM, including for free features. Depending on the task these may include search terms, predictions, circuit source, amplitudes, device choices, shot counts, workflow parameters, job identifiers, request keys, quotes, spending limits and approval records. Share only the information needed for the task.
+OAuth sign-in uses RQM Account Core at `account.rqmtechnologies.com` and the existing Firebase identity service. The host holds OAuth credentials; the package has no credential store. Each brand/client has a distinct delegated principal. Account Core enforces the saved owner policy and prepaid-credit reservations. Jobs dispatches accepted work to the existing company Workflow and product implementation. Hosting providers process execution data to deliver the service.
 
-RQM Account Core uses Firebase for sign-in. The host manages authorization credentials. Account tools can read the connected account’s balance, jobs, results and receipts. RQM and its hosting and execution providers process data needed to provide the requested services. Hardware providers may receive circuits and execution parameters. Claude handles conversations and tool data under its own policies.
+Raw inputs are not written to application diagnostic logs. Necessary execution inputs, results, job state, consent, identity, idempotency records, credit reservations, ledger records and receipts are durably stored for execution, retrieval, recovery and reconciliation. This is not zero retention. This credit contract does not promise the former subscription route's 30-day result-access cutoff. No unverified deletion interval is asserted; contact the publisher for applicable record retention and deletion policies.
 
-## Jobs and charges
+The package contains only skills, manifests and remote MCP configuration. It has no local executable, analytics SDK, filesystem reader or wallet. The named computation operations can spend existing prepaid credits within the owner's saved policy and the submitted price ceiling. The connector cannot fund credits, top up automatically, sign a wallet transaction or cancel a job. Claude/Cursor process and retain conversation/tool data under their own policies.
 
-Software jobs can spend prepaid credits under the applicable spending policy and price ceiling. Hardware submission can reserve credits. RQM saves jobs and quotes, records budget approvals, and can update or stop workflow iterations. For eligible owners it can save and revoke test templates. A workflow budget can authorize separately billable runs. If you approve a run in the optional confirmation card, it can send up to 12 automatic status requests for that execution. When a verified result is available against a reservation, hardware submission, status checks, refreshes, receipt retrieval, recovery and cancellation requests can acknowledge delivery and settle the original charge. Checking a workflow budget can do this for multiple child jobs. Cancellation and refunds depend on execution state and the original quote terms.
-
-## Retention
-
-RQM stores necessary inputs, results, job status, identity, consent, request keys, reservations, ledger entries and receipts for execution, retrieval, recovery and reconciliation. Records may persist beyond 30 days. RQM promises no fixed deletion period.
+Use private email for privacy requests. Do not post private inputs, tokens or results in public GitHub issues.

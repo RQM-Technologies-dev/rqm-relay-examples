@@ -1,5 +1,9 @@
 # RQM brand plugins
 
+The Claude directory plugins for WaveEngine, Robotics Lab, Resonant Quantum Mechanics and RQM Quantum Learning are retired. Keep them delisted. This retirement leaves Cursor, ChatGPT and standalone MCP connectors in place.
+
+## Historical release notes
+
 The current target is **Resonant Quantum Mechanics**, **WaveEngine** and **Robotics Lab** across ChatGPT, Cursor and Claude. See the [nine-cell readiness inventory](READINESS.md) for separate evidence stages and the executable unpaid audit. Earlier two-brand release scope and historical acceptance do not establish this expanded target.
 
 Version 0.3.0 reconnects Resonant Quantum Mechanics and WaveEngine to existing prepaid RQM credits, saved owner policies and durable Jobs execution. No RQM subscription is required. See each package's README, privacy notice and reviewer instructions, and [submission tracking](SUBMISSION.md).

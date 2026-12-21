@@ -8,7 +8,7 @@ import { StreamableHTTPClientTransport } from '@modelcontextprotocol/sdk/client/
 import { PRODUCTS, ROOT, packageFiles } from './chatgpt-publication.mjs';
 import { NAMED_ACCOUNT_OPERATIONS } from './named-account-operations.mjs';
 
-export const HOSTS = ['chatgpt', 'claude', 'cursor'];
+export const HOSTS = ['chatgpt', 'cursor'];
 const TOOL_NAMES = ['get_account_balance', 'get_account_job', 'list_account_jobs', 'list_buyer_jobs', 'run_account_job', 'search_buyer_jobs'];
 export const encode = value => JSON.stringify(value, null, 2) + '\n';
 export const hash = value => createHash('sha256').update(JSON.stringify(value, (_key, v) =>

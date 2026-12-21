@@ -1,136 +1,64 @@
-# Resonant Quantum Mechanics for Claude
+# Resonant Quantum Mechanics
 
-RQM runs paid software and hardware jobs as well as free lessons and circuit analysis. Claude sends your selected inputs to RQM. With account access it can read balances and job history, save quotes, submit jobs, reserve or spend prepaid credits, request cancellation, approve budgets and change or stop workflows. Eligible owners can also save and revoke test templates.
+Install and use this connector for free. Register with RQM and buy computation credits directly on the [RQM credits page](https://www.rqmtechnologies.com/account/credits), not through Cursor. Discover quantum circuit analysis, simulation and real Amazon Braket QPU workflows with prepaid RQM credits. Software jobs use the applicable owner-saved spending policy; hardware requires approval of a fresh binding quote. No RQM subscription is required. Public catalog discovery is anonymous. Balance and job history require an authenticated RQM account. Execution also requires sufficient prepaid credits, applicable spending controls and exact price approval. Reuse a valid existing OAuth grant. A Claude or Cursor subscription does not fund RQM credits.
 
-**Approving a run.** In supported hosts, the optional Approve and run button submits the displayed experiment and can reserve credits. The card can then send up to 12 automatic status requests for the same job. Those checks and manual recovery can settle the approved charge. Request a price alone to review a quote without submitting.
+## Installation
 
-**Checking a job can charge your balance.** If RQM has a verified result and a pending reservation, acknowledging delivery can settle the original approved charge. This can happen during submission, cancellation, status checks, receipt retrieval, recovery or a workflow budget lookup. One budget lookup can settle several child jobs. The tables below identify each of these actions. For an already settled result, ask for the settled result by execution ID and stop if it is unavailable.
+Cursor reads `.cursor-plugin/plugin.json` and `mcp.json`. The public client ID identifies the plugin. The package contains no credentials.
 
-## What you can ask
+## Cursor connection and account check
 
-- “Teach me interference. Wait for my prediction before showing the ideal probabilities.”
-- “Find a software service that repairs OpenQASM 3 and show the price. Stop before purchasing.”
-- “Show my hardware job history and reopen an already settled result. Stop if the result still has a hold.”
+Use a **This Mac** chat for the local Cursor connection. A Cloud chat has a separate execution environment; it cannot read a local Mac acceptance file or assume the local MCP connection is available.
 
-## Before you use the connector
+Choose one source for this server: the installed plugin **or** the User configuration in `~/.cursor/mcp.json`. If both sources appear for the same server, inspect them and disable the duplicate source; preserve unrelated servers. For a manual native connection, merge this entry into the existing `mcpServers` object:
 
-- **Data sent.** Even free requests send inputs such as search terms, predictions, circuit source or amplitudes. Paid work can also send device choices, shot counts, workflow parameters, job identifiers, request keys, quotes and approvals. Hardware providers may receive circuits and execution parameters. RQM retains job inputs, results, identity, consent and billing records, potentially beyond 30 days. See the [privacy notice](PRIVACY.md).
-- **Account access.** Sign in through Claude to access your RQM account. The connector can read your balance, job history, results and receipts. Keep credentials out of chat.
-- **Spending.** Review exact inputs and costs before approving. Software jobs use the account spending policy and price ceiling. Hardware submissions can reserve prepaid credits. Review the device, circuit, shots, fees, currency, expiry and maximum charge for each quote. A workflow budget can authorize separately billable runs.
-- **Recovery.** Save the original job ID and request key. After a timeout, avoid duplicate submissions. Review which actions can settle a charge before requesting status, receipts or recovery. The original quote terms govern refunds.
-- **Availability.** Tools depend on the server configuration and your account. If access fails, check that you connected the intended account. If a tool is missing, stop and check availability before retrying. Share only a redacted error with support.
+```json
+{
+  "rqm-quantum": {
+    "url": "https://jobs.rqmtechnologies.com/mcp/plugins/quantum/cursor",
+    "auth": {
+      "CLIENT_ID": "rqm-cursor-quantum",
+      "scopes": ["jobs.read", "jobs.run", "balance.read"]
+    }
+  }
+}
+```
 
-The server advertises 62 tools before sign-in. Many require account access or spending approval. Four additional owner tools appear separately at the end.
+The static client ID is public and has no client secret. Cursor CLI uses the loopback callback `http://localhost:8787/callback`; the native app uses `cursor://anysphere.cursor-mcp/oauth/callback` and Cloud uses `https://www.cursor.com/agents/mcp/oauth/callback`; see [Cursor static OAuth documentation](https://cursor.com/docs/mcp#static-oauth-for-remote-servers). Sign in with the intended RQM account. A connected indicator proves a connection, not which funded account it uses. **Logout** in the RQM connection settings changes the sign-in; **Reload** alone may retain it. New consent and spending authorization are separate owner actions.
 
-## Lessons, discovery and free analysis
+Before funding or executing, call `get_account_balance` only and compare its account ID with the canonical RQM account ID on the [credits page](https://www.rqmtechnologies.com/account/credits). Do not infer identity from the host profile, payment method email or balance amount. If IDs differ, reconnect to the intended account before proceeding. Check the saved agent principal, allowed services, limits and expiry on that page. Reading a balance does not require enabling spending.
 
-Lesson probabilities are ideal model predictions. A circuit explanation does not establish hardware readiness.
+## Real quantum hardware
 
-| Tool | What it does |
-| --- | --- |
-| describe_quantum_capabilities | Summarizes supported capabilities and limits. |
-| list_buyer_jobs | Lists software services, required inputs and pricing. |
-| search_buyer_jobs | Searches the public service catalog by goal. |
-| find_learning_resources | Finds resources by topic and difficulty. |
-| learn_quantum_circuit | Generates a lesson or checks predictions against ideal probabilities. |
-| learn_quantum_gate_order | Compares predictions for two rotation orders. |
-| explain_quantum_circuit | Explains supported OpenQASM 3 source and ideal outcomes. |
-| audit_coherent_errors | Estimates sensitivity to modeled errors in two-qubit Clifford circuits. |
-| analyze_quantum_entanglement | Analyzes entanglement in an ideal circuit. |
-| analyze_pure_state_entanglement | Evaluates entanglement from four complex amplitudes. |
-| analyze_quantum_coupling | Examines coupling in an ideal circuit. |
-| compare_quantum_coupling | Compares coupling across circuits. |
-| recommend_quantum_device | Suggests a device category for a goal. |
+Use this connector when a user wants to inspect physical QPU options, prepare a supported circuit, review its price and run an explicitly approved experiment. It also retains bounded circuit analysis and simulation.
 
-## Account and software history
+The authenticated catalog observed on 2026-10-21 enabled five Braket targets: Rigetti Cepheus-1-108Q (us-west-1), IonQ Forte-1 (us-east-1), IQM Emerald and Garnet (eu-north-1), and AQT Ibex-Q1 (eu-north-1). Enabled configuration is not a guarantee of current availability or successful execution on every device. Refresh `list_quantum_hardware` and inspect `describe_hardware_execution` before use.
 
-| Tool | What it does |
-| --- | --- |
-| get_account_balance | Reads the connected account’s prepaid USD balance. |
-| list_account_jobs | Lists software jobs or searches by request key. An empty result after a timeout is inconclusive. |
-| get_account_job | Retrieves a saved software job, available results and receipt details by ID. |
+Prepare with `plan_quantum_experiment`, preserving the exact returned artifact, device and plan digest. Review a fresh binding quote with `review_quantum_experiment_price`. Submit once with `submit_hardware_execution` only after approval of the exact quote digest, currency and maximum charge. Keep the submission key; use `get_hardware_execution`, permitted `refresh_hardware_execution` and `get_hardware_receipt` to recover the same execution. Never submit another job to resolve an uncertain response. Provider completion, delivered result, customer settlement and provider invoice reconciliation are separate states.
 
-## Paid software jobs
+A dated operator acceptance check on 2026-10-21 completed one 100-shot Rigetti Cepheus job through actual Cursor web Chat, retrieved its result and settled the quoted customer charge. This verifies that path only; it does not establish all-device validation, fresh-account onboarding, native/mobile acceptance or scientific performance. Private account data, circuit results and receipts are not published here.
 
-Each tool in this section starts a paid job, including checks, comparisons and reports. Confirm the operation, inputs and maximum price. Submission sends the approved request and a stable request key, creates a job record on acceptance and can spend prepaid credits.
+## Current named-operation surface
 
-| Tool | Work purchased |
-| --- | --- |
-| optimize_quantum_circuit | Optimizes a circuit with preservation checks. |
-| quantum_failed_workflow_diagnosis_v1 | Diagnoses a failed workflow and proposes corrections. |
-| quantum_phase_sensitive_inspection_v1 | Investigates phase, rotation, order and convention differences. |
-| quantum_openqasm3_preflight_v1 | Parses and assesses OpenQASM 3 before execution. |
-| quantum_simulation_anomaly_diagnostic_v1 | Checks a simulation against expected outcomes and anomaly rules. |
-| quantum_openqasm3_repair_v1 | Repairs supplied source under the selected repair policy. |
-| quantum_gate_basis_decomposition_v1 | Decomposes operations into a specified gate basis and verifies the result. |
-| quantum_cross_provider_portability_v1 | Translates a circuit to a target toolchain format. |
-| quantum_phase_aware_rewrite_v1 | Rewrites a circuit under phase and target constraints. |
-| quantum_supported_circuit_equivalence_v1 | Compares two supported circuits for equivalence. |
-| quantum_provider_result_compare_v1 | Compares supplied provider results under normalization rules. |
-| quantum_simulation_result_compare_v1 | Compares supplied simulation probabilities. |
-| quantum_two_qubit_local_equivalence_v1 | Classifies a two-qubit operation by local equivalence. |
-| quantum_verified_circuit_optimization_v1 | Optimizes a circuit and keeps the original if preservation is unverified. |
-| quantum_two_qubit_target_synthesis_v1 | Synthesizes and checks a two-qubit implementation in the target basis. |
-| quantum_provider_target_compile_v1 | Compiles against a specified provider target. |
-| quantum_execution_plan_select_v1 | Selects a plan using cost, depth and duration constraints. |
-| quantum_circuit_assurance_report_v1 | Validates and compiles OpenQASM 3 for an assurance report. |
-| quantum_optimization_preservation_audit_v1 | Audits equivalence and coupling preservation. |
-| quantum_managed_simulator_v1 | Runs a circuit on a managed statevector simulator. |
-| quantum_provider_readiness_check_v1 | Checks a circuit against provider requirements. |
+The historical Cursor CLI discovery inventory recorded on 2026-10-21 contained **52 tools**, including the **20 named computation operations** documented below. The older reviewed producer snapshot contains 28 tools; it is not a complete current inventory. Additional hardware and workflow tools require separate schema and acceptance review. Counts describe discovery, not authenticated host parity or marketplace acceptance.
 
-## Hardware planning, quotes and execution
+- `list_buyer_jobs` and `search_buyer_jobs`: public contracts, schemas, prices and limitations.
+- `describe_quantum_capabilities`, `optimize_quantum_circuit`, `recommend_quantum_device` and `recommend_quantum_routes`: inspect their advertised schemas and limitations before use. Advice is not execution or proof of hardware availability.
+- `get_account_balance`, `get_account_job` and `list_account_jobs`: authenticated balance and durable job retrieval.
+- The 20 fixed named operations are listed in [OPERATIONS.md](OPERATIONS.md). Each approved computation uses its own tool with `request`, `idempotency_key` and explicit `max_total_price`. Do not send `capability_id` to a named tool. The current surface does not expose the legacy generic `run_account_job` executor.
 
-A listing does not establish availability. Plans and quotes alone do not authorize spending. Submit only against an explicitly approved, valid quote with a stable request key.
+Inspect the actual service schema before supplying inputs. Approve the inputs and price ceiling before execution. This package does not authorize funding, wallet signing or other products. Additional advertised hardware/workflow actions, including cancellation, are outside the named-operation acceptance checks below and require their own explicit authorization. If credits, policy, budget or dependencies are unavailable, stop; never change payment methods. Use the existing account site to manage a policy or fund credits as a separate owner action.
 
-| Tool | What it does |
-| --- | --- |
-| list_quantum_hardware | Lists hardware targets and available evidence for your account. |
-| describe_hardware_execution | Checks account configuration and readiness. |
-| recommend_quantum_routes | Evaluates a circuit and shot count against routing and queue information. |
-| plan_quantum_experiment | Prepares a plan for a selected target. |
-| quote_hardware_execution | Creates a binding quote for a workload and target. |
-| review_quantum_experiment_price | Creates a quote. The optional approval button submits the job and starts automatic checks that can settle the charge. |
-| submit_hardware_execution | Sends a hardware task to a provider, saves the job, can reserve credits and can settle the charge on delivery. |
-| submit_quantum_experiment | Sends one approved experiment to a provider, saves the job, can reserve credits and can settle the charge on delivery. |
-| cancel_hardware_execution | Requests cancellation and can settle the charge if a result is already available. Cancellation and refunds are uncertain. |
-| list_hardware_executions | Lists the account’s hardware execution history. |
-| get_settled_hardware_result | Reads an already delivered and settled result and receipt by ID without a new charge. |
+After a timeout, use the same connector's `list_account_jobs` with the original key or `get_account_job` with the returned ID. A retry must preserve the key, inputs and price ceiling; changed input conflicts. Never make a replacement purchase to recover an uncertain response. Search matches, reservations and queued jobs do not prove completion; report actual terminal status and receipt. Results provide bounded software evidence, not hardware, safety, certification or quantum-advantage proof.
 
-## Hardware status, receipts and recovery
+## Privacy and support
 
-Each lookup below can acknowledge delivery and settle the original charge. For a request to reopen a settled result, stop if that lookup fails. Get separate consent before switching to any of these tools.
+[Privacy notice](PRIVACY.md). Raw inputs are excluded from application diagnostic logs; necessary execution inputs, results and financial records are durably stored. Private support and privacy requests: jvg@rqmtechnologies.com. Keep inputs, credentials and receipts out of [public issues](https://github.com/RQM-Technologies-dev/rqm-relay-examples/issues).
 
-| Tool | Action that can settle the charge |
-| --- | --- |
-| get_hardware_execution | Checks execution status and retrieves available results. |
-| refresh_hardware_execution | Refreshes the status of an existing execution. |
-| get_hardware_receipt | Retrieves billing and settlement details. |
-| get_quantum_experiment | Retrieves experiment status, evidence and receipt. |
-| recover_quantum_experiment | Recovers the original experiment by submission key. |
+## Release status
 
-## Variational workflows and budgets
+Cursor package version 0.3.3 updates discovery guidance. Authenticated balance access, hardware preparation, quote, one real QPU execution, result retrieval and customer settlement were verified through actual Cursor web Chat on 2026-10-21. Desktop Chat and mobile require separate checks. Claude/ChatGPT authenticated feature parity is not established by this package update. The latest marketplace application receipt remains unconfirmed; no public Marketplace approval or listing is claimed. [Submission tracking](../SUBMISSION.md) distinguishes source validation from host publication. A configured personal MCP does not establish public discoverability or a Grok agent's recommendation.
 
-Workflow support depends on account and billing eligibility. A workflow can involve multiple hardware jobs. Approving a budget can authorize spending across those jobs. Stopping future iterations leaves accepted jobs potentially active and billable.
 
-| Tool | What it does |
-| --- | --- |
-| plan_hardware_variational_workflow | Creates and saves a workflow with measurement groups. Budget approval is a separate action. |
-| get_hardware_variational_workflow | Reads saved progress and status. |
-| quote_variational_budget | Creates a proposed total budget, job count and per-job ceiling. |
-| approve_variational_budget | Records explicit approval of spending up to the quoted limits. |
-| get_variational_budget | Checks usage and each child result. This can settle multiple approved charges in one lookup. |
-| submit_variational_child | Submits one separately billable hardware job under an approved budget and matching fresh quote. It can reserve credits and settle the child charge on delivery. |
-| bind_hardware_variational_iteration | Saves the links between child execution IDs and a workflow iteration. |
-| recover_hardware_variational_workflow | Updates the saved checkpoint from available results and can advance to the next trial. |
-| stop_hardware_variational_workflow | Stops future iterations without cancelling already accepted jobs. |
 
-## Additional owner tools
-
-When enabled for an authorized owner, these tools manage hardware test templates. Preparation and revocation change saved records. They do not submit a hardware job or spend credits.
-
-| Tool | What it does |
-| --- | --- |
-| describe_hardware_readiness | Shows the available test template and target. |
-| prepare_hardware_readiness | Saves a test preparation for the selected target and returns its ID. |
-| get_hardware_readiness | Retrieves a saved preparation and its state. |
-| revoke_hardware_readiness | Marks the specified preparation as revoked. |
+Apache-2.0 covers this plugin folder only. Backend software and service terms retain their existing licenses.

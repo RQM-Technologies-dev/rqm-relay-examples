@@ -27,16 +27,17 @@ const quantumInstructionUpdates: Record<string, string> = {
   "connectors/plugins/resonant-quantum-mechanics/PRIVACY.md": "96f89d938cdc2f6ce7345972422d7ccf8ce4283a89304bb5f78c5ba46694225a",
   "connectors/plugins/resonant-quantum-mechanics/README.md": "b244d81f9da39d1fbd43f5685ee02a0af1d72e869ebba39fc422719827c323c3",
   "connectors/plugins/resonant-quantum-mechanics/REVIEWER.md": "66467fd05744fa4e92435f293c35f4995f19b10b3ded98de89f3d5ec5df20fbc",
-  "connectors/plugins/resonant-quantum-mechanics/skills/resonant-quantum-mechanics/SKILL.md": "33c616b7c03865692f0f80c2a37e3c40d218460c36e32c7c0705461fd6d9e999",
   "connectors/plugins/resonant-quantum-mechanics/OPERATIONS.md": "fbd96310f47455baabc6c39901f8292d6674202dda5e598967c37a3bf7d28bce",
   "connectors/plugins/resonant-quantum-mechanics/mcp.json": "bdedfe1e851bf1d7c92644ea618562fcaf810500f9124cc97df362ba3bfe587a"
 };
-// Claude 0.3.1 metadata/instructions only; preserve other host files.
-const claudeGuidanceUpdates: Record<string, string> = {
-  "connectors/plugins/resonant-quantum-mechanics/.claude-plugin/plugin.json": "e0831ae6cbbaa936b67a8c1268323d1460d428d2f02850a16c395537a3d98562",
-  "connectors/plugins/resonant-quantum-mechanics/README.md": "be6b6ee81ee2af612e15779b7d82a917f4fdf682da6b37b6730a89fee8d8764b",
-  "connectors/plugins/resonant-quantum-mechanics/skills/resonant-quantum-mechanics/SKILL.md": "ad6a0dcfe4e386d9d1fa0da0a8f2bc15ea6e0535a9dd2e242cbeb707e142f3b4",
-  "connectors/claude-setup.md": "095b0c9a6d8e30c0cb9cbe5cf03cdf5960d6dc5a80672b6acb50cf06a3bac3c2"
+const retirementUpdates: Record<string, string> = {
+  "connectors/plugins/waveengine/README.md": "475f5c4af07e3528157e0c2dd27e2a4774a28fa0643e2b87417f4fbf87e66c7c",
+  "connectors/plugins/robotics-lab/README.md": "220466aa37dc2c9f9fddb978c21a251c7a9793999210c99e44af9ac1c5c52986",
+  "connectors/plugins/resonant-quantum-mechanics/README.md": "16712ebb8a8a0d5492121ad14a7849686f75627b3e7a836bb3211d247dc88422",
+  "connectors/plugins/READINESS.md": "b4d5763d3b9b6a7b241ff78bc8485d07c1be81854ed3748f27b97721d3c50bb6",
+  "connectors/plugins/README.md": "bac18b99b9183f3a7a84a45d5e53463b9e0c19052991ba71565235fe30695f40",
+  "connectors/plugins/SUBMISSION.md": "a6b627b24e483f3cb84f265b94f0234039ab19406938a08c4c4044fb9464cb41",
+  "connectors/claude-setup.md": "ca3075eb349c02c1bebab44049f94a92784ea799a6c97060dfdb892b7f666ad4"
 };
 describe("ChatGPT discovery contract proposals", () => {
   it("maps nine coordinated flagship contracts without presenting host evaluation results", () => {
@@ -123,14 +124,14 @@ describe("Claude and Cursor non-regression", () => {
       "connectors/claude-desktop/package.json",
     ]);
     for (const [path, digest] of Object.entries(baseline.files)) {
-      expect(createHash("sha256").update(readFileSync(resolve(root,path))).digest("hex"),path).toBe(claudeGuidanceUpdates[path] ?? securityUpdates[path] ?? quantumInstructionUpdates[path] ?? waveInstructionUpdates[path] ?? digest);
+      expect(createHash("sha256").update(readFileSync(resolve(root,path))).digest("hex"),path).toBe(retirementUpdates[path] ?? securityUpdates[path] ?? quantumInstructionUpdates[path] ?? waveInstructionUpdates[path] ?? digest);
     }
     // Catch added host files as well as modified or deleted files.
     const directories = ["connectors/plugins", "connectors/claude-desktop", "connectors/cursor", ".cursor-plugin"];
     const walk = (directory: string): string[] => readdirSync(resolve(root,directory), {withFileTypes:true}).flatMap(entry => entry.isDirectory() ? walk(`${directory}/${entry.name}`) : [`${directory}/${entry.name}`]);
     for (const directory of directories) {
       const actual = walk(directory).filter(path => !path.includes("/dist/") && !path.includes("/node_modules/"));
-      expect(actual.sort()).toEqual([...Object.keys(baseline.files), "connectors/plugins/resonant-quantum-mechanics/skills/resonant-quantum-mechanics/references/lesson-circuits.md", "connectors/plugins/resonant-quantum-mechanics/CLAUDE-FIRST-USE.md", "connectors/plugins/resonant-quantum-mechanics/claude-first-use-cases.json", "connectors/plugins/resonant-quantum-mechanics/skills/resonant-quantum-mechanics/references/first-use.md", "connectors/plugins/resonant-quantum-mechanics/OPERATIONS.md", "connectors/plugins/resonant-quantum-mechanics/cursor-skills/resonant-quantum-mechanics/SKILL.md"].filter(path => path.startsWith(directory+"/")).sort());
+      expect(actual.sort()).toEqual([...Object.keys(baseline.files), "connectors/plugins/resonant-quantum-mechanics/OPERATIONS.md", "connectors/plugins/resonant-quantum-mechanics/cursor-skills/resonant-quantum-mechanics/SKILL.md"].filter(path => path.startsWith(directory+"/")).sort());
     }
   });
 });
