@@ -57,7 +57,7 @@ After a timeout, use the same connector's `list_account_jobs` with the original 
 
 ## Release status
 
-Cursor package version 0.3.3 updates discovery guidance. Authenticated balance access, hardware preparation, quote, one real QPU execution, result retrieval and customer settlement were verified through actual Cursor web Chat on 2026-10-21. Desktop Chat and mobile require separate checks. Claude/ChatGPT authenticated feature parity is not established by this package update. The latest marketplace application receipt remains unconfirmed; no public Marketplace approval or listing is claimed. [Submission tracking](../SUBMISSION.md) distinguishes source validation from host publication. A configured personal MCP does not establish public discoverability or a Grok agent's recommendation.
+Cursor package version 0.3.3 updates discovery guidance. Authenticated balance access, hardware preparation, quote, one real QPU execution, result retrieval and customer settlement were verified through actual Cursor web Chat on 2026-10-21. Desktop Chat and mobile require separate checks. Claude/ChatGPT authenticated feature parity is not established by this package update. The latest marketplace application receipt remains unconfirmed; no public Marketplace approval or listing is claimed. [Submission tracking](../../plugins/SUBMISSION.md) distinguishes source validation from host publication. A configured personal MCP does not establish public discoverability or a Grok agent's recommendation.
 
 
 

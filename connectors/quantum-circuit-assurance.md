@@ -95,7 +95,7 @@ This is a one-input internal smoke test, not a customer testimonial, broad compa
 
 ## Before spending
 
-Follow the [Claude setup guide](claude-setup.md), review the [privacy notice](plugins/resonant-quantum-mechanics/PRIVACY.md), and manage credits and owner-saved policies only through the [RQM account site](https://www.rqmtechnologies.com/account/credits). Confirm that the connector and credits page refer to the same account. Submit only source you are authorized to send to RQM.
+Follow the [Claude setup guide](claude-setup.md), review the [privacy notice](cursor-plugins/resonant-quantum-mechanics/PRIVACY.md), and manage credits and owner-saved policies only through the [RQM account site](https://www.rqmtechnologies.com/account/credits). Confirm that the connector and credits page refer to the same account. Submit only source you are authorized to send to RQM.
 
 Free discovery, host connection, account access, a reserved charge, and a queued job are different stages. None proves that a paid result was delivered. Stop when a required stage fails. Use `list_account_jobs` with the original idempotency key or `get_account_job` with the original job ID after an interruption; do not purchase again to resolve uncertainty.
 

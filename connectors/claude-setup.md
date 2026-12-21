@@ -15,7 +15,7 @@ Start with public `list_buyer_jobs` and `search_buyer_jobs`. Tool inventory vari
 
 Protected balance and history need an authenticated RQM account. Reuse valid existing consent where supported; new consent is an owner action. Before execution, compare the canonical account ID returned by `get_account_balance` with the account shown on the [credits page](https://www.rqmtechnologies.com/account/credits). Execution additionally needs sufficient prepaid RQM credits, an active owner-saved policy for this agent and service, and explicit approval of the inputs and price ceiling. A Claude subscription does not fund RQM credits. Existing balances and another host's spending authorization do not authorize Claude purchases.
 
-After an uncertain response, retrieve the original job using its ID or original idempotency key. Preserve the inputs, key and ceiling; do not make a replacement purchase. Claim completion only with the terminal result and receipt. See each brand's [quantum](plugins/resonant-quantum-mechanics/REVIEWER.md) or [WaveEngine](plugins/waveengine/REVIEWER.md) acceptance procedure; paid review steps require separate authorization.
+After an uncertain response, retrieve the original job using its ID or original idempotency key. Preserve the inputs, key and ceiling; do not make a replacement purchase. Claim completion only with the terminal result and receipt. See each brand's [quantum](cursor-plugins/resonant-quantum-mechanics/REVIEWER.md) or [WaveEngine](cursor-plugins/waveengine/REVIEWER.md) acceptance procedure; paid review steps require separate authorization.
 
 ## Quantum hardware visibility
 
