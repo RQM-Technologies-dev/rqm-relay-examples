@@ -52,7 +52,7 @@ it("prioritizes the embedded batch demo for discovery and multi-file requests", 
   expect(skill).toContain("choose Batch signing in the panel");
   expect(skill).toContain("verify a single-file proof");
   const { description } = JSON.parse(read(".claude-plugin/plugin.json"));
-  expect(description).toMatch(/^Which file changed\?.*three-file demo.*without a GitHub or RQM account/);
+  expect(description).toMatch(/^Connect a free RQM account\. Which file changed\?.*three-file demo.*without a GitHub account/);
 });
 
 it("prioritizes local CNSA scanning and profile operations", () => {

@@ -1,6 +1,8 @@
 # Post-Quantum Cryptography
 
-**Which file changed?** Try the three-file demo in Claude. Files and secret keys stay in your browser. Local signing, verification and encryption need no GitHub or RQM account.
+Connect your free RQM account before using hosted tools. Choose **Sign in with Google** or enter your email and a password and choose **Create free RQM account**. For a new email login, open the verification email, return to this window and choose **I verified my email**. Review the permissions and choose **Allow connection**. Use the same account across RQM plugins. Free tools require no card or credits. Connecting does not authorize purchases.
+
+**Which file changed?** Try the three-file demo in Claude. Files and secret keys stay in your browser. Local signing, verification and encryption need no GitHub account.
 
 - **Software releases** — check a build, installer and release notes together.
 - **Research datasets** — catch missing or edited files before repeating an analysis.
@@ -14,7 +16,7 @@ New files in the free browser preview default to ML-DSA-87 proofs and ML-KEM-102
 
 ### Try the demo
 
-Ask “Which file changed? Show me the three-file demo.” Choose **Run three-file demo** to see a one-bit edit detected. Choose **Open batch signing** for your own files. Select up to 50 files in the browser, sign and save one JSON proof. To check the set later, select the files and proof, add a fingerprint received independently and choose **Verify batch**. No account or GitHub connection is needed for the lab.
+Ask “Which file changed? Show me the three-file demo.” Choose **Run three-file demo** to see a one-bit edit detected. Choose **Open batch signing** for your own files. Select up to 50 files in the browser, sign and save one JSON proof. To check the set later, select the files and proof, add a fingerprint received independently and choose **Verify batch**. No GitHub connection is needed for the lab.
 
 Ask “Help me encrypt a file locally.” In Encrypt & decrypt, try the disposable sample or choose Open file encryption to work with real files in the browser lab. Create keys and download the locked key and public recipient separately, or select someone else's verified public recipient. Encrypt files up to 32 MiB. To decrypt, choose the encrypted file, your locked key and your passphrase. Test recovery before deleting any original. Use a local folder without cloud sync. Never attach files or paste secrets in chat.
 
