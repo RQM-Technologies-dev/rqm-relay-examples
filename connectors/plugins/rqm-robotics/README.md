@@ -2,7 +2,7 @@
 
 Connect your free RQM account before using hosted tools. Choose **Sign in with Google** or enter your email and a password and choose **Create free RQM account**. For a new email login, open the verification email, return to this window and choose **I verified my email**. Review the permissions and choose **Allow connection**. Use the same account across RQM plugins. Free tools require no card or credits. Connecting does not authorize purchases.
 
-Build a robot path in 3D, compare it with a baseline, or diagnose a sensor trace. Version 1.7.4 includes spatial harmonics for positions and quaternion poses and clarifies where operators review device access. Use one plugin connection per task.
+Build a robot path in 3D, compare it with a baseline, or diagnose a sensor trace. Version 1.7.5 includes spatial harmonics for positions and quaternion poses and clarifies where operators review device access. Use one plugin connection per task.
 
 ## Try it with a free account
 
