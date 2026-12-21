@@ -49,7 +49,7 @@ describe('fixed named account-operation compatibility', () => {
     expect(validateContract(contract)).toBe(contract);
     const artifacts = generate(contract);
     const branded = product === 'wave' ? 'waveengine' : 'resonant-quantum-mechanics';
-    for (const host of ['chatgpt', 'claude', 'cursor']) {
+    for (const host of ['chatgpt', 'cursor']) {
       const cell = JSON.parse(artifacts[`${host}/${branded}.json`]);
       expect(cell.execution_tool).toBe('fixed_named_operation');
       expect(cell.services.map(s => [s.service_id, s.execution_tool])).toEqual(row.services.map(s => [s.service_id, NAMED_ACCOUNT_OPERATIONS[product][s.service_id]]));

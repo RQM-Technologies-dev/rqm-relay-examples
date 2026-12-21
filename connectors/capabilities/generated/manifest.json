@@ -1,18 +1,15 @@
 {
   "schema_version": "rqm.connector-generation.v1",
   "source_contract_sha256": "7556685625532d4059f72dfcc0f4aef305c760b45004100146f13b360619706a",
-  "generator_sha256": "0e98251295faca64cbec12be986f378b0824edd9ad5011a7ea79f1adb38db9ad",
+  "generator_sha256": "ac9f205362c6584f7e750503b1c3b492ab91080c20694456dcd32f2f64382532",
   "named_operation_mappings_sha256": "2ffbb9434e0d0ada053a25815d666378d9e19158841e521026502171c3ebd32f",
   "artifacts": {
     "chatgpt/resonant-quantum-mechanics.json": "54dba077992b3710828dfca088ad888c5a0a338e51ec25715912a6303ec7eedf",
-    "claude/resonant-quantum-mechanics.json": "0c7e4f30878176c4103358de0c39817d65118baefd3cc220088739c7819807fc",
-    "cursor/resonant-quantum-mechanics.json": "17d947249c6b438d9d8311574614baee88bb09a995f65657e639993b38a6f6a4",
+    "cursor/resonant-quantum-mechanics.json": "1a9f9f2afb30d96b6f780a46cd932892472fce21a6a95bd9a51e8f3e8a6676aa",
     "chatgpt/waveengine.json": "549e37ea034b7be5c7156731d9f05a6b3296c5896ba2957b81fb4d90d40281ab",
-    "claude/waveengine.json": "963a69d320c2c8c8e7a6103e804f51006c1c4392a6803d552387bfbd444ba911",
-    "cursor/waveengine.json": "c70d8a56595ec191c5fd56e68282422440734a85bf0c46afdcb779c9db8e48e0",
+    "cursor/waveengine.json": "a836af26bd822b542450563ae6178c40572ad8af6f41a598a58bd53419bb81c2",
     "chatgpt/robotics-lab.json": "4b837854946b2e3da1dac4cafa1ec81e34f16188f841ba3c4b08cc7f424159f9",
-    "claude/robotics-lab.json": "38566c5303d28441157c61352eac609814032d77b8095849daeb3f00f4fe0d56",
-    "cursor/robotics-lab.json": "e6a0f52e62e9a861d281374015732b76e43fb580522bb04d62d41d26c0372713"
+    "cursor/robotics-lab.json": "aa348095a3f79fcdcff45f18990da0f8578d37ef1372814fe10f0e0be24340d3"
   },
   "automatic_publication": false
 }

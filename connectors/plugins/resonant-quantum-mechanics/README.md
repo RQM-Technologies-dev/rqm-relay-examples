@@ -2,21 +2,9 @@
 
 Install and use this connector for free. Register with RQM and buy computation credits directly on the [RQM credits page](https://www.rqmtechnologies.com/account/credits), not through Cursor. Discover quantum circuit analysis, simulation and real Amazon Braket QPU workflows with prepaid RQM credits. Software jobs use the applicable owner-saved spending policy; hardware requires approval of a fresh binding quote. No RQM subscription is required. Public catalog discovery is anonymous. Balance and job history require an authenticated RQM account. Execution also requires sufficient prepaid credits, applicable spending controls and exact price approval. Reuse a valid existing OAuth grant. A Claude or Cursor subscription does not fund RQM credits.
 
-## Claude source guidance and account eligibility
-
-Claude uses `.claude-plugin/plugin.json`, `.mcp.json` and `skills/`. The canonical endpoint is `https://jobs.rqmtechnologies.com/mcp/plugins/quantum`. This release updates Claude guidance; Cursor's manifest, connection and skills retain their separate version.
-
-On 2026-10-28, the shared endpoint exposed 34 base tools and an additional 23 hardware/workflow tools to an eligible connected account. These are observed counts, not a promise that every account sees 57 tools. Base tool visibility does not authorize protected calls or purchases. Inspect the current tool list and schemas. Software includes catalog discovery, circuit analysis, simulation, explanations and recommendations; use named computation tools rather than a legacy generic executor.
-
-Hardware discovery requires an active authenticated RQM account in good standing, live prepaid enrollment, no account review hold and a positive available USD balance. A zero balance can hide hardware tools while software discovery remains visible. After eligibility changes, request a fresh tool list through the host; automatic refresh behavior is not verified. A Claude plan does not supply RQM credits. Software spending uses the applicable saved policy; hardware spending requires sufficient available funds and explicit approval of a fresh quote's exact device, circuit, shots, digest and maximum charge. Visibility, planning and an enabled policy do not authorize spending.
-
-Read-only checks on 2026-10-28 found current renewing reviews for Rigetti Cepheus-1-108Q, IonQ Forte-1, AQT Ibex-Q1 and IQM Garnet. Emerald renewal was failing and its last observation was stale; do not promise Emerald execution. Always inspect fresh per-device eligibility, review expiry, compatibility, location evidence and availability. An expired review must block new spending. No device count guarantees public availability, queue time, completion or quantum advantage.
-
-An existing funded secondary account passed hardware discovery with execution/quote configuration enabled. This is not a new paid QPU test or proof of every customer's account eligibility. Public marketplace publication and backend eligibility are separate checks. Historical Cursor acceptance below does not establish Claude paid acceptance.
-
 ## Installation
 
-This folder is self-contained. Cursor reads `.cursor-plugin/plugin.json` and `mcp.json`; Claude reads `.claude-plugin/plugin.json` and `.mcp.json`. Cursor uses `https://jobs.rqmtechnologies.com/mcp/plugins/quantum/cursor`, which requests OAuth during connection initialization. Claude retains `https://jobs.rqmtechnologies.com/mcp/plugins/quantum` and anonymous catalog discovery. Both identify the canonical quantum resource; the Cursor suffix does not add an audience or scope. Cursor's client ID is public, not a secret. Claude uses its client metadata registration. The package has no executable, wallet or credential store.
+Cursor reads `.cursor-plugin/plugin.json` and `mcp.json`. The public client ID identifies the plugin. The package contains no credentials.
 
 ## Cursor connection and account check
 
@@ -71,6 +59,6 @@ After a timeout, use the same connector's `list_account_jobs` with the original 
 
 Cursor package version 0.3.3 updates discovery guidance. Authenticated balance access, hardware preparation, quote, one real QPU execution, result retrieval and customer settlement were verified through actual Cursor web Chat on 2026-10-21. Desktop Chat and mobile require separate checks. Claude/ChatGPT authenticated feature parity is not established by this package update. The latest marketplace application receipt remains unconfirmed; no public Marketplace approval or listing is claimed. [Submission tracking](../SUBMISSION.md) distinguishes source validation from host publication. A configured personal MCP does not establish public discoverability or a Grok agent's recommendation.
 
-As observed on 2026-10-29, the public Claude plugin is 0.3.0. Version 0.3.1 at `5bdc4d1895c9656957eb878870cbfc09fa0fad6e` has a publication request pending review. The source manifest remains 0.3.1; the first-use changes on this branch are an unpublished draft, not that pending submission. Do not submit a duplicate marketplace request. See [Claude sprint evidence](CLAUDE-FIRST-USE.md) for scope and validation.
+
 
 Apache-2.0 covers this plugin folder only. Backend software and service terms retain their existing licenses.

@@ -1,6 +1,6 @@
 # Robotics Lab candidate 0.4.1
 
-This package targets the separately scoped prepaid Robotics Lab connector at `https://jobs.rqmtechnologies.com/mcp/plugins/robotics`. Cursor uses the public client ID `rqm-cursor-robotics`; Claude uses its supported OAuth registration flow. Neither manifest contains credentials.
+This package targets the separately scoped prepaid Robotics Lab connector at `https://jobs.rqmtechnologies.com/mcp/plugins/robotics`. Cursor uses the public client ID `rqm-cursor-robotics`. The manifest contains no credentials.
 
 The Core audience and Jobs route are deployed and verified at Core `a7afdd4` and Jobs `7555844`. Unpaid checks verified the exact six tools, scoped discovery and cross-product rejection. Host installation and consent acceptance remain separate. Package creation is not evidence of OAuth consent, a valid spending policy, payment, recovery or useful output. Do not fall back to shared discovery, subscriptions or another product.
 
