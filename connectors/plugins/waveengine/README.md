@@ -4,7 +4,7 @@ Discover and run bounded signal-processing jobs with prepaid RQM credits and an 
 
 ## Installation
 
-This folder is self-contained. Cursor reads `.cursor-plugin/plugin.json` and `mcp.json`; Claude reads `.claude-plugin/plugin.json` and `.mcp.json`. Both use `https://jobs.rqmtechnologies.com/mcp/plugins/wave`. Cursor's client ID is public, not a secret. Claude uses its client metadata registration. The package has no executable, wallet or credential store.
+Cursor reads `.cursor-plugin/plugin.json` and `mcp.json`. The public client ID identifies the plugin. The package contains no credentials.
 
 ## Twenty-five tools
 

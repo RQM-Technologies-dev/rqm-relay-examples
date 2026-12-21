@@ -114,12 +114,12 @@
   "package": {
     "source_path": "connectors/plugins/waveengine",
     "version": "0.3.0",
-    "package_content_sha256": "b0a2f222b86d812b86bf14d14fd5e6623b1df5f57212a298eff4757fdc940ee1",
+    "package_content_sha256": "54b9aea1c2b59ac21e49148d3e2c56ac7cbe95955e3d532da2076041529e4c9b",
     "files": {
       ".cursor-plugin/plugin.json": "a8a33dde77bf67f478ba7ab020a0a6ac4bdc4c1b44449829d57eb99207a136a8",
       "mcp.json": "9aac4626e98718a39d7a5ca4e4fc39d4b06f14c6f359ddcde6d40a255a768994",
       "skills//waveengine/SKILL.md": "be1dbfaab9f5c6486abad86e170584a4ea7870d41ec2de3a40cd4ba7d23c4d68",
-      "README.md": "7296ae8e4b3e943a868f5c765bba5689fe9d999ce581bb018ac8a56954f70be4",
+      "README.md": "475f5c4af07e3528157e0c2dd27e2a4774a28fa0643e2b87417f4fbf87e66c7c",
       "PRIVACY.md": "75471cceb3e9fc39c0513662121b2b44df8cf8ad244896872945e175839a882b",
       "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
       "NOTICE": "657d683a88258311c9b71cbaf2597eaa84dad68c436b7bf868c4abdaffe813d2",
