@@ -14,12 +14,13 @@ describe("portable product package release", () => {
     expect(new Set(entries.map((entry: {name: string}) => entry.name)).size).toBe(entries.length);
     for (const name of brands) {
       const entry = entries.find((entry: {name: string}) => entry.name === name);
-      expect(entry.source).toBe(`connectors/plugins/${name}`);
+      expect(existsSync(resolve(root, "connectors/plugins", name))).toBe(false);
+      expect(entry.source).toBe(`connectors/cursor-plugins/${name}`);
       expect(existsSync(resolve(root, entry.source, ".cursor-plugin/plugin.json"))).toBe(true);
     }
   });
   it.each(brands)("%s packages Cursor with valid local assets and a credential-free discovery connection", (name) => {
-    const base = `connectors/plugins/${name}`;
+    const base = `connectors/cursor-plugins/${name}`;
     const cursor = json(`${base}/.cursor-plugin/plugin.json`);
     expect(cursor.name).toBe(name);
     expect(cursor.license).toBe("Apache-2.0");
@@ -75,7 +76,7 @@ describe("approved Robotics branding", () => {
     const filename = "robotics-d94a234335751083.png";
     const local = `assets/${filename}`;
     const remote = `https://jobs.rqmtechnologies.com/assets/branding/${filename}`;
-    const plugin = "connectors/plugins/robotics-lab";
+    const plugin = "connectors/cursor-plugins/robotics-lab";
     const chatgpt = "connectors/chatgpt/robotics-lab";
     expect(json(`${plugin}/.cursor-plugin/plugin.json`).logo).toBe(`./${local}`);
     expect(json(`${chatgpt}/plugin.json`).extensions["com.rqmtechnologies.branding"]).toEqual({icon:local,iconUrl:remote});
@@ -92,7 +93,7 @@ describe("approved Robotics branding", () => {
 
 describe('Quantum 0.3.3 review boundaries', () => {
   it('aligns package versions, named execution and honest Cloud status', () => {
-    const base = 'connectors/plugins/resonant-quantum-mechanics';
+    const base = 'connectors/cursor-plugins/resonant-quantum-mechanics';
     for (const file of ['.cursor-plugin/plugin.json', 'listing.json'])
       expect(json(`${base}/${file}`).version).toBe('0.3.3');
     expect(json(`${base}/.cursor-plugin/plugin.json`).skills).toBe('./cursor-skills/');
