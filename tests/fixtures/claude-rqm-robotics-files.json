@@ -4,7 +4,7 @@
   "connectors/plugins/rqm-robotics/.mcp.json": "1c8e126ee53eed78089dce52e6622d323d6c422d352f0e8a800f886be286c858",
   "connectors/plugins/rqm-robotics/LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
   "connectors/plugins/rqm-robotics/NOTICE": "7699876e11df546957e685efb305cd667d975b679a23604c69ca9dc625dba7fc",
-  "connectors/plugins/rqm-robotics/PRIVACY.md": "6cd5592a9d9089a1841b689a4a1cc53ffb521818e530690a0f61ea08ecb335d7",
+  "connectors/plugins/rqm-robotics/PRIVACY.md": "92f2d76a75b26251895141dbb0c64d4d36c0e2d50f36e43828fb48a3070a0a93",
   "connectors/plugins/rqm-robotics/README.md": "2087f663c31da5a8d90630fa0ffddab57959bed6545313f037acf0bc4527a074",
   "connectors/plugins/rqm-robotics/skills/analyze-robot-motion/SKILL.md": "1f39e5aa3782e44aa28ee15fc0b334dbb4bac6ee89b278d0629d5a4a382c577f",
   "connectors/plugins/rqm-robotics/skills/analyze-sensor-sessions/SKILL.md": "5516246fe0e9d5d450c04db3baa2bf1d7cf8d1ba696d037b998e25014f8ff15d",
