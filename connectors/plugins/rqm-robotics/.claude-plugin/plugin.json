@@ -1,7 +1,7 @@
 {
   "name": "rqm-robotics",
   "displayName": "RQM Robotics",
-  "version": "1.7.5",
+  "version": "1.7.6",
   "description": "Connect a free RQM account. Explore 3D robot motion, vibration, tracking errors and wrist oscillations. Compare runs or replay the RQM 7R playground.",
   "author": {
     "name": "RQM Technologies LLC"
@@ -22,7 +22,7 @@
     "spatial harmonics"
   ],
   "skills": "./skills/",
-  "privacyPolicyUrl": "https://github.com/RQM-Technologies-dev/rqm-relay-examples/blob/7162b0efab022c47aab16643bc93eef9cd3951b5/connectors/plugins/robotics-lab/PRIVACY.md",
+  "privacyPolicyUrl": "https://github.com/RQM-Technologies-dev/rqm-relay-examples/blob/52a1f4b372b132a031f1d274a6ccb46c3e42a472/connectors/plugins/rqm-robotics/PRIVACY.md",
   "supportUrl": "https://github.com/RQM-Technologies-dev/rqm-relay-examples/issues",
   "documentationUrl": "https://www.rqmtechnologies.com/robotics-lab"
 }

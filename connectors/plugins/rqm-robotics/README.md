@@ -1,8 +1,10 @@
 # RQM Robotics for Claude
 
-Connect your free RQM account before using hosted tools. Choose **Sign in with Google** or enter your email and a password and choose **Create free RQM account**. For a new email login, open the verification email, return to this window and choose **I verified my email**. Review the permissions and choose **Allow connection**. Use the same account across RQM plugins. Free tools require no card or credits. Connecting does not authorize purchases.
+Claude can list tools before you sign in. Running a hosted tool, including a free example, requires a free RQM account. Free tools require no card or credits.
 
-Build a robot path in 3D, compare it with a baseline, or diagnose a sensor trace. Version 1.7.5 includes spatial harmonics for positions and quaternion poses and clarifies where operators review device access. Use one plugin connection per task.
+When Claude asks you to connect, choose **Connect**. In the RQM window, sign in with Google or email. New email users can choose **Create free RQM account**, verify their address and return to choose **I verified my email**. Review the permissions before choosing **Allow connection**. Keep passwords, verification links and tokens out of chat. Paid jobs require separate approval.
+
+Build a robot path in 3D, compare it with a baseline, or diagnose a sensor trace. Version 1.7.6 includes spatial harmonics for positions and quaternion poses and clarifies where operators review device access. Use one plugin connection per task.
 
 ## Try it with a free account
 
@@ -23,7 +25,7 @@ Ask for a text summary. Check that RQM Robotics is enabled in a new conversation
 
 ## What Claude can send, change and spend
 
-- **Analysis and files.** Claude sends selected measurements, scenes and instructions to the hosted Robotics Lab service for analysis. You can generate virtual recordings, compare sessions, edit project data and export reports or project files. Review measurements before sharing them.
+- **Analysis and files.** Claude sends selected measurements, scenes and instructions to the hosted RQM Robotics service for analysis. You can generate virtual recordings, compare sessions, edit project data and export reports or project files. Review measurements before sharing them.
 - **Camera tasks.** Claude can read paired devices, submit a target, create a task preview, request operator approval, execute or cancel the task, and retrieve status and results. RQM stores the task and its evidence. Public camera tasks are simulations. On separately commissioned systems, dispatch can move a real ROS 2 pan–tilt camera. Each pose requires account approval, an explicit dispatch request and local operator confirmation. A cancellation request cannot guarantee a physical stop.
 - **Paid Panda cloud planning.** Claude can read your balance, send a scene for a quote, request account approval and submit a job to a compute provider. Submission can reserve and spend prepaid RQM credits up to the exact maximum price you approve in your account. Claude can recover or resolve a reservation, request cancellation and retrieve job status, results, artifacts and receipts. Confirm termination and release of funds before assuming cancellation is complete. The plugin cannot buy credits or change spending limits.
 
@@ -51,4 +53,4 @@ Ask Claude to “Show the virtual inertial sensor and find its peak frequency.�
 
 For a calibration example, ask “What changes when the wrist tilts around a second axis?” For measured data, include frame directions, metres, seconds and scalar-first quaternions (w, x, y, z). Label simulated and measured data separately.
 
-Claude connects to the hosted RQM Robotics service. You can inspect the server address in the connector details. The plugin starts no local process. Of 52 tools, 31 are free with RQM sign-in. Ten device operations and eleven account and cloud operations use your selected account. Cloud planning requires availability, prepaid credits and separate human approval of the exact price and request. Recover interrupted jobs with their original identifiers. The listing links to the Robotics Lab privacy notice for the shared service. The included privacy notice also covers playground edits and comparisons with earlier recordings.
+Claude connects to the hosted RQM Robotics service. You can inspect the server address in the connector details. The plugin starts no local process. Of 52 tools, 31 are free with RQM sign-in. Ten device operations and eleven account and cloud operations use your selected account. Cloud planning requires availability, prepaid credits and separate human approval of the exact price and request. Recover interrupted jobs with their original identifiers. The [RQM Robotics privacy notice](PRIVACY.md) covers sign-in, usage counts, playground edits and comparisons with earlier recordings.

@@ -3,7 +3,7 @@ name: analyze-robot-motion
 description: Analyze spatial harmonics, 3D vibration, mechanical condition trends, wrist oscillations and tracking errors, inspect singularities and workspace geometry, simulate rotation paths or validate a Panda scene without a paid job.
 ---
 
-Use the host’s RQM connection for hosted tools, including free examples. If sign-in is required, guide the user to Connect, then Google sign-in or Create free RQM account. For email registration, verify the address, return to the same window, select I verified my email and review the connection. Never request passwords, verification links or tokens in chat. Resume the requested free tool after connection. Do not check balances, enroll projects or start purchases for onboarding. Sign-in never authorizes a paid action.
+If Claude asks for sign-in, use the connection guidance in the rqm-robotics skill.
 
 ## Analyze motion and geometry
 

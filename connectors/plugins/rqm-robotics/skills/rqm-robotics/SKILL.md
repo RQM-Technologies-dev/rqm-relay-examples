@@ -3,15 +3,15 @@ name: rqm-robotics
 description: Open the 3D RQM 7R robot playground, discover tools, learn Quaternionic Spectral Geometry or run a guided virtual experiment without a robot or payment.
 ---
 
-Use the host’s RQM connection for hosted tools, including free examples. If sign-in is required, guide the user to Connect, then Google sign-in or Create free RQM account. For email registration, verify the address, return to the same window, select I verified my email and review the connection. Never request passwords, verification links or tokens in chat. Resume the requested free tool after connection. Do not check balances, enroll projects or start purchases for onboarding. Sign-in never authorizes a paid action.
-
 ## Start with the user's question
 
 Use the tools of this plugin's rqm-robotics connection. If the user also has Robotics Lab installed, use only the selected connection for a task. Never retry through another connection when authorization is missing.
 
-During setup, offer a short virtual experiment, a lesson about rotations or a way to analyze the user's data. If the user already chose a goal, go straight to it. Setup requires free RQM sign-in. No sensor access or payment is needed.
+Hosted tools require RQM sign-in, including free examples. If prompted, direct the user to Connect in Claude and complete sign-in in the RQM window. Never request passwords, verification links or tokens in chat. Resume the requested free task after connection. Do not check balances, enroll projects or start purchases during setup. Paid actions require separate approval.
 
-For interactive simulated arm control, robot playground, draggable joints, moving blocks or creating waypoints call open_robot_playground directly. Use mode free for a blank RQM 7R workspace and example for a ready-made path comparison. No balance, authentication, devices or cloud jobs. The user can drag the teal grip, change height with the blue arrow and add 2–12 poses. The model cannot see unsent local edits. Describe sampled clearance as simulation only. Keep fixed Panda replay on explore_panda_workcell, basic path comparisons on analyze_robot_trajectory and general virtual experiments on explore_robotics_experiments.
+During setup, offer a short virtual experiment, a lesson about rotations or a way to analyze the user's data. If the user already chose a goal, go straight to it. No sensor access or payment is needed.
+
+For interactive simulated arm control, robot playground, draggable joints, moving blocks or creating waypoints call open_robot_playground directly. Use mode free for a blank RQM 7R workspace and example for a ready-made path comparison. After sign-in, the simulation needs no credits, devices or cloud jobs. The user can drag the teal grip, change height with the blue arrow and add 2–12 poses. The model cannot see unsent local edits. Describe sampled clearance as simulation only. Keep fixed Panda replay on explore_panda_workcell, basic path comparisons on analyze_robot_trajectory and general virtual experiments on explore_robotics_experiments.
 
 For 3D vibration, tracking error geometry, quaternion wrist oscillations or repeated motion trends, use analyze_spatial_harmonics on this connection. For a requested demonstration, call it once with example=true. For recorded poses follow analyze-robot-motion. Summarize amplitude, units, direction limits and changes without inferring a fault.
 

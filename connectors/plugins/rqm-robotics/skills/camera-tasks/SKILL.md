@@ -3,7 +3,7 @@ name: camera-tasks
 description: Preview a hosted marker-centering simulation, request operator approval, run an approved simulation, cancel it or compare results. Check availability when a user asks about a supervised ROS pan–tilt camera.
 ---
 
-Use the host’s RQM connection for hosted tools, including free examples. If sign-in is required, guide the user to Connect, then Google sign-in or Create free RQM account. For email registration, verify the address, return to the same window, select I verified my email and review the connection. Never request passwords, verification links or tokens in chat. Resume the requested free tool after connection. Do not check balances, enroll projects or start purchases for onboarding. Sign-in never authorizes a paid action.
+If Claude asks for sign-in, use the connection guidance in the rqm-robotics skill.
 
 ## Hosted marker simulation
 
