@@ -1,11 +1,11 @@
 {
   "connectors/plugins/rqm-robotics/.claude-plugin/icon.png": "94023ccb60e7c10316bf7a711a3c4a32e58e689ca0bed734405d4e715e4dcbf2",
-  "connectors/plugins/rqm-robotics/.claude-plugin/plugin.json": "3b39af60e4902ef9dfb301ec30f1ec16973e5fd1f5f003f7f357cba34b6a9885",
+  "connectors/plugins/rqm-robotics/.claude-plugin/plugin.json": "da0a980b165eacafb136cc323a299aa32c130ebf16061d474c005e91f9b6ae81",
   "connectors/plugins/rqm-robotics/.mcp.json": "1c8e126ee53eed78089dce52e6622d323d6c422d352f0e8a800f886be286c858",
   "connectors/plugins/rqm-robotics/LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
   "connectors/plugins/rqm-robotics/NOTICE": "7699876e11df546957e685efb305cd667d975b679a23604c69ca9dc625dba7fc",
   "connectors/plugins/rqm-robotics/PRIVACY.md": "92f2d76a75b26251895141dbb0c64d4d36c0e2d50f36e43828fb48a3070a0a93",
-  "connectors/plugins/rqm-robotics/README.md": "f8fd34dd3536e3737983421e5f8091ee28e333d2f84055cefe3c279d07ec314c",
+  "connectors/plugins/rqm-robotics/README.md": "52e75aca7b4a41e1d407f6125b526d49c1a65a7f446cf22a1c1aefb446ec8e8c",
   "connectors/plugins/rqm-robotics/skills/analyze-robot-motion/SKILL.md": "eb1706c8b7d36277a33c545528d7a1cfed4997c2af62c89a1ea886355f43ab38",
   "connectors/plugins/rqm-robotics/skills/analyze-sensor-sessions/SKILL.md": "3342110dbb374ff7a5f55fa76ddd3c85406a034d1bdf86c394fe687a3f9e8afd",
   "connectors/plugins/rqm-robotics/skills/calibrate-robot-sensors/SKILL.md": "af335fdfa01e0a19ed80047fe7f6cc9093ee1f6debcd77bb9e01d90b75358f21",

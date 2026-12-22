@@ -4,7 +4,7 @@ Claude can list tools before you sign in. Running a hosted tool, including a fre
 
 When Claude asks you to connect, choose **Connect**. In the RQM window, sign in with Google or email. New email users can choose **Create free RQM account**, verify their address and return to choose **I verified my email**. Review the permissions before choosing **Allow connection**. Keep passwords, verification links and tokens out of chat. Paid jobs require separate approval.
 
-Build a robot path in 3D, compare it with a baseline, or diagnose a sensor trace. Version 1.7.6 includes spatial harmonics for positions and quaternion poses and clarifies where operators review device access. Use one plugin connection per task.
+Build a robot path in 3D, compare it with a baseline, or diagnose a sensor trace. Version 1.7.7 includes spatial harmonics for positions and quaternion poses and clarifies where operators review device access. Use one plugin connection per task.
 
 ## Try it with a free account
 
