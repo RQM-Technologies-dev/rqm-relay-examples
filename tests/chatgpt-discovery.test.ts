@@ -114,12 +114,11 @@ describe("Claude and Cursor non-regression", () => {
   it("preserves protected host files with pinned security and Wave instruction updates", () => {
     const baseline = json("tests/fixtures/chatgpt-protected-hosts.json");
     // Pin the delisted Claude archive without relaxing the host inventory.
-    baseline.files["connectors/plugins/robotics-lab/.claude-plugin/plugin.json"] = "3e239161dd08dd6c37e0afe1651350fcb230bc4dbcc769e18d11ef07caea6882";
-    baseline.files["connectors/plugins/robotics-lab/.mcp.json"] = "29049330ff3a811659ea5ed32aceb56dd436bffb9e40bfc1d46a496266df9bba";
+    baseline.files["connectors/plugins/robotics-lab/.claude-plugin/plugin.json"] = "3e572de77f416b4c0603fba78d2ec683b056cb1f09a85109fbdd8df00d2a0c21";
     baseline.files["connectors/plugins/robotics-lab/LICENSE"] = "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30";
     baseline.files["connectors/plugins/robotics-lab/NOTICE"] = "9d5f7ae4f68d7f26ee9f3dc572ff2207e3d53d4c764d246a6f98bad8bf9cc69d";
     baseline.files["connectors/plugins/robotics-lab/PRIVACY.md"] = "ac4974c1e915116a74bb22ffec1bea3a84cc807b8be086c8540fd12f1833d302";
-    baseline.files["connectors/plugins/robotics-lab/README.md"] = "e61123517d68a0a8080fcc2c6cf8d2ac0b0033b39ee45211bbf61a71bbc2a065";
+    baseline.files["connectors/plugins/robotics-lab/README.md"] = "b0974837963a771f208f606d24cff331a14f983d9dbbd21034d88ea3710205a4";
     // Migrate the shared logo pin while retaining the original baseline fixture.
     delete baseline.files["connectors/cursor-plugins/resonant-quantum-mechanics/assets/icon.svg"];
     baseline.files["connectors/cursor-plugins/resonant-quantum-mechanics/assets/icon.png"] = "d6cf88b3081ebb2a948b501c6fbd0e8ddee26690b983f3896d3b686f7a2f1a13";

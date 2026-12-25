@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { readFileSync, existsSync } from "node:fs";
+import { readFileSync, existsSync, readdirSync, lstatSync } from "node:fs";
 import { resolve, relative } from "node:path";
 import { describe, it, expect } from "vitest";
 const root = resolve(import.meta.dirname, "..");
@@ -16,10 +16,18 @@ describe("portable product package release", () => {
       const entry = entries.find((entry: {name: string}) => entry.name === name);
       if (name === "robotics-lab") {
         const archive = "connectors/plugins/robotics-lab";
-        expect(json(archive + "/.claude-plugin/plugin.json").description).toContain("Retired");
-        expect(existsSync(resolve(root, archive, ".cursor-plugin"))).toBe(false);
-        expect(existsSync(resolve(root, archive, "skills"))).toBe(false);
-        expect(existsSync(resolve(root, archive, "hooks"))).toBe(false);
+        const files = [".claude-plugin/plugin.json", "LICENSE", "NOTICE", "PRIVACY.md", "README.md"];
+        expect(readdirSync(resolve(root, archive)).sort()).toEqual([".claude-plugin", ...files.slice(1)]);
+        expect(lstatSync(resolve(root, archive, ".claude-plugin")).isDirectory()).toBe(true);
+        expect(readdirSync(resolve(root, archive, ".claude-plugin"))).toEqual(["plugin.json"]);
+        for (const file of files) {
+          const stat = lstatSync(resolve(root, archive, file));
+          expect(stat.isFile()).toBe(true);
+          expect(stat.mode & 0o111).toBe(0);
+        }
+        const manifest = json(archive + "/.claude-plugin/plugin.json");
+        expect(Object.keys(manifest).sort()).toEqual(["author", "description", "license", "name", "privacyPolicyUrl", "repository", "version"]);
+        expect(manifest.description).toContain("Retired");
       } else {
         expect(existsSync(resolve(root, "connectors/plugins", name))).toBe(false);
       }
