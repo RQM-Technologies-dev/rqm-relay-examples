@@ -16,7 +16,7 @@ Chat inputs can include a lesson choice, selected numerical channels, device mod
 
 Optional pairing sends a channel label, protocol, unit, timestamps and selected values to RQM Account Core. It retains credential digests and the latest reading per paired device. Hosted simulations retain goals, approvals and task evidence. Revocation stops sync and clears the current reading. Previous task records and chat copies remain. Keep addresses, codes, raw device messages and secrets out of chat.
 
-Public camera tasks are simulated. A separately commissioned supervised installation also shares a device ID, configuration fingerprint, limits, permissions, requested angles and reported joint positions with timestamps. It keeps a local dispatch journal and hosted evidence. The bridge sends no raw camera frames to the model.
+Camera tasks run in a hosted simulation. A preview uses the simulated device ID and marker ID. Approval, execution and status requests refer to the device and task IDs. Task records include simulated positions, marker offsets and timing. The simulator uses no live camera feed and sends no commands to physical equipment.
 
 ## Account services
 
