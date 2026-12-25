@@ -4,7 +4,7 @@ Claude can list tools before you sign in. Running a hosted tool, including a fre
 
 When Claude asks you to connect, choose **Connect**. In the RQM window, sign in with Google or email. New email users can choose **Create free RQM account**, verify their address and return to choose **I verified my email**. Review the permissions before choosing **Allow connection**. Keep passwords, verification links and tokens out of chat. Paid jobs require separate approval.
 
-Build a robot path in 3D, compare it with a baseline, or diagnose a sensor trace. Version 1.7.7 includes spatial harmonics for positions and quaternion poses and clarifies where operators review device access. Use one plugin connection per task.
+Build a robot path in 3D, compare it with a baseline, or diagnose a sensor trace. RQM Robotics 1.7.8 can read paired sensor measurements and simulate camera motion. It cannot move a physical robot or camera. Use one plugin connection per task.
 
 ## Try it with a free account
 
@@ -26,8 +26,9 @@ Ask for a text summary. Check that RQM Robotics is enabled in a new conversation
 ## What Claude can send, change and spend
 
 - **Analysis and files.** Claude sends selected measurements, scenes and instructions to the hosted RQM Robotics service for analysis. You can generate virtual recordings, compare sessions, edit project data and export reports or project files. Review measurements before sharing them.
-- **Camera tasks.** Claude can read paired devices, submit a target, create a task preview, request operator approval, execute or cancel the task, and retrieve status and results. RQM stores the task and its evidence. Public camera tasks are simulations. On separately commissioned systems, dispatch can move a real ROS 2 pan–tilt camera. Each pose requires account approval, an explicit dispatch request and local operator confirmation. A cancellation request cannot guarantee a physical stop.
-- **Paid Panda cloud planning.** Claude can read your balance, send a scene for a quote, request account approval and submit a job to a compute provider. Submission can reserve and spend prepaid RQM credits up to the exact maximum price you approve in your account. Claude can recover or resolve a reservation, request cancellation and retrieve job status, results, artifacts and receipts. Confirm termination and release of funds before assuming cancellation is complete. The plugin cannot buy credits or change spending limits.
+- **Paired sensors.** Claude can read the latest observation shared with the selected account. Pairing a sensor never enables commands or starts a recording.
+- **Hosted camera simulation.** Claude can preview centering a virtual marker and request your approval. RQM stores the simulation goal, approval and evidence. After you approve the specific task in your account, ask Claude to run it. You can check progress, cancel or compare the simulated outcome with the goal.
+- **Optional paid Panda cloud planning.** This computes a trajectory for a virtual model. It cannot send commands to a robot. Claude can read your balance, send a scene for a quote, request account approval and submit a job to a compute provider. Submission can reserve and spend prepaid RQM credits up to the exact maximum price you approve in your account. Claude can recover or resolve a reservation, request cancellation and retrieve job status, results, artifacts and receipts. Confirm termination and release of funds before assuming cancellation is complete. The plugin cannot buy credits or change spending limits.
 
 Start with “Let me experiment with a virtual robot.” Choose one of sixteen guided experiments. Play the trace, keep a baseline and adjust one variable. Compare the result and export a report. The studio includes an arm, a rover, a camera, a gimbal, an inertial sensor, a pendulum, a sorting conveyor and a thermal chamber. Projects persist when you save a local file.
 
@@ -45,7 +46,7 @@ The optional Panda workcell is precomputed. Existing account services retain sep
 
 ## Paired devices
 
-In your RQM account, open **Devices and approvals** to pair a read-only sensor or add a hosted simulated camera. Preview marker 7 in chat, review the task in your account, then execute the same approved simulation and inspect its evidence. In an enabled preview installation, a separately enrolled ROS 2 pan–tilt camera supports one supervised pose at a time. The operator reviews it in their account and confirms at the device. Check availability before use.
+In your RQM account, open **Devices and approvals** to pair a read-only sensor or add a hosted simulated camera. Try “Show me the latest reading from my paired sensor” or “Preview centering the marker in my simulated camera.” For the camera, check the proposed motion and expiry, then request approval if you want to proceed. After approving in your account, ask Claude to run that same simulation and show the remaining marker error.
 
 ## Using Claude
 

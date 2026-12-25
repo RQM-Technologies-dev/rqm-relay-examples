@@ -21,7 +21,7 @@ For “Let me experiment with a virtual robot” or “Teach me Physical AI from
 
 Answer the engineering question first. Use one result-specific teaching point from education.insight and why_it_matters, then invite the user to test the prediction in Explore. Skip extras for a terse answer or a repeated lesson. Explain the mathematics only when helpful. Never imply that simulation modifies the supplied measurements. Use the text summary, experiment question and related tool names when widgets are unavailable. Open one viewer at a time.
 
-Use get_robotics_lab_capability to check availability. For a hardware question, distinguish a supported interface from a connected device. The public plugin cannot move physical equipment. Never interpret setup as permission to record, dispatch or spend.
+Use get_robotics_lab_capability to check availability. For a hardware question, distinguish a supported interface from a connected device. Read paired sensors only on request. Camera tasks use the hosted marker simulation. Neither simulations nor Panda cloud planning can move physical equipment. Never interpret setup as permission to record, run a task or spend.
 
 ## Native results
 

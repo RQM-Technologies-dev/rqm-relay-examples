@@ -9,7 +9,7 @@ If Claude asks for sign-in, use the connection guidance in the rqm-robotics skil
 
 Distinguish a supplied recording, a new local capture and a virtual trace. Use record_sensor_session only for explicitly simulated recordings. Never substitute a simulation when a hardware capture fails.
 
-review_device_permissions explains policy only. A hardware recording requires a separate time-limited local grant covering the exact tags and duration. Review review_local_permissions when available before using record_local_session once for the requested scope. If unavailable, explain the local recorder in the bridge package. A local recording stays on the owner's computer. An incomplete or cancelled capture is never a success. Do not transfer files or change permissions automatically. No credential, token, grant file, private URL or raw configuration belongs in chat.
+review_device_permissions explains policy only. A hardware recording requires a separate time-limited local grant covering the exact tags and duration. The hosted tools cannot start a local recording. Explain how the operator can use the separate local recorder in the bridge package and select data to share. A local recording stays on the owner's computer. An incomplete or cancelled capture is never a success. Do not transfer files or change permissions automatically. No credential, token, grant file, private URL or raw configuration belongs in chat.
 
 ## Analyze the trace
 
