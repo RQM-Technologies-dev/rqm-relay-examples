@@ -14,7 +14,15 @@ describe("portable product package release", () => {
     expect(new Set(entries.map((entry: {name: string}) => entry.name)).size).toBe(entries.length);
     for (const name of brands) {
       const entry = entries.find((entry: {name: string}) => entry.name === name);
-      expect(existsSync(resolve(root, "connectors/plugins", name))).toBe(false);
+      if (name === "robotics-lab") {
+        const archive = "connectors/plugins/robotics-lab";
+        expect(json(archive + "/.claude-plugin/plugin.json").description).toContain("Retired");
+        expect(existsSync(resolve(root, archive, ".cursor-plugin"))).toBe(false);
+        expect(existsSync(resolve(root, archive, "skills"))).toBe(false);
+        expect(existsSync(resolve(root, archive, "hooks"))).toBe(false);
+      } else {
+        expect(existsSync(resolve(root, "connectors/plugins", name))).toBe(false);
+      }
       expect(entry.source).toBe(`connectors/cursor-plugins/${name}`);
       expect(existsSync(resolve(root, entry.source, ".cursor-plugin/plugin.json"))).toBe(true);
     }

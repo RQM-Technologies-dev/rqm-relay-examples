@@ -1,0 +1,10 @@
+{
+  "name": "robotics-lab",
+  "version": "0.6.0",
+  "description": "Retired Robotics Lab integration for Claude. Historical 0.6.0 source archive with the original remote MCP configuration. Delisted and no longer maintained.",
+  "author": {
+    "name": "RQM Technologies LLC"
+  },
+  "repository": "https://github.com/RQM-Technologies-dev/rqm-relay-examples",
+  "license": "Apache-2.0"
+}
